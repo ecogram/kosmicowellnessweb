@@ -33,7 +33,7 @@ function lazyWithRetry<T extends React.ComponentType<any>>(
           const url = new URL(window.location.href);
           url.searchParams.set('_v', now.toString());
           window.location.replace(url.toString());
-          return new Promise<{ default: T }>(() => {});
+          return new Promise<{ default: T }>(() => { });
         }
       }
       throw err;
@@ -62,6 +62,7 @@ const About = lazyWithRetry(() => import('./pages/About').then(m => ({ default: 
 const BenefitsPage = lazyWithRetry(() => import('./pages/BenefitsPage').then(m => ({ default: m.BenefitsPage })));
 const IngredientsPage = lazyWithRetry(() => import('./pages/IngredientsPage').then(m => ({ default: m.IngredientsPage })));
 const HowItWorksPage = lazyWithRetry(() => import('./pages/HowItWorksPage').then(m => ({ default: m.HowItWorksPage })));
+const MonkFruitHistoryPage = lazyWithRetry(() => import('./pages/MonkFruitHistoryPage').then(m => ({ default: m.MonkFruitHistoryPage })));
 const FaqPage = lazyWithRetry(() => import('./pages/FaqPage').then(m => ({ default: m.FaqPage })));
 const Contact = lazyWithRetry(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 const PrivacyPolicy = lazyWithRetry(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
@@ -174,6 +175,10 @@ function App() {
                     <Route path="/benefits" element={<BenefitsPage />} />
                     <Route path="/ingredients" element={<IngredientsPage />} />
                     <Route path="/how-it-works" element={<HowItWorksPage />} />
+                    <Route path="/monk-fruit-history" element={<MonkFruitHistoryPage />} />
+                    <Route path="/the-monk-fruit-story" element={<MonkFruitHistoryPage />} />
+                    <Route path="/monk-fruit-story" element={<MonkFruitHistoryPage />} />
+                    <Route path="/origin" element={<MonkFruitHistoryPage />} />
                     <Route path="/faq" element={<FaqPage />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/privacy" element={<PrivacyPolicy />} />

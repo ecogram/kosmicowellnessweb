@@ -12,6 +12,18 @@ const ROOT_DIST_DIR = path.resolve(__dirname, '../../dist');
 // Base static page routes with targeted SEO metadata
 const STATIC_PAGES = [
   {
+    path: '/monk-fruit-history',
+    title: 'Where Monk Fruit Comes From — History, Origin & Extraction | Kosmico Wellness',
+    description: 'Discover the 1,000-year history of Monk Fruit (Luo Han Guo). Learn where it grows in the misty mountains of Guangxi, how farmers hand-harvest it, and how Kosmico Sweet Monk drops are pure water-extracted.',
+    keywords: 'where monk fruit comes from, monk fruit history, luo han guo origin, guangxi china monk fruit, how monk fruit is grown, mogroside extraction, sweet monk fruit history, zero calorie natural sweetener',
+  },
+  {
+    path: '/the-monk-fruit-story',
+    title: 'The Monk Fruit Story — Origin, History & Pure Extraction | Kosmico Wellness',
+    description: 'Discover how 13th-century Buddhist monks cultivated the sacred longevity fruit in Guangxi, and how Kosmico brings 100% natural Sweet Monk drops to India.',
+    keywords: 'the monk fruit story, monk fruit origin, buddhist monk fruit, pure sweet monk drops, zero calorie history',
+  },
+  {
     path: '/how-it-works',
     title: 'How It Works — Sweet Monk 100% Natural Drops | Kosmico Wellness',
     description: 'Learn how Kosmico Sweet Monk drops provide natural 0-calorie, zero-glycemic sweetness from 100% pure Monk Fruit (Luo Han Guo) extract.',
