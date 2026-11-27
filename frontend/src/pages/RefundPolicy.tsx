@@ -14,7 +14,7 @@ export function RefundPolicy() {
       </h1>
 
       <p className="text-text-muted text-center mb-16 text-sm">
-        Last Updated: September 4, 2026
+        Last Updated: November 27, 2026
       </p>
 
       <div className="space-y-12 text-text-main leading-relaxed">
@@ -34,8 +34,18 @@ export function RefundPolicy() {
           <ul className="list-disc pl-6 space-y-2 mb-4">
             <li>The product received is <strong>damaged, defective, or incorrect</strong> at the time of delivery.</li>
             <li>The <strong>seal/packaging is tampered or broken</strong> upon arrival.</li>
-            <li>You must raise a return/replacement request within <strong>48 hours</strong> of delivery, along with an unboxing video or photos as proof.</li>
+            <li>You must raise a return/replacement request along with an unboxing video or photos as proof.</li>
           </ul>
+
+          <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 sm:p-5 text-amber-950 text-sm leading-relaxed mb-4">
+            <p className="font-bold text-amber-900 mb-1.5 flex items-center gap-1.5">
+              <span>⚠️</span> Please Note:
+            </p>
+            <p>
+              Once the product has been delivered and opened, it cannot be returned or refunded. If the package is received empty or without the product inside (due to a shipping error), a return/replacement will be accepted only if the outer seal is intact and unopened at the time of delivery. Returns are accepted only if the product&apos;s seal is intact and the request falls under the eligibility criteria above (damaged, defective, or incorrect item).
+            </p>
+          </div>
+
           <p className="mb-4">
             Due to hygiene and safety standards, we <strong>do not accept returns</strong> for products that have been opened, used, or where the request is based solely on personal preference/taste.
           </p>
@@ -46,7 +56,7 @@ export function RefundPolicy() {
             2. Refund Process
           </h2>
           <ul className="list-disc pl-6 space-y-2 mb-4">
-            <li>Once your return request is approved, refunds will be initiated within <strong>5–7 business days</strong>.</li>
+            <li>Once your return request is approved, refunds will be initiated.</li>
             <li>The refund amount will be credited to your <strong>original payment method</strong> (UPI, card, net banking, etc.).</li>
             <li>For Cash on Delivery (COD) orders, refunds will be processed via bank transfer or UPI after we receive your account details.</li>
           </ul>
@@ -69,7 +79,7 @@ export function RefundPolicy() {
           <ul className="list-disc pl-6 space-y-2 mb-4">
             <li>Products purchased during sale/clearance offers.</li>
             <li>Opened or partially used product packaging.</li>
-            <li>Requests raised after the 48-hour delivery window.</li>
+            <li>Products with tampered, broken, or opened seals after delivery.</li>
           </ul>
         </section>
 
@@ -95,7 +105,7 @@ export function RefundPolicy() {
             </li>
           </ul>
           <p className="mb-4">
-            We aim to respond to all queries within 24–48 hours (Mon – Sat: 11:00 AM – 7:00 PM).
+            We aim to respond to all queries promptly (Mon – Sat: 11:00 AM – 7:00 PM).
           </p>
         </section>
 
