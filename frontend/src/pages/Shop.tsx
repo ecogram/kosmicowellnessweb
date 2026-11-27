@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { ProductCard } from '../components/ui/ProductCard';
+import { ProductCardSkeleton } from '../components/skeletons/ProductCardSkeleton';
 import { useProducts, useCategories } from '../hooks/useProducts';
 import { Button } from '../components/ui/Button';
 import { X } from 'lucide-react';
@@ -117,13 +118,9 @@ export const Shop = () => {
         </div>
 
         {isLoading && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             {[...Array(8)].map((_, i) => (
-              <div key={i} className="animate-pulse flex flex-col gap-4">
-                <div className="bg-neutral-200 h-64 rounded-xl w-full"></div>
-                <div className="bg-neutral-200 h-4 rounded w-3/4"></div>
-                <div className="bg-neutral-200 h-4 rounded w-1/4"></div>
-              </div>
+              <ProductCardSkeleton key={i} />
             ))}
           </div>
         )}

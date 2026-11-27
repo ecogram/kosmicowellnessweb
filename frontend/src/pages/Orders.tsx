@@ -5,6 +5,7 @@ import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 import { useOrders } from '../hooks/useOrders';
 import { Package, Calendar, ChevronRight, ChevronLeft } from 'lucide-react';
+import { OrderCardSkeleton } from '../components/skeletons/OrderCardSkeleton';
 
 export const Orders: React.FC = () => {
   const { data, isLoading } = useOrders({ page: 1, limit: 200 });
@@ -73,12 +74,7 @@ export const Orders: React.FC = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-sm font-medium text-neutral-600">Loading your orders...</p>
-      </div>
-    );
+    return <OrderCardSkeleton />;
   }
 
   return (

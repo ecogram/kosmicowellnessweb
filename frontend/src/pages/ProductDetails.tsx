@@ -16,6 +16,7 @@ import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
 import { SEO } from '../components/SEO';
 import { ProductImageGallery } from '../components/product/ProductImageGallery';
+import { ProductDetailSkeleton } from '../components/skeletons/ProductDetailSkeleton';
 
 export function ProductDetails() {
   const { slug } = useParams();
@@ -40,7 +41,7 @@ export function ProductDetails() {
   }, [product]);
 
   if (isLoading) {
-    return <div className="py-32 text-center text-text-muted font-medium">Loading Sweet Monk Sweetener...</div>;
+    return <ProductDetailSkeleton />;
   }
 
   if (isError || !product) {

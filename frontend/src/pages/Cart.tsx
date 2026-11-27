@@ -6,6 +6,7 @@ import { Trash2, ArrowRight } from 'lucide-react';
 import { formatINR } from '../utils/currency';
 import { showStockToast } from '../utils/stockToast';
 import { SEO } from '../components/SEO';
+import { CartSkeleton } from '../components/skeletons/CartSkeleton';
 
 export const Cart = () => {
   const { data: cart, isLoading } = useCart();
@@ -14,7 +15,7 @@ export const Cart = () => {
   const clearMutation = useClearCart();
 
   if (isLoading) {
-    return <div className="py-32 text-center">Loading cart...</div>;
+    return <CartSkeleton />;
   }
 
   if (!cart || cart.items.length === 0) {

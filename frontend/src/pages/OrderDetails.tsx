@@ -10,6 +10,7 @@ import { useProducts } from '../hooks/useProducts';
 import { useAuthStore } from '../store/useAuthStore';
 import { useSocket } from '../hooks/useSocket';
 import { useEffect, useState } from 'react';
+import { OrderCardSkeleton } from '../components/skeletons/OrderCardSkeleton';
 
 export const OrderDetails = () => {
   const { orderNumber } = useParams();
@@ -128,12 +129,7 @@ export const OrderDetails = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-sm font-medium text-neutral-600">Loading order details...</p>
-      </div>
-    );
+    return <OrderCardSkeleton />;
   }
 
   if (isError || !order) {
