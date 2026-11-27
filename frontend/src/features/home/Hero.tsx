@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../../components/ui/Container';
-import { Sparkles, ArrowRight, ShieldCheck, Star, Zap, Leaf, Smartphone, HeartPulse, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, Star, Zap, Leaf, Smartphone, HeartPulse, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { PlayStoreModal } from '../../components/ui/PlayStoreModal';
 
 export function Hero() {
@@ -23,7 +23,7 @@ export function Hero() {
           setHeroImages(parsed);
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }, []);
 
   const handlePrevHeroImage = (e: React.MouseEvent) => {
@@ -46,10 +46,10 @@ export function Hero() {
 
       <Container>
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14">
-          
+
           {/* Left Side: Headline & Copy */}
           <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left z-10">
-            
+
             {/* Top Pill Tag */}
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-emerald-800/10 border border-emerald-800/20 text-emerald-900 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-6 shadow-xs backdrop-blur-md max-w-[calc(100%-65px)] sm:max-w-full">
               <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 fill-amber-500 animate-pulse shrink-0" />
@@ -70,7 +70,7 @@ export function Hero() {
             </p>
 
             {/* CTA Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-10">
+            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 w-full sm:w-auto mb-10">
               <Link to="/shop" className="w-full sm:w-auto">
                 <button className="w-full sm:w-auto px-8 py-4 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-emerald-900/20 hover:shadow-2xl hover:shadow-emerald-900/30 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer">
                   <span>Shop Sweet Monk</span>
@@ -79,11 +79,19 @@ export function Hero() {
               </Link>
 
               <button
-                onClick={() => setIsPlayStoreModalOpen(true)}
-                className="w-full sm:w-auto px-7 py-4 bg-white/90 hover:bg-white border border-emerald-800/30 text-emerald-900 font-bold text-sm rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer"
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('how-it-works');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  } else {
+                    window.location.href = '/how-it-works';
+                  }
+                }}
+                className="w-full sm:w-auto px-7 py-4 bg-white/95 hover:bg-emerald-50/80 border-2 border-emerald-800/30 hover:border-emerald-800 text-emerald-950 font-bold text-sm rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 cursor-pointer group/howbtn"
               >
-                <Smartphone className="w-4 h-4 text-emerald-700" />
-                <span>Get Mobile App 📱</span>
+                <span>How It Works</span>
+                <ChevronDown className="w-4 h-4 text-emerald-700 group-hover/howbtn:translate-y-0.5 transition-transform" />
               </button>
             </div>
 
@@ -110,14 +118,14 @@ export function Hero() {
           </div>
 
           {/* Right Side: Smartphone Frame with Animated Hero Screen */}
-          <div className="w-full lg:w-1/2 relative flex justify-center items-center z-10 py-6">
-            
+          <div className="w-full lg:w-1/2 relative flex flex-col justify-center items-center z-10 py-6">
+
             {/* Outer Ambient Glow Backdrop Circle */}
             <div className="absolute w-[85%] h-[85%] rounded-full bg-gradient-to-tr from-emerald-300/40 via-emerald-100/30 to-amber-200/40 blur-2xl animate-pulse-glow" />
 
             {/* Smartphone Chassis Container with Floating Motion */}
             <div className="relative animate-float-slow cursor-pointer group" onClick={() => setIsPlayStoreModalOpen(true)}>
-              
+
               {/* Phone Physical Buttons */}
               <div className="absolute -left-[10px] sm:-left-[12px] top-24 w-[4px] sm:w-[5px] h-8 bg-neutral-700 rounded-l-md" />
               <div className="absolute -left-[10px] sm:-left-[12px] top-36 w-[4px] sm:w-[5px] h-12 bg-neutral-700 rounded-l-md" />
@@ -125,7 +133,7 @@ export function Hero() {
 
               {/* Phone Main Outer Frame */}
               <div className="w-[280px] sm:w-[320px] md:w-[340px] bg-neutral-950 border-[10px] sm:border-[12px] border-neutral-900 rounded-[44px] sm:rounded-[52px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] relative overflow-hidden ring-1 ring-white/20 transition-transform duration-500 group-hover:scale-[1.02]">
-                
+
                 {/* Dynamic Island / Top Notch */}
                 <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-28 sm:w-32 h-4 sm:h-5 bg-black rounded-full z-40 flex items-center justify-end px-3 gap-1.5 shadow-inner">
                   <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-neutral-900 ring-1 ring-neutral-800" />
@@ -137,7 +145,7 @@ export function Hero() {
 
                 {/* Phone Screen Display Content: Single Uniform Pure White Background */}
                 <div className="bg-white h-[480px] sm:h-[530px] w-full pt-8 pb-4 px-3 flex flex-col justify-between items-center select-none relative z-10 overflow-hidden rounded-[34px] sm:rounded-[40px]">
-                  
+
                   {/* Status Bar inside Screen */}
                   <div className="w-full flex justify-between items-center text-[10px] font-bold text-neutral-400 px-2.5 pb-1">
                     <span>9:41</span>
@@ -189,9 +197,8 @@ export function Hero() {
                               e.preventDefault();
                               setActiveHeroImgIdx(i);
                             }}
-                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                              activeHeroImgIdx === i ? 'w-4 bg-emerald-800' : 'w-1.5 bg-neutral-300 hover:bg-neutral-400'
-                            }`}
+                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeHeroImgIdx === i ? 'w-4 bg-emerald-800' : 'w-1.5 bg-neutral-300 hover:bg-neutral-400'
+                              }`}
                           />
                         ))}
                       </div>
@@ -211,6 +218,23 @@ export function Hero() {
 
                 </div>
               </div>
+            </div>
+
+            {/* Direct Mobile App Button under the Smartphone Mockup */}
+            <div className="mt-6 sm:mt-7 z-30">
+              <button
+                type="button"
+                onClick={() => setIsPlayStoreModalOpen(true)}
+                className="inline-flex items-center gap-2.5 px-6 py-3 bg-white/95 hover:bg-emerald-900 text-emerald-950 hover:text-white border-2 border-emerald-800/25 hover:border-emerald-900 font-extrabold text-xs sm:text-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 active:scale-95 cursor-pointer group/appbtn backdrop-blur-md"
+              >
+                <div className="w-6 h-6 rounded-lg bg-emerald-100 group-hover/appbtn:bg-emerald-800 flex items-center justify-center transition-colors">
+                  <Smartphone className="w-3.5 h-3.5 text-emerald-800 group-hover/appbtn:text-white transition-colors" />
+                </div>
+                <span>Get Mobile App</span>
+                <span className="text-[10px] bg-amber-400 text-neutral-950 px-2 py-0.5 rounded-full font-black">
+                  Play Store 📱
+                </span>
+              </button>
             </div>
 
             {/* Floating Badge 1: Top-Left ⭐ Rating */}
@@ -236,7 +260,7 @@ export function Hero() {
             </div>
 
             {/* Floating Badge 3: Bottom-Left ⚡ 0 Spike */}
-            <div className="absolute bottom-16 -left-3 sm:left-2 lg:-left-8 z-20 bg-white/95 backdrop-blur-md border border-amber-500/30 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5 transform rotate-2 hover:rotate-0 transition-transform duration-300 animate-float-slow">
+            <div className="absolute bottom-28 -left-3 sm:left-2 lg:-left-8 z-20 bg-white/95 backdrop-blur-md border border-amber-500/30 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5 transform rotate-2 hover:rotate-0 transition-transform duration-300 animate-float-slow">
               <div className="w-8 h-8 rounded-xl bg-amber-400 text-neutral-950 flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
                 0
               </div>
@@ -247,7 +271,7 @@ export function Hero() {
             </div>
 
             {/* Floating Badge 4: Bottom-Right 🌿 Monk Fruit */}
-            <div className="absolute bottom-8 -right-3 sm:right-2 lg:-right-4 z-20 bg-white/95 backdrop-blur-md border border-emerald-800/20 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5 transform -rotate-2 hover:rotate-0 transition-transform duration-300 animate-float-reverse">
+            <div className="absolute bottom-20 -right-3 sm:right-2 lg:-right-4 z-20 bg-white/95 backdrop-blur-md border border-emerald-800/20 px-3.5 py-2 rounded-2xl shadow-xl flex items-center gap-2.5 transform -rotate-2 hover:rotate-0 transition-transform duration-300 animate-float-reverse">
               <div className="w-8 h-8 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
                 <Leaf className="w-4 h-4 text-amber-300" />
               </div>

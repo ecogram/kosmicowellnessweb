@@ -95,19 +95,19 @@ export function Navbar() {
     { name: 'Care Hub', path: '/care' },
     { name: 'Blog', path: '/blog' },
     { name: 'About', path: '/about' },
-    { name: 'How It Works', path: '/how-it-works' },
+    { name: 'What is Monk Fruit?', path: '/what-is-monk-fruit' },
   ];
 
   return (
     <nav className="bg-surface/95 backdrop-blur-md border-b border-border shadow-xs relative sticky top-0 z-40">
       <Container className="px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-4">
-          
+
           {/* Left: Mobile/Tab Menu button & Brand Logo */}
           <div className="flex items-center gap-2 sm:gap-3.5 md:gap-4 min-w-0 shrink-0">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-            className="text-text-main w-10 h-10 rounded-xl flex items-center justify-center hover:bg-neutral-100 active:scale-95 xl:hidden shrink-0 hover:text-primary transition-all cursor-pointer"
+              className="text-text-main w-10 h-10 rounded-xl flex items-center justify-center hover:bg-neutral-100 active:scale-95 xl:hidden shrink-0 hover:text-primary transition-all cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -136,11 +136,10 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`text-xs lg:text-sm font-semibold px-2.5 lg:px-3 py-1.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 ${
-                    isActive
-                      ? 'bg-emerald-900 text-white shadow-xs'
-                      : 'text-text-main hover:text-primary hover:bg-emerald-50/60'
-                  }`}
+                  className={`text-xs lg:text-sm font-semibold px-2.5 lg:px-3 py-1.5 rounded-xl transition-all duration-200 flex items-center gap-1.5 ${isActive
+                    ? 'bg-emerald-900 text-white shadow-xs'
+                    : 'text-text-main hover:text-primary hover:bg-emerald-50/60'
+                    }`}
                 >
                   <span>{link.name}</span>
                 </Link>
@@ -150,7 +149,7 @@ export function Navbar() {
 
           {/* Right: Action Icons (Search, Wishlist, Notifications, Account, Cart) */}
           <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
-            
+
             {/* Search Button */}
             <button
               ref={searchButtonRef}
@@ -325,8 +324,8 @@ export function Navbar() {
             </div>
 
             {/* Clean Navigation Buttons - Scrollable with overscroll-contain & touch-pan-y */}
-            <div 
-              className="flex flex-col p-4 space-y-3 bg-white flex-1 overflow-y-auto overscroll-contain touch-pan-y" 
+            <div
+              className="flex flex-col p-4 space-y-3 bg-white flex-1 overflow-y-auto overscroll-contain touch-pan-y"
               style={{ backgroundColor: '#ffffff', WebkitOverflowScrolling: 'touch' }}
             >
               {navLinks.map((link) => {
@@ -337,11 +336,10 @@ export function Navbar() {
                   <Link
                     key={link.name}
                     to={link.path}
-                    className={`px-4 py-3 rounded-2xl font-bold text-base border transition-all active:scale-98 flex items-center justify-between ${
-                      isActive
-                        ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs'
-                        : 'bg-neutral-50 hover:bg-emerald-50 text-neutral-900 border-neutral-200'
-                    }`}
+                    className={`px-4 py-3 rounded-2xl font-bold text-base border transition-all active:scale-98 flex items-center justify-between ${isActive
+                      ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs'
+                      : 'bg-neutral-50 hover:bg-emerald-50 text-neutral-900 border-neutral-200'
+                      }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <span>{link.name}</span>

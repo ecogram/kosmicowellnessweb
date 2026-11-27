@@ -175,6 +175,7 @@ function App() {
                     <Route path="/benefits" element={<BenefitsPage />} />
                     <Route path="/ingredients" element={<IngredientsPage />} />
                     <Route path="/how-it-works" element={<HowItWorksPage />} />
+                    <Route path="/what-is-monk-fruit" element={<MonkFruitHistoryPage />} />
                     <Route path="/monk-fruit-history" element={<MonkFruitHistoryPage />} />
                     <Route path="/the-monk-fruit-story" element={<MonkFruitHistoryPage />} />
                     <Route path="/monk-fruit-story" element={<MonkFruitHistoryPage />} />

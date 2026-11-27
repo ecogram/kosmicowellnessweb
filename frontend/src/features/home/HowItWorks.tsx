@@ -157,7 +157,7 @@ export function HowItWorks() {
   const currentActive = USAGE_ITEMS[activeIndex];
 
   return (
-    <section className="py-16 md:py-24 bg-background relative overflow-hidden">
+    <section id="how-it-works" className="py-16 md:py-24 bg-background relative overflow-hidden scroll-mt-20">
       {/* Ambient background glow that subtly shifts color with the active card */}
       <div
         className={`absolute -top-32 -left-32 w-96 h-96 rounded-full bg-gradient-to-br ${currentActive.theme.glowBg} blur-3xl opacity-60 transition-all duration-700 pointer-events-none`}
