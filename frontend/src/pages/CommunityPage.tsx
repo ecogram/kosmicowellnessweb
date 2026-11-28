@@ -144,6 +144,41 @@ export const CommunityPage: React.FC = () => {
     });
   };
 
+  // Convert selected File into a compressed JPEG File object for multipart/form-data upload (like mobile app)
+  const compressImageToFile = (file: File, maxWidth = 1200, quality = 0.82): Promise<File> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { resolve(file); return; }
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              const safeName = (file.name || 'community-upload').replace(/\.[^.]+$/, '') + '.jpg';
+              resolve(new File([blob], safeName, { type: 'image/jpeg' }));
+            } else {
+              resolve(file);
+            }
+          },
+          'image/jpeg',
+          quality
+        );
+      };
+      img.onerror = () => resolve(file);
+      img.src = URL.createObjectURL(file);
+    });
+  };
+
   // Open Edit Modal with existing post data
   const handleOpenEditPost = (post: CommunityPost) => {
     setEditingPost(post);
@@ -307,33 +342,34 @@ export const CommunityPage: React.FC = () => {
     setIsSubmitting(true);
     setSubmitError(null);
 
-    // Helper: ensure compressed base64 image data is available before sending
-    const getImageBase64 = async (): Promise<string | null> => {
-      if (base64Media) return base64Media;
-      if (!mediaFile) return null;
-      try {
-        return await compressImage(mediaFile, 1200, 0.8);
-      } catch {
-        return new Promise<string>((resolve) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result as string);
-          reader.readAsDataURL(mediaFile);
-        });
-      }
-    };
-
     // EDIT EXISTING POST MODE
     if (editingPost) {
       try {
-        const imageData = await getImageBase64();
+        if (mediaFile) {
+          const fileToSend = await compressImageToFile(mediaFile, 1200, 0.82);
+          const formData = new FormData();
+          formData.append('content', postContent.trim());
+          formData.append('privacyLevel', 'public');
+          if (postLocation.trim()) formData.append('location', postLocation.trim());
+          selectedTags.forEach((t) => formData.append('tags', t));
 
-        await api.put(`/posts/${editingPost._id}`, {
-          content: postContent.trim(),
-          privacyLevel: 'public',
-          location: postLocation.trim(),
-          tags: selectedTags,
-          mediaUrl: imageData || mediaPreview || '',
-        });
+          // Multi-alias keys for Multer backend compatibility
+          formData.append('file', fileToSend);
+          formData.append('media', fileToSend);
+          formData.append('image', fileToSend);
+          formData.append('postMedia', fileToSend);
+          if (base64Media) formData.append('mediaUrl', base64Media);
+
+          await api.put(`/posts/${editingPost._id}`, formData);
+        } else {
+          await api.put(`/posts/${editingPost._id}`, {
+            content: postContent.trim(),
+            privacyLevel: 'public',
+            location: postLocation.trim(),
+            tags: selectedTags,
+            mediaUrl: mediaPreview || '',
+          });
+        }
 
         setPosts((prevPosts) =>
           prevPosts.map((p) => {
@@ -369,22 +405,39 @@ export const CommunityPage: React.FC = () => {
       return;
     }
 
-    // CREATE NEW POST MODE — Always send JSON (like the mobile app)
+    // CREATE NEW POST MODE — Send FormData with actual file (like mobile app)
     try {
-      const imageData = await getImageBase64();
+      let res: any;
 
-      const postPayload: Record<string, any> = {
-        content: postContent.trim(),
-        privacyLevel: 'public',
-        location: postLocation.trim(),
-        tags: selectedTags,
-      };
+      if (mediaFile) {
+        const fileToSend = await compressImageToFile(mediaFile, 1200, 0.82);
+        const formData = new FormData();
+        formData.append('content', postContent.trim());
+        formData.append('privacyLevel', 'public');
+        if (postLocation.trim()) {
+          formData.append('location', postLocation.trim());
+        }
+        selectedTags.forEach((t) => formData.append('tags', t));
 
-      if (imageData) {
-        postPayload.mediaUrl = imageData;
+        // Multi-alias keys so backend Multer processes and saves to /uploads/
+        formData.append('file', fileToSend);
+        formData.append('media', fileToSend);
+        formData.append('image', fileToSend);
+        formData.append('postMedia', fileToSend);
+        if (base64Media) {
+          formData.append('mediaUrl', base64Media);
+        }
+
+        res = await api.post('/posts', formData);
+      } else {
+        // Text-only post without image
+        res = await api.post('/posts', {
+          content: postContent.trim(),
+          privacyLevel: 'public',
+          location: postLocation.trim(),
+          tags: selectedTags,
+        });
       }
-
-      const res = await api.post('/posts', postPayload);
       const newPostData = res.data?.data?.post || res.data?.post || res.data;
       if (!newPostData?._id) {
         throw new Error('The server did not confirm that your post was saved. Please try again.');
@@ -791,7 +844,7 @@ export const CommunityPage: React.FC = () => {
             )}
 
             <div className="space-y-6">
-              {filteredPosts.map((post) => {
+              {filteredPosts.map((post, idx) => {
                 const currentUserId = user?._id || user?.id || '';
                 const isLiked = (post.likes || []).includes(currentUserId);
                 const isCommentBoxOpen = activeCommentPostId === post._id;
@@ -802,7 +855,7 @@ export const CommunityPage: React.FC = () => {
 
                 return (
                   <article
-                    key={post._id}
+                    key={post._id ? `${post._id}-${idx}` : `post-${idx}`}
                     className="bg-white rounded-2xl sm:rounded-3xl border border-neutral-200/80 shadow-xs hover:shadow-md transition-all overflow-hidden"
                   >
                     {/* POST HEADER */}
