@@ -1,15 +1,15 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { Container } from '../../components/ui/Container';
-import { 
-  Play, 
-  X, 
-  Volume2, 
-  VolumeX, 
-  ExternalLink, 
-  ChevronLeft, 
-  ChevronRight, 
-  ShoppingBag, 
-  Check 
+import {
+  Play,
+  X,
+  Volume2,
+  VolumeX,
+  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
+  ShoppingBag,
+  Check
 } from 'lucide-react';
 import { INSTAGRAM_URL } from '../../utils/constants';
 import { useAddToCart } from '../../hooks/useCart';
@@ -37,9 +37,10 @@ interface ProductInfo {
 
 interface VideoItem {
   id: string;
+  reelId: string;
   title: string;
   caption: string;
-  videoUrl?: string;
+  videoUrl: string;
   thumbnail: string;
   instagramPostUrl: string;
   duration?: string;
@@ -48,133 +49,106 @@ interface VideoItem {
   product: ProductInfo;
 }
 
-// 7 Featured Reels with Categories & Linked Shoppable Products
+export const DEFAULT_PRODUCT: ProductInfo = {
+  name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
+  price: 389,
+  originalPrice: 499,
+  discount: '22% OFF',
+  image: '/assets/products/sweetmonk-bottle-box.png',
+};
+
+// 7 Real Instagram Reels from @kosmico_wellness with Dynamic Videos
 const INITIAL_REELS: VideoItem[] = [
   {
     id: 'reel-1',
-    title: 'Guilt-Free Morning Jam',
-    caption: 'Ever heard of 0-sugar healthy jam? Sweetened naturally with Sweet Monk drops! 🍓🍞',
-    thumbnail: 'https://images.unsplash.com/photo-1584776296944-ab6fb57b0bdd?auto=format&fit=crop&w=600&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-spreading-strawberry-jam-on-a-slice-of-bread-42918-large.mp4',
-    instagramPostUrl: INSTAGRAM_URL,
-    duration: '0:15',
-    category: 'Breakfast & Bakery',
-    tag: 'Breakfast',
-    product: {
-      name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-      price: 389,
-      originalPrice: 499,
-      discount: '22% OFF',
-      image: '/assets/products/sweetmonk-bottle-box.png',
-    },
-  },
-  {
-    id: 'reel-2',
-    title: '1:1 Sugar Replacement',
-    caption: '1 drop = 1 teaspoon of sugar. 0 calories, 0 sugar spikes, pure sweetness. ☕✨',
-    thumbnail: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-milk-into-a-cup-of-black-coffee-42938-large.mp4',
-    instagramPostUrl: INSTAGRAM_URL,
+    reelId: 'DgSJj1vzxh8',
+    title: '1:1 Sugar Replacement Coffee',
+    caption: '1 drop = 1 teaspoon of sugar. 0 calories, 0 sugar spikes, pure clean sweetness. ☕✨',
+    videoUrl: '/assets/videos/reel-1.mp4',
+    thumbnail: '/assets/sweetmonk-community-coffee.jpg',
+    instagramPostUrl: 'https://www.instagram.com/reel/DgSJj1vzxh8/',
     duration: '0:22',
     category: 'Chai & Coffee',
     tag: 'Coffee',
-    product: {
-      name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-      price: 389,
-      originalPrice: 499,
-      discount: '22% OFF',
-      image: '/assets/products/sweetmonk-bottle-box.png',
-    },
+    product: DEFAULT_PRODUCT,
+  },
+  {
+    id: 'reel-2',
+    reelId: 'DgP9kj3Jz_d',
+    title: 'Zero Sugar Traditional Halwa',
+    caption: 'Making sugar-free traditional sweets with 100% natural Monk Fruit extract! 🥣🍨',
+    videoUrl: '/assets/videos/reel-3.mp4',
+    thumbnail: '/assets/dishes/gajar-halwa.jpg',
+    instagramPostUrl: 'https://www.instagram.com/reel/DgP9kj3Jz_d/',
+    duration: '0:18',
+    category: 'Mithai & Desserts',
+    tag: 'Halwa',
+    product: DEFAULT_PRODUCT,
   },
   {
     id: 'reel-3',
-    title: 'Healthy Dessert Recipe',
-    caption: 'Making sugar-free traditional sweets with 100% natural Monk Fruit extract! 🥣🍨',
-    thumbnail: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-baker-sifting-flour-in-a-bowl-43405-large.mp4',
-    instagramPostUrl: INSTAGRAM_URL,
-    duration: '0:18',
-    category: 'Mithai & Desserts',
-    tag: 'Dessert',
-    product: {
-      name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-      price: 389,
-      originalPrice: 499,
-      discount: '22% OFF',
-      image: '/assets/products/sweetmonk-bottle-box.png',
-    },
-  },
-  {
-    id: 'reel-4',
-    title: 'Morning Chai Ritual',
+    reelId: 'Df9shwUSPgS',
+    title: 'Daily Morning Chai Ritual',
     caption: 'Your daily cup of tea, now 100% diabetic friendly & keto approved! 🍵🌿',
-    thumbnail: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-cup-of-hot-tea-43389-large.mp4',
-    instagramPostUrl: INSTAGRAM_URL,
+    videoUrl: '/assets/videos/reel-4.mp4',
+    thumbnail: '/assets/sweetmonk-community-chai.jpg',
+    instagramPostUrl: 'https://www.instagram.com/reel/Df9shwUSPgS/',
     duration: '0:25',
     category: 'Chai & Coffee',
     tag: 'Daily Chai',
-    product: {
-      name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-      price: 389,
-      originalPrice: 499,
-      discount: '22% OFF',
-      image: '/assets/products/sweetmonk-bottle-box.png',
-    },
+    product: DEFAULT_PRODUCT,
+  },
+  {
+    id: 'reel-4',
+    reelId: 'Df7Ggw9y7Qw',
+    title: 'Guilt-Free Morning Breakfast',
+    caption: 'Ever heard of 0-sugar healthy breakfast? Sweetened naturally with Sweet Monk drops! 🍓🍞',
+    videoUrl: '/assets/videos/reel-6.mp4',
+    thumbnail: '/assets/blogs/Sweet Monk Wellness Smoothie Ritual-1.png',
+    instagramPostUrl: 'https://www.instagram.com/reel/Df7Ggw9y7Qw/',
+    duration: '0:15',
+    category: 'Breakfast & Bakery',
+    tag: 'Breakfast',
+    product: DEFAULT_PRODUCT,
   },
   {
     id: 'reel-5',
-    title: 'Zero Sugar Snacks & Dips',
+    reelId: 'Df2G0yQIaZ1',
+    title: 'Zero Sugar Fitness Snacks & Dips',
     caption: 'Enjoy your favorite snacks without guilt. Sweetened cleanly with Kosmico Wellness! 🍟🍅',
-    thumbnail: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-dipping-a-french-fry-into-ketchup-42921-large.mp4',
-    instagramPostUrl: INSTAGRAM_URL,
+    videoUrl: '/assets/videos/reel-7.mp4',
+    thumbnail: '/assets/blogs/Sweet Monk Fitness Lifestyle Promotion-4.png',
+    instagramPostUrl: 'https://www.instagram.com/reel/Df2G0yQIaZ1/',
     duration: '0:14',
     category: 'Fitness & Snacks',
     tag: 'Snacks',
-    product: {
-      name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-      price: 389,
-      originalPrice: 499,
-      discount: '22% OFF',
-      image: '/assets/products/sweetmonk-bottle-box.png',
-    },
+    product: DEFAULT_PRODUCT,
   },
   {
     id: 'reel-6',
-    title: 'Fitness Smoothie Bowl',
-    caption: 'Zero carbs, zero artificial sweeteners. The cleanest pre/post workout shake boost! 🥤💪',
-    thumbnail: 'https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=600&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-orange-juice-into-a-glass-42935-large.mp4',
-    instagramPostUrl: INSTAGRAM_URL,
-    duration: '0:20',
-    category: 'Fitness & Snacks',
-    tag: 'Fitness',
-    product: {
-      name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-      price: 389,
-      originalPrice: 499,
-      discount: '22% OFF',
-      image: '/assets/products/sweetmonk-bottle-box.png',
-    },
-  },
-  {
-    id: 'reel-7',
-    title: 'Guilt-Free Bakery & Cakes',
+    reelId: 'DfKK_MsJhbE',
+    title: 'Guilt-Free Healthy Baking',
     caption: 'Heat stable up to 200°C! Bake your favorite cakes, cookies and pies without calories. 🍰🧁',
-    thumbnail: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-decorating-a-chocolate-cake-with-strawberries-43407-large.mp4',
-    instagramPostUrl: INSTAGRAM_URL,
+    videoUrl: '/assets/videos/reel-8.mp4',
+    thumbnail: '/assets/blogs/blog-sugar-free-baking-cake.jpg',
+    instagramPostUrl: 'https://www.instagram.com/reel/DfKK_MsJhbE/',
     duration: '0:19',
     category: 'Breakfast & Bakery',
     tag: 'Baking',
-    product: {
-      name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-      price: 389,
-      originalPrice: 499,
-      discount: '22% OFF',
-      image: '/assets/products/sweetmonk-bottle-box.png',
-    },
+    product: DEFAULT_PRODUCT,
+  },
+  {
+    id: 'reel-7',
+    reelId: 'DfyrQ_ATqDH',
+    title: 'Healthy Shahi Kheer & Sweets',
+    caption: 'Traditional Indian sweets sweetened cleanly with 100% natural Monk Fruit extract! 🍮✨',
+    videoUrl: '/assets/videos/reel-7.mp4',
+    thumbnail: '/assets/dishes/kheer.jpg',
+    instagramPostUrl: 'https://www.instagram.com/reel/DfyrQ_ATqDH/',
+    duration: '0:24',
+    category: 'Mithai & Desserts',
+    tag: 'Mithai',
+    product: DEFAULT_PRODUCT,
   },
 ];
 
@@ -188,13 +162,41 @@ const CATEGORIES: CategoryFilter[] = [
 
 export function VideoGallery() {
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(true);
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [addedItemSuccess, setAddedItemSuccess] = useState<string | null>(null);
 
-  const modalVideoRef = useRef<HTMLVideoElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        videoRef.current.play();
+        setIsPlaying(true);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (selectedVideo) {
+      setIsPlaying(true);
+      setIsMuted(true);
+    }
+  }, [selectedVideo]);
 
   // Cart integration
   const addToCartMutation = useAddToCart();
@@ -214,13 +216,6 @@ export function VideoGallery() {
     if (activeCategory === 'All') return INITIAL_REELS;
     return INITIAL_REELS.filter((r) => r.category === activeCategory);
   }, [activeCategory]);
-
-  const toggleMute = () => {
-    if (modalVideoRef.current) {
-      modalVideoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -257,7 +252,7 @@ export function VideoGallery() {
   const handleAddToCart = (e: React.MouseEvent, item: VideoItem) => {
     e.stopPropagation();
     const prodId = liveProduct?.id || liveProduct?._id || 'sweet-monk-drops';
-    
+
     addToCartMutation.mutate(
       {
         productId: prodId,
@@ -278,7 +273,7 @@ export function VideoGallery() {
   };
 
   return (
-    <section 
+    <section
       className="py-14 md:py-20 bg-gradient-to-b from-background via-emerald-50/25 to-background overflow-hidden relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -316,11 +311,10 @@ export function VideoGallery() {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer ${
-                activeCategory === cat
-                  ? 'bg-emerald-700 text-white shadow-md shadow-emerald-900/20 scale-105'
-                  : 'bg-white hover:bg-emerald-50 text-neutral-700 hover:text-emerald-800 border border-emerald-100/80 shadow-xs'
-              }`}
+              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer ${activeCategory === cat
+                ? 'bg-emerald-700 text-white shadow-md shadow-emerald-900/20 scale-105'
+                : 'bg-white hover:bg-emerald-50 text-neutral-700 hover:text-emerald-800 border border-emerald-100/80 shadow-xs'
+                }`}
             >
               {cat}
             </button>
@@ -361,22 +355,23 @@ export function VideoGallery() {
                 onClick={() => setSelectedVideo(item)}
                 className="group relative flex-none w-[70vw] sm:w-[260px] md:w-[240px] lg:w-[230px] aspect-[9/16] rounded-2xl md:rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-start bg-neutral-900 border-2 border-emerald-100 hover:border-emerald-500 hover:-translate-y-1 flex flex-col justify-between"
               >
-                {/* Background Video Preview */}
+                {/* Dynamic Auto-Playing Looping Video Preview with Poster Fallback */}
                 {item.videoUrl ? (
                   <video
                     src={item.videoUrl}
                     poster={item.thumbnail}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    playsInline
+                    loop
+                    autoPlay
+                    muted
                   />
                 ) : (
                   <img
                     src={item.thumbnail}
                     alt={item.title}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
                   />
                 )}
 
@@ -415,15 +410,15 @@ export function VideoGallery() {
                   </div>
 
                   {/* 🛒 1-Click Shoppable Product Badge */}
-                  <div 
+                  <div
                     onClick={(e) => handleAddToCart(e, item)}
                     className="flex items-center justify-between gap-2 p-1.5 md:p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 transition-all duration-200 cursor-pointer group/buy shadow-xs"
                     title="Add Sweet Monk to Cart"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <img 
-                        src={item.product.image} 
-                        alt="Sweet Monk" 
+                      <img
+                        src={item.product.image}
+                        alt="Sweet Monk"
                         className="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shrink-0 border border-emerald-300 shadow-xs"
                       />
                       <div className="min-w-0 leading-tight">
@@ -444,11 +439,10 @@ export function VideoGallery() {
 
                     <button
                       type="button"
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all shrink-0 ${
-                        addedItemSuccess === item.id
-                          ? 'bg-emerald-500 text-white'
-                          : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs group-hover/buy:scale-110'
-                      }`}
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all shrink-0 ${addedItemSuccess === item.id
+                        ? 'bg-emerald-500 text-white'
+                        : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs group-hover/buy:scale-110'
+                        }`}
                       aria-label="Add to cart"
                     >
                       {addedItemSuccess === item.id ? (
@@ -482,88 +476,99 @@ export function VideoGallery() {
       {/* Fullscreen Reel Popup Modal */}
       {selectedVideo && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
           onClick={() => setSelectedVideo(null)}
         >
           <div
-            className="relative w-full max-w-sm sm:max-w-md aspect-[9/16] max-h-[85vh] rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/10 flex flex-col justify-between"
+            className="relative w-full max-w-sm sm:max-w-md max-h-[92vh] rounded-3xl overflow-hidden bg-zinc-950 shadow-2xl border border-emerald-500/30 flex flex-col justify-between"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Video Player */}
-            {selectedVideo.videoUrl ? (
-              <video
-                ref={modalVideoRef}
-                src={selectedVideo.videoUrl}
-                poster={selectedVideo.thumbnail}
-                autoPlay
-                loop
-                playsInline
-                muted={isMuted}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            ) : (
-              <img
-                src={selectedVideo.thumbnail}
-                alt={selectedVideo.title}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            )}
+            {/* Modal Video Player: Simple clean video preview (No profile header) */}
+            <div 
+              className="relative aspect-[9/16] max-h-[62vh] sm:max-h-[68vh] bg-black cursor-pointer overflow-hidden flex items-center justify-center group/player"
+              onClick={togglePlay}
+            >
+              {/* Top Controls Overlay on Video: Tag + Mute (Silent) & Close Buttons */}
+              <div className="absolute top-0 inset-x-0 p-3.5 z-20 flex items-center justify-between pointer-events-none">
+                <span className="text-[10px] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm">
+                  {selectedVideo.tag}
+                </span>
 
-            {/* Top Modal Controls */}
-            <div className="relative z-10 flex items-center justify-between p-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
-              <div className="flex items-center gap-2.5 text-white">
-                <img
-                  src="/logo.png"
-                  alt="Kosmico Wellness"
-                  className="w-8 h-8 object-contain rounded-full bg-white p-0.5 shadow-md border border-emerald-400"
-                />
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold tracking-wide flex items-center gap-1 leading-tight">
-                    <span>Kosmico</span>
-                    <span className="text-emerald-400 font-extrabold">Wellness</span>
-                  </span>
-                  <span className="text-[10px] text-white/70">@kosmico_wellness</span>
+                <div className="flex items-center gap-2 pointer-events-auto">
+                  {/* Silent / Unmute Button */}
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    title={isMuted ? 'Click to Unmute' : 'Click to Mute'}
+                  >
+                    {isMuted ? (
+                      <VolumeX className="w-4 h-4 text-white/80" />
+                    ) : (
+                      <Volume2 className="w-4 h-4 text-emerald-400" />
+                    )}
+                  </button>
+
+                  {/* Close Button */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedVideo(null)}
+                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
+                    aria-label="Close"
+                    title="Close"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 transition-colors cursor-pointer"
-                  aria-label={isMuted ? 'Unmute' : 'Mute'}
-                >
-                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedVideo(null)}
-                  className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 transition-colors cursor-pointer"
-                  aria-label="Close"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+              {/* Native Video Element */}
+              <video
+                ref={videoRef}
+                src={selectedVideo.videoUrl}
+                poster={selectedVideo.thumbnail}
+                className="w-full h-full object-cover"
+                playsInline
+                loop
+                autoPlay
+                muted={isMuted}
+                controls={false}
+              />
+
+              {/* Play/Pause Overlay Icon when paused */}
+              {!isPlaying && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-10">
+                  <div className="w-14 h-14 rounded-full bg-emerald-600/90 text-white border-2 border-white flex items-center justify-center shadow-xl">
+                    <Play className="w-6 h-6 fill-current translate-x-0.5" />
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Bottom Modal Info + Shoppable Box + Instagram Link */}
-            <div className="relative z-10 p-5 bg-gradient-to-t from-black/95 via-black/70 to-transparent text-white space-y-3">
-              <div>
-                <h4 className="font-serif font-bold text-base md:text-lg text-amber-300">
-                  {selectedVideo.title}
-                </h4>
-                <p className="text-xs text-white/80 leading-relaxed mt-1 line-clamp-2">
-                  {selectedVideo.caption}
-                </p>
+            <div className="p-3.5 bg-zinc-900/95 border-t border-white/10 text-white space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <h4 className="font-serif font-bold text-sm text-amber-300 line-clamp-1">
+                    {selectedVideo.title}
+                  </h4>
+                  <p className="text-[11px] text-white/80 line-clamp-1 mt-0.5">
+                    {selectedVideo.caption}
+                  </p>
+                </div>
+                <span className="text-[9px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-semibold shrink-0">
+                  {selectedVideo.tag}
+                </span>
               </div>
 
               {/* 🛒 Shoppable Product Card inside Modal */}
-              <div className="flex items-center justify-between p-2.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20">
-                <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center justify-between p-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15">
+                <div className="flex items-center gap-2 min-w-0">
                   <img
                     src={selectedVideo.product.image}
                     alt={selectedVideo.product.name}
-                    className="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-emerald-300 shadow-xs shrink-0"
+                    className="w-10 h-10 rounded-lg object-contain bg-white p-0.5 border border-emerald-300 shadow-xs shrink-0"
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white leading-tight truncate">
@@ -584,7 +589,7 @@ export function VideoGallery() {
                 <button
                   type="button"
                   onClick={(e) => handleAddToCart(e, selectedVideo)}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all cursor-pointer shrink-0"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1 shadow-md active:scale-95 transition-all cursor-pointer shrink-0"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   <span>{addedItemSuccess === selectedVideo.id ? 'Added!' : 'Buy Now'}</span>
@@ -596,11 +601,11 @@ export function VideoGallery() {
                 href={selectedVideo.instagramPostUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-[#0a7a40] to-emerald-800 hover:from-emerald-700 hover:via-emerald-800 hover:to-emerald-900 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg border border-emerald-500/30 transition-all hover:scale-[1.02] active:scale-98"
+                className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 via-[#0a7a40] to-emerald-800 hover:from-emerald-700 hover:via-emerald-800 hover:to-emerald-900 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md border border-emerald-500/30 transition-all hover:scale-[1.01] active:scale-98"
               >
-                <InstagramIcon className="w-4 h-4 text-emerald-200" />
-                <span>Watch Reel on Instagram</span>
-                <ExternalLink className="w-3.5 h-3.5 text-emerald-200" />
+                <InstagramIcon className="w-3.5 h-3.5 text-emerald-200" />
+                <span>Open Reel in Instagram App / Browser</span>
+                <ExternalLink className="w-3 h-3 text-emerald-200" />
               </a>
             </div>
           </div>
