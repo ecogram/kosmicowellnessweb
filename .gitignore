@@ -71,6 +71,7 @@ Desktop.ini
 
 # ── Media, Temporary & Scratch Files ──────────────
 *.mp4
+!frontend/public/assets/videos/*.mp4
 scratch_*.js
 backend/scratch_*.js
 scratch/
