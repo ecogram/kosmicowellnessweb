@@ -137,19 +137,6 @@ const INITIAL_REELS: VideoItem[] = [
     tag: 'Baking',
     product: DEFAULT_PRODUCT,
   },
-  {
-    id: 'reel-7',
-    reelId: 'DfyrQ_ATqDH',
-    title: 'Healthy Shahi Kheer & Sweets',
-    caption: 'Traditional Indian sweets sweetened cleanly with 100% natural Monk Fruit extract! 🍮✨',
-    videoUrl: '/assets/videos/reel-7.mp4',
-    thumbnail: '/assets/dishes/kheer.jpg',
-    instagramPostUrl: 'https://www.instagram.com/reel/DfyrQ_ATqDH/',
-    duration: '0:24',
-    category: 'Mithai & Desserts',
-    tag: 'Mithai',
-    product: DEFAULT_PRODUCT,
-  },
 ];
 
 const CATEGORIES: CategoryFilter[] = [
@@ -376,20 +363,7 @@ export function VideoGallery() {
                 )}
 
                 {/* Subtle Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/40 group-hover:from-black/95 transition-opacity" />
-
-                {/* Top Reel Tag & Duration Badge */}
-                <div className="relative top-0 left-0 right-0 p-3 flex items-center justify-between text-white/90 z-10">
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[10px] font-medium">
-                    <InstagramIcon className="w-3 h-3 text-emerald-400" />
-                    <span>{item.tag}</span>
-                  </div>
-                  {item.duration && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-md text-white/80">
-                      {item.duration}
-                    </span>
-                  )}
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-opacity pointer-events-none" />
 
                 {/* Center Animated Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
@@ -398,21 +372,12 @@ export function VideoGallery() {
                   </div>
                 </div>
 
-                {/* Bottom Content: Info + 🛒 Shoppable Product Tag */}
-                <div className="relative bottom-0 inset-x-0 p-3 md:p-3.5 z-10 text-white space-y-2">
-                  <div>
-                    <h3 className="font-semibold text-sm leading-snug line-clamp-1 mb-0.5 text-white group-hover:text-amber-300 transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-[10px] md:text-[11px] text-white/70 line-clamp-1 leading-relaxed">
-                      {item.caption}
-                    </p>
-                  </div>
-
+                {/* Bottom Content: Only 🛒 Shoppable Sweet Monk Product Tag */}
+                <div className="relative bottom-0 inset-x-0 p-3 md:p-3.5 z-10 text-white">
                   {/* 🛒 1-Click Shoppable Product Badge */}
                   <div
                     onClick={(e) => handleAddToCart(e, item)}
-                    className="flex items-center justify-between gap-2 p-1.5 md:p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 transition-all duration-200 cursor-pointer group/buy shadow-xs"
+                    className="flex items-center justify-between gap-2 p-1.5 md:p-2 rounded-xl bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/20 transition-all duration-200 cursor-pointer group/buy shadow-md"
                     title="Add Sweet Monk to Cart"
                   >
                     <div className="flex items-center gap-2 min-w-0">
@@ -488,39 +453,33 @@ export function VideoGallery() {
               className="relative aspect-[9/16] max-h-[62vh] sm:max-h-[68vh] bg-black cursor-pointer overflow-hidden flex items-center justify-center group/player"
               onClick={togglePlay}
             >
-              {/* Top Controls Overlay on Video: Tag + Mute (Silent) & Close Buttons */}
-              <div className="absolute top-0 inset-x-0 p-3.5 z-20 flex items-center justify-between pointer-events-none">
-                <span className="text-[10px] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-300 border border-emerald-500/30 font-semibold shadow-sm">
-                  {selectedVideo.tag}
-                </span>
+              {/* Top Controls Overlay on Video: Mute (Silent) & Close Buttons */}
+              <div className="absolute top-0 right-0 p-3.5 z-20 flex items-center gap-2 pointer-events-auto">
+                {/* Silent / Unmute Button */}
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
+                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                  title={isMuted ? 'Click to Unmute' : 'Click to Mute'}
+                >
+                  {isMuted ? (
+                    <VolumeX className="w-4 h-4 text-white/80" />
+                  ) : (
+                    <Volume2 className="w-4 h-4 text-emerald-400" />
+                  )}
+                </button>
 
-                <div className="flex items-center gap-2 pointer-events-auto">
-                  {/* Silent / Unmute Button */}
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
-                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                    title={isMuted ? 'Click to Unmute' : 'Click to Mute'}
-                  >
-                    {isMuted ? (
-                      <VolumeX className="w-4 h-4 text-white/80" />
-                    ) : (
-                      <Volume2 className="w-4 h-4 text-emerald-400" />
-                    )}
-                  </button>
-
-                  {/* Close Button */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedVideo(null)}
-                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
-                    aria-label="Close"
-                    title="Close"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
+                {/* Close Button */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedVideo(null)}
+                  className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
+                  aria-label="Close"
+                  title="Close"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
 
               {/* Native Video Element */}
@@ -548,20 +507,6 @@ export function VideoGallery() {
 
             {/* Bottom Modal Info + Shoppable Box + Instagram Link */}
             <div className="p-3.5 bg-zinc-900/95 border-t border-white/10 text-white space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <h4 className="font-serif font-bold text-sm text-amber-300 line-clamp-1">
-                    {selectedVideo.title}
-                  </h4>
-                  <p className="text-[11px] text-white/80 line-clamp-1 mt-0.5">
-                    {selectedVideo.caption}
-                  </p>
-                </div>
-                <span className="text-[9px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-semibold shrink-0">
-                  {selectedVideo.tag}
-                </span>
-              </div>
-
               {/* 🛒 Shoppable Product Card inside Modal */}
               <div className="flex items-center justify-between p-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15">
                 <div className="flex items-center gap-2 min-w-0">
