@@ -13,6 +13,7 @@ import { Ingredients } from '../features/home/Ingredients';
 import { HowItWorks } from '../features/home/HowItWorks';
 import { Comparison } from '../features/home/Comparison';
 import { Lifestyle } from '../features/home/Lifestyle';
+import { VideoGallery } from '../features/home/VideoGallery';
 import { Reviews } from '../features/home/Reviews';
 import { Faq } from '../features/home/Faq';
 import { FinalCta } from '../features/home/FinalCta';
@@ -104,6 +105,7 @@ export function Home() {
       <HowItWorks />
       <Comparison />
       <Lifestyle />
+      <VideoGallery />
       <Reviews />
       <Faq />
       <FinalCta />
