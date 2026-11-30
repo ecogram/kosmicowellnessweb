@@ -340,7 +340,7 @@ export function VideoGallery() {
               <div
                 key={item.id}
                 onClick={() => setSelectedVideo(item)}
-                className="group relative flex-none w-[70vw] sm:w-[260px] md:w-[240px] lg:w-[230px] aspect-[9/16] rounded-2xl md:rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-start bg-neutral-900 border-2 border-emerald-100 hover:border-emerald-500 hover:-translate-y-1 flex flex-col justify-between"
+                className="group relative flex-none w-[70vw] sm:w-[260px] md:w-[240px] lg:w-[230px] aspect-[9/16] rounded-2xl md:rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-start bg-neutral-900 border-2 border-emerald-100 hover:border-emerald-500 hover:-translate-y-1 flex flex-col justify-end"
               >
                 {/* Dynamic Auto-Playing Looping Video Preview with Poster Fallback */}
                 {item.videoUrl ? (
@@ -363,7 +363,7 @@ export function VideoGallery() {
                 )}
 
                 {/* Subtle Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:from-black/90 transition-opacity pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent group-hover:from-black/95 transition-opacity pointer-events-none" />
 
                 {/* Center Animated Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
@@ -372,8 +372,8 @@ export function VideoGallery() {
                   </div>
                 </div>
 
-                {/* Bottom Content: Only 🛒 Shoppable Sweet Monk Product Tag */}
-                <div className="relative bottom-0 inset-x-0 p-3 md:p-3.5 z-10 text-white">
+                {/* Bottom Content: Only 🛒 Shoppable Sweet Monk Product Tag pinned to bottom */}
+                <div className="absolute bottom-0 inset-x-0 p-3 md:p-3.5 z-10 text-white">
                   {/* 🛒 1-Click Shoppable Product Badge */}
                   <div
                     onClick={(e) => handleAddToCart(e, item)}
