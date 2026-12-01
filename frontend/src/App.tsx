@@ -72,6 +72,7 @@ const ReturnsRefunds = lazyWithRetry(() => import('./pages/ReturnsRefunds').then
 const BlogListPage = lazyWithRetry(() => import('./pages/BlogListPage').then(m => ({ default: m.BlogListPage })));
 const BlogPostPage = lazyWithRetry(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
 const CommunityPage = lazyWithRetry(() => import('./pages/CommunityPage').then(m => ({ default: m.CommunityPage })));
+const VideoGalleryPage = lazyWithRetry(() => import('./pages/VideoGalleryPage').then(m => ({ default: m.VideoGalleryPage })));
 
 // Global Loading Fallback
 const PageLoadingFallback = () => (
@@ -169,6 +170,7 @@ function App() {
 
                     {/* Marketing & Info Pages */}
                     <Route path="/community" element={<CommunityPage />} />
+                    <Route path="/videos" element={<VideoGalleryPage />} />
                     <Route path="/blog" element={<BlogListPage />} />
                     <Route path="/blog/:slug" element={<BlogPostPage />} />
                     <Route path="/about" element={<About />} />

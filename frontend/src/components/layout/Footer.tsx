@@ -60,6 +60,14 @@ export function Footer() {
                   <span className="text-[10px] bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded-sm">History</span>
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/videos"
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5 pt-0.5"
+                >
+                  <span>Video Gallery</span>
+                </Link>
+              </li>
             </ul>
           </div>
 
