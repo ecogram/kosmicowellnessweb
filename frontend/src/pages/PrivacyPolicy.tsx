@@ -205,9 +205,40 @@ export function PrivacyPolicy() {
             </table>
           </div>
 
-          <p>
+          <p className="mb-4">
             We do not sell your personal data to third parties for advertising
             purposes.
+          </p>
+
+          <h3 className="text-xl font-bold text-primary mb-3 mt-6">
+            4.1 Cookies and Analytics Tools
+          </h3>
+
+          <p className="mb-4">
+            We use cookies and analytics tools, including Google Analytics,
+            HubSpot, and Meta Pixel, to understand how visitors use our website
+            and to measure our marketing. These tools may collect your IP
+            address, device and browser details, pages viewed, referral source,
+            and, if you sign in or submit a form, your email address.
+          </p>
+
+          <p className="mb-4">
+            We use this information only to operate and improve our website,
+            communicate with you, and measure our advertising, and we do not
+            sell your personal data.
+          </p>
+
+          <p>
+            You can manage cookies through your browser settings and may
+            withdraw your consent or request access to, correction of, or
+            deletion of your personal data at any time by writing to{' '}
+            <a
+              href="mailto:support@kosmicowellness.com"
+              className="text-primary hover:underline"
+            >
+              support@kosmicowellness.com
+            </a>
+            .
           </p>
         </section>
 

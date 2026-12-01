@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/useAuthStore';
+import { identifyInHubSpot } from '../lib/hubspot';
 import { Contact, User, ArrowLeft, ShieldCheck, Sparkles, Lock } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
@@ -255,6 +256,7 @@ export const Register: React.FC = () => {
         } catch (profileErr) {
           console.warn('Profile fetch after register notice:', profileErr);
         }
+        identifyInHubSpot(userObj?.email);
         setTimeout(() => {
           setIsVerifyingModal(false);
           navigate('/');

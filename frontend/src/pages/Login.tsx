@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/useAuthStore';
+import { identifyInHubSpot } from '../lib/hubspot';
 import { Contact, ArrowLeft, ShieldCheck, Sparkles, Lock } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
@@ -237,6 +238,7 @@ export const Login: React.FC = () => {
         } catch (profileErr) {
           console.warn('Profile fetch after login notice:', profileErr);
         }
+        identifyInHubSpot(userObj?.email);
       }
 
       setTimeout(() => {

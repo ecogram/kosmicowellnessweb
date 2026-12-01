@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import React, { useEffect, Suspense, lazy } from 'react';
@@ -9,6 +9,7 @@ import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { RealtimeProvider } from './components/layout/RealtimeProvider';
 import { useAuthStore } from './store/useAuthStore';
 import { api } from './services/api';
+import { identifyInHubSpot, trackHubSpotPageView } from './lib/hubspot';
 import { Analytics } from '@vercel/analytics/react';
 
 // Helper to automatically recover from Vite dynamic import chunk mismatch when a new version is deployed
@@ -94,6 +95,13 @@ const queryClient = new QueryClient({
 // AuthInit preserves persistent login state and keeps profile in live sync with mobile app
 const AuthInit = ({ children }: { children: React.ReactNode }) => {
   const { accessToken, setAuth, updateUser, setLoading } = useAuthStore();
+  const userEmail = useAuthStore((state) => state.user?.email);
+
+  useEffect(() => {
+    if (userEmail) {
+      identifyInHubSpot(userEmail);
+    }
+  }, [userEmail]);
 
   useEffect(() => {
     if (!accessToken) {
@@ -145,12 +153,23 @@ const AuthInit = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
+const HubSpotRouteTracker = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    trackHubSpotPageView(location.pathname + location.search);
+  }, [location.pathname, location.search]);
+
+  return null;
+};
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ErrorBoundary>
         <Toaster position="top-center" reverseOrder={false} />
         <BrowserRouter>
+          <HubSpotRouteTracker />
           <AuthInit>
             <RealtimeProvider>
               <Suspense fallback={<PageLoadingFallback />}>
