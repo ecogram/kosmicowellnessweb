@@ -304,7 +304,7 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     }
   },
   {
-    id: '17',
+    id: '38',
     slug: 'how-hidden-sugar-causes-fatty-liver-and-belly-fat',
     title: 'How Hidden Sugar Drives Fatty Liver (NAFLD) & Visceral Belly Fat: The 30-Day Zero-Sugar Protocol',
     titleHinglish: 'Pet Ki Ziddi Charbi Aur Fatty Liver Ka Asli Kaaran: Janein Kaise Bina Cheeni Ke Liver Ko Reverse Karein',
@@ -674,7 +674,7 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     }
   },
   {
-    id: '20',
+    id: '39',
     slug: 'how-to-quit-sugar-without-sacrificing-sweets-weight-loss',
     title: 'How to Cut 500 Calories Daily Without Giving Up Sweets: The Monk Fruit Weight Loss Blueprint',
     titleHinglish: 'Bina Meetha Chhode Pait Ki Charbi Aur Calories Kaise Ghatayein? Zero Sugar Transformation Guide',
@@ -787,7 +787,7 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     }
   },
   {
-    id: '22',
+    id: '40',
     slug: 'sugar-free-7-day-wellness-reset',
     title: '7-Day Sugar-Free Wellness Reset: A Gentle Start to Better Energy and Fewer Cravings',
     titleHinglish: '7-Day Sugar-Free Wellness Reset: Energy Aur Cravings Control Ke Liye Soft Start',

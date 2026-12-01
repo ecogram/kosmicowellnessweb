@@ -492,7 +492,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
     }
   },
   {
-    id: '22',
+    id: '41',
     slug: 'keto-weight-loss-sweet-monk-zero-calorie-sweetener-guide',
     title: 'Keto Weight Loss Guide: How Sweet Monk Drops Accelerate Fat Burning Without Sacrificing Taste',
     titleHinglish: 'Keto Weight Loss Guide: Sweet Monk Drops Fat Burning Ko Kaise Accelerate Karte Hain Bina Taste Se Balidan Diye',
@@ -793,7 +793,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
     }
   },
   {
-    id: '21',
+    id: '42',
     slug: 'zero-sugar-daily-routine-sweet-monk',
     title: 'Zero-Sugar Daily Routine: 7 Simple Sweet Monk Swaps for Tea, Coffee & Desserts',
     titleHinglish: 'Zero-Sugar Daily Routine: Chai, Coffee Aur Desserts Ke Liye Sweet Monk Swaps',

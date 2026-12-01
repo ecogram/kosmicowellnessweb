@@ -541,7 +541,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
     }
   },
   {
-    id: '23',
+    id: '37',
     slug: 'festive-sweets-without-sugar-spike',
     title: 'Festive Sweets Without the Sugar Spike: How to Celebrate Smartly with Sweet Monk',
     titleHinglish: 'Festive Sweets Without Sugar Spike: Smart Celebration Ke Liye Sweet Monk',
