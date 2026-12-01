@@ -5,6 +5,48 @@ import { api } from '../../services/api';
 import toast from 'react-hot-toast';
 
 const STORAGE_SUBMITTED_KEY = 'kosmico_lead_submitted_v1';
+const STORAGE_SUBMITTED_PHONES_KEY = 'kosmico_lead_submitted_phones_v1';
+
+const COUNTRY_CODES = [
+  { code: '+91', label: '🇮🇳 +91', name: 'India' },
+  { code: '+1', label: '🇺🇸 +1', name: 'USA / Canada' },
+  { code: '+44', label: '🇬🇧 +44', name: 'UK' },
+  { code: '+971', label: '🇦🇪 +971', name: 'UAE' },
+  { code: '+61', label: '🇦🇺 +61', name: 'Australia' },
+  { code: '+65', label: '🇸🇬 +65', name: 'Singapore' },
+  { code: '+966', label: '🇸🇦 +966', name: 'Saudi Arabia' },
+  { code: '+974', label: '🇶🇦 +974', name: 'Qatar' },
+  { code: '+49', label: '🇩🇪 +49', name: 'Germany' },
+  { code: '+60', label: '🇲🇾 +60', name: 'Malaysia' },
+  { code: '+977', label: '🇳🇵 +977', name: 'Nepal' },
+  { code: '+880', label: '🇧🇩 +880', name: 'Bangladesh' },
+  { code: '+94', label: '🇱🇰 +94', name: 'Sri Lanka' },
+] as const;
+
+const getSubmittedPhones = (): string[] => {
+  try {
+    const raw = localStorage.getItem(STORAGE_SUBMITTED_PHONES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const saveSubmittedPhone = (fullPhone: string): void => {
+  try {
+    const existing = getSubmittedPhones();
+    if (!existing.includes(fullPhone)) {
+      localStorage.setItem(
+        STORAGE_SUBMITTED_PHONES_KEY,
+        JSON.stringify([...existing, fullPhone])
+      );
+    }
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+};
 
 // Page-specific dismiss tracking:
 // Agar user ne '/shop' par cut (✖) kiya, toh sirf '/shop' dismiss hoga.
@@ -17,6 +59,7 @@ export const LeadCapturePopup: React.FC = () => {
 
   const [isOpen, setIsOpen] = useState(false);
   const [fullName, setFullName] = useState('');
+  const [countryCode, setCountryCode] = useState('+91');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -114,14 +157,24 @@ export const LeadCapturePopup: React.FC = () => {
       return;
     }
 
-    if (!phoneNumber || phoneNumber.length !== 10) {
+    if (!phoneNumber || phoneNumber.length !== 10 || !/^\d{10}$/.test(phoneNumber)) {
       setError('Please enter a valid 10-digit mobile number');
       return;
     }
 
     // Validate Indian mobile numbers starting with 6, 7, 8, 9
-    if (!/^[6-9]\d{9}$/.test(phoneNumber)) {
+    if (countryCode === '+91' && !/^[6-9]\d{9}$/.test(phoneNumber)) {
       setError('Please enter a valid 10-digit Indian mobile number');
+      return;
+    }
+
+    const fullPhoneNumber = `${countryCode}${phoneNumber}`;
+
+    // Prevent duplicate submission for the same phone number in this browser
+    if (getSubmittedPhones().includes(fullPhoneNumber)) {
+      const alreadyMsg = 'You have already filled the form.';
+      setError(alreadyMsg);
+      toast.error(alreadyMsg);
       return;
     }
 
@@ -131,19 +184,33 @@ export const LeadCapturePopup: React.FC = () => {
     try {
       await api.post('/leads/capture', {
         name: fullName.trim(),
-        phoneNumber,
+        phoneNumber: fullPhoneNumber,
         page: location.pathname,
         source: 'web_popup',
       });
 
+      saveSubmittedPhone(fullPhoneNumber);
       setSubmitted(true);
       localStorage.setItem(STORAGE_SUBMITTED_KEY, 'true');
       toast.success('Details saved! Our team will contact you soon.');
     } catch (err: any) {
-      console.warn('Lead capture fallback:', err?.message);
-      // Show success message even if API fails (offline/error)
-      setSubmitted(true);
-      localStorage.setItem(STORAGE_SUBMITTED_KEY, 'true');
+      const status = err?.response?.status;
+      const serverMsg: string | undefined = err?.response?.data?.message;
+
+      if (status === 409 || (serverMsg && serverMsg.toLowerCase().includes('already'))) {
+        const alreadyMsg = 'You have already filled the form.';
+        saveSubmittedPhone(fullPhoneNumber);
+        setError(alreadyMsg);
+        toast.error(alreadyMsg);
+      } else if (status === 400 && serverMsg) {
+        setError(serverMsg);
+      } else {
+        console.warn('Lead capture fallback:', err?.message);
+        // Show success message even if API fails (offline/error)
+        saveSubmittedPhone(fullPhoneNumber);
+        setSubmitted(true);
+        localStorage.setItem(STORAGE_SUBMITTED_KEY, 'true');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -218,10 +285,21 @@ export const LeadCapturePopup: React.FC = () => {
                   <span>WhatsApp Number to Claim Code:</span>
                 </label>
                 <div className="relative flex items-center">
-                  <div className="absolute left-3.5 flex items-center gap-1.5 text-neutral-500 font-semibold text-sm pointer-events-none">
-                    <span>🇮🇳</span>
-                    <span>+91</span>
-                  </div>
+                  <select
+                    aria-label="Country code"
+                    value={countryCode}
+                    onChange={(e) => {
+                      setCountryCode(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    className="absolute left-2 z-10 bg-transparent py-2 pl-1.5 pr-1 text-neutral-700 font-semibold text-sm focus:outline-none cursor-pointer border-r border-neutral-200"
+                  >
+                    {COUNTRY_CODES.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -229,7 +307,7 @@ export const LeadCapturePopup: React.FC = () => {
                     value={phoneNumber}
                     onChange={handlePhoneChange}
                     maxLength={10}
-                    className="w-full pl-20 pr-4 py-3 bg-neutral-50 border border-neutral-300 focus:border-emerald-600 focus:bg-white focus:outline-none rounded-2xl text-sm font-semibold tracking-wider text-neutral-900 transition-all placeholder:text-neutral-400"
+                    className="w-full pl-28 pr-4 py-3 bg-neutral-50 border border-neutral-300 focus:border-emerald-600 focus:bg-white focus:outline-none rounded-2xl text-sm font-semibold tracking-wider text-neutral-900 transition-all placeholder:text-neutral-400"
                   />
                 </div>
                 {error && <p className="text-xs text-red-600 font-medium pl-1">{error}</p>}
