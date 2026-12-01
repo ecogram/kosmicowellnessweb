@@ -95,7 +95,7 @@ export function Navbar() {
     { name: 'Care Hub', path: '/care' },
     { name: 'Blog', path: '/blog' },
     { name: 'About', path: '/about' },
-    { name: 'What is Monk Fruit?', path: '/what-is-monk-fruit' },
+    { name: 'Why Monk Fruit?', path: '/what-is-monk-fruit' },
   ];
 
   return (
