@@ -15,6 +15,7 @@ import { INSTAGRAM_URL } from '../../utils/constants';
 import { useAddToCart } from '../../hooks/useCart';
 import { useCartDrawerStore } from '../../store/useCartDrawerStore';
 import { useProducts } from '../../hooks/useProducts';
+import toast from 'react-hot-toast';
 
 // Instagram SVG Icon component
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -193,8 +194,15 @@ export function VideoGallery() {
 
   // Resolve actual live product ID if available from database
   const liveProduct = useMemo(() => {
-    if (Array.isArray(productsData) && productsData.length > 0) {
-      return productsData[0];
+    const list = Array.isArray(productsData)
+      ? productsData
+      : productsData?.products;
+    if (Array.isArray(list) && list.length > 0) {
+      return (
+        list.find((p: any) =>
+          (p.name || p.title || '').toLowerCase().includes('sweet monk')
+        ) || list[0]
+      );
     }
     return null;
   }, [productsData]);
@@ -284,7 +292,11 @@ export function VideoGallery() {
   // 🛒 Handle Direct Add to Cart from Shoppable Reel
   const handleAddToCart = (e: React.MouseEvent, item: VideoItem) => {
     e.stopPropagation();
-    const prodId = liveProduct?.id || liveProduct?._id || 'sweet-monk-drops';
+    const prodId = liveProduct?._id || liveProduct?.id;
+    if (!prodId) {
+      toast.error('Product is still loading, please try again.');
+      return;
+    }
 
     addToCartMutation.mutate(
       {
