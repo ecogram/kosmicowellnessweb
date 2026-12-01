@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { SEO } from '../components/SEO';
 import { BLOG_POSTS } from '../data/blogsData';
-import { Clock, Calendar, ArrowRight, Sparkles, Bot, ShoppingBag, Languages, Images } from 'lucide-react';
+import { Clock, Calendar, ArrowRight, Sparkles, /* Bot, ShoppingBag, */ Languages, Images } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const blogListSchema = {
@@ -322,6 +322,7 @@ export function BlogListPage() {
         </div>
 
         {/* Bottom Interactive Wellness Callout Banner */}
+        {/* AI Consultant CTA banner temporarily hidden
         <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-emerald-700/50 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider border border-white/20">
@@ -355,6 +356,7 @@ export function BlogListPage() {
             </Link>
           </div>
         </div>
+        */}
 
       </Container>
     </div>

@@ -4,7 +4,7 @@ import { AnnouncementBar } from '../components/layout/AnnouncementBar';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { WhatsAppButton } from '../components/layout/WhatsAppButton';
-import { AiConsultantButton } from '../components/layout/AiConsultantButton';
+// import { AiConsultantButton } from '../components/layout/AiConsultantButton';
 import { CartDrawer } from '../components/cart/CartDrawer';
 import { LeadCapturePopup } from '../components/common/LeadCapturePopup';
 
@@ -40,7 +40,7 @@ export function MainLayout() {
             paddingRight: 'max(1rem, env(safe-area-inset-right))',
           }}
         >
-          <AiConsultantButton />
+          {/* <AiConsultantButton /> */}
           <WhatsAppButton />
         </div>
         <CartDrawer />

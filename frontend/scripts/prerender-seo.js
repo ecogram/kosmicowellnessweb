@@ -65,12 +65,12 @@ const STATIC_PAGES = [
     description: 'Kosmico Care dedicated customer wellness portal. Order support, diabetic consultation, and wellness advice.',
     keywords: 'kosmico care, customer support, diabetes support india',
   },
-  {
-    path: '/ai-consultant',
-    title: 'AI Wellness Consultant | Kosmico Wellness',
-    description: 'Personalized AI sugar-free living and diabetic nutrition consultant by Kosmico Wellness.',
-    keywords: 'ai health consultant, sugar free diet plan, diabetic diet consultant',
-  },
+  // {
+  //   path: '/ai-consultant',
+  //   title: 'AI Wellness Consultant | Kosmico Wellness',
+  //   description: 'Personalized AI sugar-free living and diabetic nutrition consultant by Kosmico Wellness.',
+  //   keywords: 'ai health consultant, sugar free diet plan, diabetic diet consultant',
+  // },
   {
     path: '/community',
     title: 'Community Hub — Kosmico Wellness',

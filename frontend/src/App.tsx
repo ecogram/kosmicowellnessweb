@@ -57,7 +57,7 @@ const Wishlist = lazyWithRetry(() => import('./pages/Wishlist').then(m => ({ def
 const Coupons = lazyWithRetry(() => import('./pages/Coupons').then(m => ({ default: m.Coupons })));
 const Notifications = lazyWithRetry(() => import('./pages/Notifications').then(m => ({ default: m.Notifications })));
 const CarePage = lazyWithRetry(() => import('./pages/CarePage').then(m => ({ default: m.CarePage })));
-const AiConsultantPage = lazyWithRetry(() => import('./pages/AiConsultantPage').then(m => ({ default: m.AiConsultantPage })));
+// const AiConsultantPage = lazyWithRetry(() => import('./pages/AiConsultantPage').then(m => ({ default: m.AiConsultantPage })));
 const About = lazyWithRetry(() => import('./pages/About').then(m => ({ default: m.About })));
 const BenefitsPage = lazyWithRetry(() => import('./pages/BenefitsPage').then(m => ({ default: m.BenefitsPage })));
 const IngredientsPage = lazyWithRetry(() => import('./pages/IngredientsPage').then(m => ({ default: m.IngredientsPage })));
@@ -161,7 +161,7 @@ function App() {
                     <Route path="/shop" element={<Shop />} />
                     <Route path="/products" element={<Shop />} />
                     <Route path="/care" element={<CarePage />} />
-                    <Route path="/ai-consultant" element={<AiConsultantPage />} />
+                    {/* <Route path="/ai-consultant" element={<AiConsultantPage />} /> */}
                     <Route path="/products/:slug" element={<ProductDetails />} />
                     <Route path="/wishlist" element={<Wishlist />} />
                     <Route path="/coupons" element={<Coupons />} />
