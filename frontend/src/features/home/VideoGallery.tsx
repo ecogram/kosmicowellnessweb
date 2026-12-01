@@ -152,6 +152,7 @@ export function VideoGallery() {
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [addedItemSuccess, setAddedItemSuccess] = useState<string | null>(null);
 
@@ -203,6 +204,51 @@ export function VideoGallery() {
     if (activeCategory === 'All') return INITIAL_REELS;
     return INITIAL_REELS.filter((r) => r.category === activeCategory);
   }, [activeCategory]);
+
+  // Reset to first slide when category changes
+  useEffect(() => {
+    setActiveIndex(0);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  }, [activeCategory]);
+
+  const handleCarouselScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container || filteredReels.length === 0) return;
+
+    const maxScroll = container.scrollWidth - container.clientWidth;
+    if (maxScroll <= 0) {
+      setActiveIndex(0);
+      return;
+    }
+
+    if (container.scrollLeft >= maxScroll - 8) {
+      setActiveIndex(filteredReels.length - 1);
+      return;
+    }
+
+    const firstCard = container.children[0] as HTMLElement | undefined;
+    const step = firstCard ? firstCard.offsetWidth + 16 : 250;
+    const index = Math.min(
+      filteredReels.length - 1,
+      Math.max(0, Math.round(container.scrollLeft / step))
+    );
+    setActiveIndex(index);
+  };
+
+  const scrollToIndex = (index: number) => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const targetCard = container.children[index] as HTMLElement | undefined;
+    if (targetCard) {
+      container.scrollTo({
+        left: targetCard.offsetLeft - container.offsetLeft,
+        behavior: 'smooth',
+      });
+      setActiveIndex(index);
+    }
+  };
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -333,6 +379,7 @@ export function VideoGallery() {
           {/* Horizontal Scrollable Reel Track */}
           <div
             ref={scrollContainerRef}
+            onScroll={handleCarouselScroll}
             className="flex gap-4 md:gap-5 overflow-x-auto pb-4 pt-1 px-1 scrollbar-none snap-x snap-mandatory scroll-smooth"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
@@ -422,6 +469,33 @@ export function VideoGallery() {
             ))}
           </div>
         </div>
+
+        {/* Centered Pagination Dots */}
+        {filteredReels.length > 1 && (
+          <div
+            className="flex items-center justify-center gap-2 mt-4"
+            role="navigation"
+            aria-label="Video gallery pagination"
+          >
+            {filteredReels.map((item, idx) => {
+              const isActive = activeIndex === idx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToIndex(idx)}
+                  aria-label={`Go to video ${idx + 1}: ${item.title}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'w-7 bg-emerald-700 shadow-xs'
+                      : 'w-2.5 bg-emerald-200 hover:bg-emerald-400'
+                  }`}
+                />
+              );
+            })}
+          </div>
+        )}
 
         {/* Bottom CTA Button: Follow on Instagram */}
         <div className="text-center mt-8 md:mt-12">
