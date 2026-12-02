@@ -190,6 +190,7 @@ function App() {
                     {/* Marketing & Info Pages */}
                     <Route path="/community" element={<CommunityPage />} />
                     <Route path="/videos" element={<VideoGalleryPage />} />
+                    <Route path="/videos/:slug" element={<VideoGalleryPage />} />
                     <Route path="/blog" element={<BlogListPage />} />
                     <Route path="/blog/:slug" element={<BlogPostPage />} />
                     <Route path="/about" element={<About />} />

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
 import { Container } from '../../components/ui/Container';
 import {
   Play,
@@ -39,6 +40,7 @@ interface ProductInfo {
 
 interface VideoItem {
   id: string;
+  slug: string;
   reelId: string;
   title: string;
   caption: string;
@@ -63,6 +65,7 @@ export const DEFAULT_PRODUCT: ProductInfo = {
 const INITIAL_REELS: VideoItem[] = [
   {
     id: 'reel-1',
+    slug: 'sugar-free-coffee-review',
     reelId: 'DgSJj1vzxh8',
     title: '1:1 Sugar Replacement Coffee',
     caption: '1 drop = 1 teaspoon of sugar. 0 calories, 0 sugar spikes, pure clean sweetness. ☕✨',
@@ -76,6 +79,7 @@ const INITIAL_REELS: VideoItem[] = [
   },
   {
     id: 'reel-2',
+    slug: 'sweet-monk-unexpected-find',
     reelId: 'DgP9kj3Jz_d',
     title: 'Zero Sugar Traditional Halwa',
     caption: 'Making sugar-free traditional sweets with 100% natural Monk Fruit extract! 🥣🍨',
@@ -89,6 +93,7 @@ const INITIAL_REELS: VideoItem[] = [
   },
   {
     id: 'reel-3',
+    slug: 'daily-morning-chai-ritual',
     reelId: 'Df9shwUSPgS',
     title: 'Daily Morning Chai Ritual',
     caption: 'Your daily cup of tea, now 100% diabetic friendly & keto approved! 🍵🌿',
@@ -102,6 +107,7 @@ const INITIAL_REELS: VideoItem[] = [
   },
   {
     id: 'reel-4',
+    slug: 'healthy-morning-tea-switch',
     reelId: 'Df7Ggw9y7Qw',
     title: 'Guilt-Free Morning Breakfast',
     caption: 'Ever heard of 0-sugar healthy breakfast? Sweetened naturally with Sweet Monk drops! 🍓🍞',
@@ -115,6 +121,7 @@ const INITIAL_REELS: VideoItem[] = [
   },
   {
     id: 'reel-5',
+    slug: 'guilt-free-chai-and-coffee',
     reelId: 'Df2G0yQIaZ1',
     title: 'Zero Sugar Fitness Snacks & Dips',
     caption: 'Enjoy your favorite snacks without guilt. Sweetened cleanly with Kosmico Wellness! 🍟🍅',
@@ -128,6 +135,7 @@ const INITIAL_REELS: VideoItem[] = [
   },
   {
     id: 'reel-6',
+    slug: 'sweetness-without-the-sugar',
     reelId: 'DfKK_MsJhbE',
     title: 'Guilt-Free Healthy Baking',
     caption: 'Heat stable up to 200°C! Bake your favorite cakes, cookies and pies without calories. 🍰🧁',
@@ -150,6 +158,7 @@ const CATEGORIES: CategoryFilter[] = [
 ];
 
 export function VideoGallery() {
+  const { slug } = useParams<{ slug?: string }>();
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(true);
@@ -162,26 +171,34 @@ export function VideoGallery() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const previousPathRef = useRef<string | null>(null);
 
   const getShareableVideoUrl = (item: VideoItem) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('video', item.id);
-    return url.toString();
+    return `${window.location.origin}/videos/${item.slug}`;
   };
 
   const openVideoModal = (item: VideoItem) => {
     setSelectedVideo(item);
-    const url = new URL(window.location.href);
-    url.searchParams.set('video', item.id);
-    window.history.replaceState({}, '', url.toString());
+    const currentPath = window.location.pathname + window.location.search;
+    if (!currentPath.startsWith('/videos/')) {
+      previousPathRef.current = currentPath;
+    }
+    window.history.replaceState({}, '', `/videos/${item.slug}`);
   };
 
   const closeVideoModal = () => {
     setSelectedVideo(null);
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('video')) {
-      url.searchParams.delete('video');
-      window.history.replaceState({}, '', url.toString());
+    if (previousPathRef.current) {
+      window.history.replaceState({}, '', previousPathRef.current);
+      previousPathRef.current = null;
+    } else if (window.location.pathname.startsWith('/videos/')) {
+      window.history.replaceState({}, '', '/videos');
+    } else {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('video')) {
+        url.searchParams.delete('video');
+        window.history.replaceState({}, '', url.toString());
+      }
     }
   };
 
@@ -198,20 +215,20 @@ export function VideoGallery() {
     }
   };
 
-  // Open specific video automatically when ?video=reel-1 (or reelId) is in URL
+  // Open specific video automatically from /videos/:slug or ?video=...
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const videoParam = params.get('video');
-    if (videoParam) {
+    const targetKey = slug || params.get('video');
+    if (targetKey) {
       const matched = INITIAL_REELS.find(
-        (r) => r.id === videoParam || r.reelId === videoParam
+        (r) => r.slug === targetKey || r.id === targetKey || r.reelId === targetKey
       );
       if (matched) {
         setSelectedVideo(matched);
         sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
-  }, []);
+  }, [slug]);
 
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
