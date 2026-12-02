@@ -9,7 +9,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ShoppingBag,
-  Check
+  Check,
+  Link2
 } from 'lucide-react';
 import { INSTAGRAM_URL } from '../../utils/constants';
 import { useAddToCart } from '../../hooks/useCart';
@@ -156,9 +157,61 @@ export function VideoGallery() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [addedItemSuccess, setAddedItemSuccess] = useState<string | null>(null);
+  const [copiedVideoId, setCopiedVideoId] = useState<string | null>(null);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const getShareableVideoUrl = (item: VideoItem) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('video', item.id);
+    return url.toString();
+  };
+
+  const openVideoModal = (item: VideoItem) => {
+    setSelectedVideo(item);
+    const url = new URL(window.location.href);
+    url.searchParams.set('video', item.id);
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  const closeVideoModal = () => {
+    setSelectedVideo(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('video')) {
+      url.searchParams.delete('video');
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
+
+  const handleCopyVideoLink = async (e: React.MouseEvent, item: VideoItem) => {
+    e.stopPropagation();
+    const shareUrl = getShareableVideoUrl(item);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedVideoId(item.id);
+      toast.success('Video link copied!');
+      setTimeout(() => setCopiedVideoId(null), 2000);
+    } catch {
+      toast.error('Could not copy link');
+    }
+  };
+
+  // Open specific video automatically when ?video=reel-1 (or reelId) is in URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const videoParam = params.get('video');
+    if (videoParam) {
+      const matched = INITIAL_REELS.find(
+        (r) => r.id === videoParam || r.reelId === videoParam
+      );
+      if (matched) {
+        setSelectedVideo(matched);
+        sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }, []);
 
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -319,6 +372,7 @@ export function VideoGallery() {
 
   return (
     <section
+      ref={sectionRef}
       className="py-14 md:py-20 bg-gradient-to-b from-background via-emerald-50/25 to-background overflow-hidden relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -398,9 +452,23 @@ export function VideoGallery() {
             {filteredReels.map((item) => (
               <div
                 key={item.id}
-                onClick={() => setSelectedVideo(item)}
+                onClick={() => openVideoModal(item)}
                 className="group relative flex-none w-[70vw] sm:w-[260px] md:w-[240px] lg:w-[230px] aspect-[9/16] rounded-2xl md:rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-start bg-neutral-900 border-2 border-emerald-100 hover:border-emerald-500 hover:-translate-y-1 flex flex-col justify-end"
               >
+                {/* Top-Right Copy Shareable Link Button */}
+                <button
+                  type="button"
+                  onClick={(e) => handleCopyVideoLink(e, item)}
+                  title="Copy shareable video link"
+                  aria-label={`Copy link for ${item.title}`}
+                  className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-emerald-600 backdrop-blur-md text-white border border-white/25 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 shadow-md cursor-pointer"
+                >
+                  {copiedVideoId === item.id ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-300" />
+                  ) : (
+                    <Link2 className="w-3.5 h-3.5" />
+                  )}
+                </button>
                 {/* Dynamic Auto-Playing Looping Video Preview with Poster Fallback */}
                 {item.videoUrl ? (
                   <video
@@ -528,7 +596,7 @@ export function VideoGallery() {
       {selectedVideo && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
-          onClick={() => setSelectedVideo(null)}
+          onClick={closeVideoModal}
         >
           <div
             className="relative w-full max-w-sm sm:max-w-md max-h-[92vh] rounded-3xl overflow-hidden bg-zinc-950 shadow-2xl border border-emerald-500/30 flex flex-col justify-between"
@@ -539,8 +607,23 @@ export function VideoGallery() {
               className="relative aspect-[9/16] max-h-[62vh] sm:max-h-[68vh] bg-black cursor-pointer overflow-hidden flex items-center justify-center group/player"
               onClick={togglePlay}
             >
-              {/* Top Controls Overlay on Video: Mute (Silent) & Close Buttons */}
+              {/* Top Controls Overlay on Video: Copy Link, Mute (Silent) & Close Buttons */}
               <div className="absolute top-0 right-0 p-3.5 z-20 flex items-center gap-2 pointer-events-auto">
+                {/* Copy Shareable Link Button */}
+                <button
+                  type="button"
+                  onClick={(e) => handleCopyVideoLink(e, selectedVideo)}
+                  className="w-8 h-8 rounded-full bg-black/60 hover:bg-emerald-600 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
+                  aria-label="Copy shareable video link"
+                  title="Copy video link"
+                >
+                  {copiedVideoId === selectedVideo.id ? (
+                    <Check className="w-4 h-4 text-emerald-300" />
+                  ) : (
+                    <Link2 className="w-4 h-4" />
+                  )}
+                </button>
+
                 {/* Silent / Unmute Button */}
                 <button
                   type="button"
@@ -559,7 +642,7 @@ export function VideoGallery() {
                 {/* Close Button */}
                 <button
                   type="button"
-                  onClick={() => setSelectedVideo(null)}
+                  onClick={closeVideoModal}
                   className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer border border-white/20 hover:scale-105 active:scale-95 shadow-md"
                   aria-label="Close"
                   title="Close"
