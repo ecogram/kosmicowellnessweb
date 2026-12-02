@@ -19,9 +19,39 @@
   <!-- Wellness Blog & Health Guides Hub -->
   <url>
     <loc>https://www.kosmicowellness.com/blog</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/winter-blood-sugar-management-hba1c-guide-india</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-gajar-ka-halwa-winter-recipe-sweet-monk</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/hidden-sugars-in-indian-packaged-foods-label-guide</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/30-day-december-fat-loss-sugar-detox-plan</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/5-warm-sugar-free-winter-drinks-immunity-sweet-monk</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kosmicowellness.com/blog/monk-fruit-vs-stevia-vs-sugar</loc>
