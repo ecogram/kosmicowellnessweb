@@ -224,6 +224,7 @@ export const Profile: React.FC = () => {
   const [addrFormState, setAddrFormState] = useState('');
   const [addrFormPincode, setAddrFormPincode] = useState('');
   const [addrFormLabel, setAddrFormLabel] = useState('Home');
+  const [originalAddrLabel, setOriginalAddrLabel] = useState('');
   const [isCustomAddrLabel, setIsCustomAddrLabel] = useState(false);
   const [addrFormIsDefault, setAddrFormIsDefault] = useState(false);
   const [isPincodeDetecting, setIsPincodeDetecting] = useState(false);
@@ -716,6 +717,7 @@ export const Profile: React.FC = () => {
     setAddrFormState('');
     setAddrFormPincode('');
     setAddrFormLabel('Home');
+    setOriginalAddrLabel('');
     setIsCustomAddrLabel(false);
     setAddrFormIsDefault(addresses.length === 0);
     setIsAddingAddress(true);
@@ -736,6 +738,7 @@ export const Profile: React.FC = () => {
     const existingLabel = (addr.addressLabel || 'Home').trim();
     const isPresetLabel = existingLabel === 'Home' || existingLabel === 'Office';
     setAddrFormLabel(existingLabel);
+    setOriginalAddrLabel(existingLabel);
     setIsCustomAddrLabel(!isPresetLabel);
     setAddrFormIsDefault(addr.isDefault || false);
     setIsAddingAddress(true);
@@ -793,12 +796,17 @@ export const Profile: React.FC = () => {
 
     try {
       const { api } = await import('../services/api');
-      if (editingAddressId) {
+      const isLabelChanged = Boolean(
+        editingAddressId &&
+        originalAddrLabel.trim() &&
+        payload.addressLabel.toLowerCase() !== originalAddrLabel.trim().toLowerCase()
+      );
+      if (editingAddressId && !isLabelChanged) {
         // Update existing — PUT /api/address/{addressId}
         await api.put(`/address/${editingAddressId}`, payload);
         setAddressSuccessMsg('Address updated successfully');
       } else {
-        // Add new — POST /api/address
+        // Add new — POST /api/address (also when label changed during edit)
         await api.post('/address', payload);
         setAddressSuccessMsg('New address added successfully');
       }
@@ -808,6 +816,8 @@ export const Profile: React.FC = () => {
       console.warn('Backend save address notice:', err);
     }
 
+    setEditingAddressId(null);
+    setOriginalAddrLabel('');
     setIsAddingAddress(false);
     setTimeout(() => setAddressSuccessMsg(''), 2500);
   };

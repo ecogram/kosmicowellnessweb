@@ -77,6 +77,7 @@ export const Checkout: React.FC = () => {
   const [isPincodeLoading, setIsPincodeLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
+  const [originalAddrLabel, setOriginalAddrLabel] = useState('');
   const [isCustomAddrLabel, setIsCustomAddrLabel] = useState(false);
 
   // New address form state
@@ -896,6 +897,7 @@ export const Checkout: React.FC = () => {
       pincode: addr.pincode || (addr as any).postalCode || '',
       isDefault: addr.isDefault || false,
     });
+    setOriginalAddrLabel(existingLabel);
     setIsCustomAddrLabel(!isPresetLabel);
     setIsAddAddressFormOpen(true);
   };
@@ -949,8 +951,14 @@ export const Checkout: React.FC = () => {
       isDefault: newAddress.isDefault,
     };
 
+    const isLabelChanged = Boolean(
+      editingAddressId &&
+      originalAddrLabel.trim() &&
+      addressPayload.addressLabel.toLowerCase() !== originalAddrLabel.trim().toLowerCase()
+    );
+
     try {
-      if (editingAddressId) {
+      if (editingAddressId && !isLabelChanged) {
         // Edit existing address
         const res = await api.put(`/address/${editingAddressId}`, addressPayload);
         const updated = res.data?.data || { ...addressPayload, _id: editingAddressId, isDefault: newAddress.isDefault };
@@ -962,7 +970,7 @@ export const Checkout: React.FC = () => {
         }
         toast.success('Address updated successfully');
       } else {
-        // Create new address
+        // Create new address (also when label changed during edit)
         const res = await api.post('/address', addressPayload);
         const created = res.data?.data || { ...addressPayload, isDefault: newAddress.isDefault };
         setSavedAddresses((prev) => [created, ...prev]);
@@ -970,10 +978,11 @@ export const Checkout: React.FC = () => {
         toast.success('Address saved successfully');
       }
       setEditingAddressId(null);
+      setOriginalAddrLabel('');
       setIsAddAddressFormOpen(false);
       setIsAddressModalOpen(false);
     } catch (err) {
-      if (editingAddressId) {
+      if (editingAddressId && !isLabelChanged) {
         setSavedAddresses((prev) =>
           prev.map((a) => (a._id === editingAddressId ? { ...newAddress, _id: editingAddressId } : a))
         );
@@ -985,6 +994,7 @@ export const Checkout: React.FC = () => {
         setSavedAddresses((prev) => [newAddress, ...prev]);
       }
       setEditingAddressId(null);
+      setOriginalAddrLabel('');
       setIsAddAddressFormOpen(false);
       setIsAddressModalOpen(false);
     }
@@ -1514,6 +1524,7 @@ export const Checkout: React.FC = () => {
                             pincode: '',
                             isDefault: true,
                           });
+                          setOriginalAddrLabel('');
                           setIsCustomAddrLabel(false);
                           setIsAddAddressFormOpen(true);
                         }}
@@ -1609,6 +1620,7 @@ export const Checkout: React.FC = () => {
                         pincode: '',
                         isDefault: savedAddresses.length === 0,
                       });
+                      setOriginalAddrLabel('');
                       setIsCustomAddrLabel(false);
                       setIsAddAddressFormOpen(true);
                     }}
