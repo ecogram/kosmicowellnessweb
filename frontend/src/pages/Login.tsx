@@ -23,7 +23,8 @@ export const Login: React.FC = () => {
   const [canResend, setCanResend] = useState(false);
 
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-  const from = location.state?.from?.pathname || '/';
+  const searchParams = new URLSearchParams(location.search);
+  const from = location.state?.from?.pathname || searchParams.get('redirect') || '/';
 
   // 30-Second Countdown timer
   useEffect(() => {
@@ -312,7 +313,8 @@ export const Login: React.FC = () => {
                 </div>
                 {(errorMessage.toLowerCase().includes('no account') || errorMessage.toLowerCase().includes('create an account')) && (
                   <Link
-                    to="/register"
+                    to={`/register${location.search}`}
+                    state={location.state}
                     className="ml-6 text-[#064e3b] font-bold underline hover:text-emerald-700 text-xs"
                   >
                     Click here to Create an Account &rarr;
@@ -377,7 +379,7 @@ export const Login: React.FC = () => {
             {/* Sign Up Link */}
             <div className="mt-5 text-center text-xs text-neutral-600">
               Don't have an account?{' '}
-              <Link to="/register" className="text-emerald-600 font-bold hover:text-emerald-700 hover:underline">
+              <Link to={`/register${location.search}`} state={location.state} className="text-emerald-600 font-bold hover:text-emerald-700 hover:underline">
                 Sign Up
               </Link>
             </div>

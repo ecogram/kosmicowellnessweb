@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import {
@@ -79,6 +79,7 @@ export const Checkout: React.FC = () => {
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
   const [originalAddrLabel, setOriginalAddrLabel] = useState('');
   const [isCustomAddrLabel, setIsCustomAddrLabel] = useState(false);
+  const hasAutoOpenedAddressModal = useRef(false);
 
   // New address form state
   const [newAddress, setNewAddress] = useState<SavedAddress>({
@@ -223,6 +224,25 @@ export const Checkout: React.FC = () => {
       } else {
         setSavedAddresses([]);
         setSelectedAddress(null);
+        if (!hasAutoOpenedAddressModal.current) {
+          hasAutoOpenedAddressModal.current = true;
+          setEditingAddressId(null);
+          setNewAddress({
+            addressLabel: 'Home',
+            fullName: user?.name || '',
+            phoneNumber: user?.phoneNumber || user?.phone || '',
+            flatBuilding: '',
+            streetAddress: '',
+            city: '',
+            state: '',
+            pincode: '',
+            isDefault: true,
+          });
+          setOriginalAddrLabel('');
+          setIsCustomAddrLabel(false);
+          setIsAddressModalOpen(true);
+          setIsAddAddressFormOpen(true);
+        }
       }
     } catch (err) {
       setSavedAddresses([]);

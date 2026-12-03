@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/useAuthStore';
 import { identifyInHubSpot } from '../lib/hubspot';
@@ -8,7 +8,10 @@ import { SEO } from '../components/SEO';
 
 export const Register: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const setAuth = useAuthStore((state) => state.setAuth);
+  const searchParams = new URLSearchParams(location.search);
+  const from = location.state?.from?.pathname || searchParams.get('redirect') || '/';
 
   const [step, setStep] = useState<'details' | 'otp'>('details');
   const [name, setName] = useState('');
@@ -259,12 +262,12 @@ export const Register: React.FC = () => {
         identifyInHubSpot(userObj?.email);
         setTimeout(() => {
           setIsVerifyingModal(false);
-          navigate('/');
+          navigate(from, { replace: true });
         }, 400);
       } else {
         setTimeout(() => {
           setIsVerifyingModal(false);
-          navigate('/login');
+          navigate(`/login${location.search}`, { state: location.state });
         }, 400);
       }
     } catch (error: any) {
@@ -329,7 +332,8 @@ export const Register: React.FC = () => {
                 </div>
                 {errorMessage.toLowerCase().includes('already exists') && (
                   <Link
-                    to="/login"
+                    to={`/login${location.search}`}
+                    state={location.state}
                     className="ml-6 text-[#064e3b] font-bold underline hover:text-emerald-700 text-xs"
                   >
                     Click here to Log In directly &rarr;
@@ -411,7 +415,7 @@ export const Register: React.FC = () => {
             {/* Sign In Link */}
             <div className="mt-5 text-center text-xs text-neutral-600">
               Already have an account?{' '}
-              <Link to="/login" className="text-emerald-600 font-bold hover:text-emerald-700 hover:underline">
+              <Link to={`/login${location.search}`} state={location.state} className="text-emerald-600 font-bold hover:text-emerald-700 hover:underline">
                 Login
               </Link>
             </div>
