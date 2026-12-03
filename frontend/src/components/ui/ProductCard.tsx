@@ -332,7 +332,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 disabled={isCartMutating}
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
-                {isOutOfStock ? 'Out of Stock' : isCartMutating ? '...' : 'Add to Cart'}
+                {isOutOfStock ? 'Out of Stock' : isCartMutating ? '...' : 'Add'}
               </Button>
             )}
           </div>
