@@ -1,8 +1,8 @@
 import { formatINR } from '../../utils/currency';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from './Button';
-import { Star, Heart, ShoppingBag, Zap } from 'lucide-react';
-import { useAddToCart } from '../../hooks/useCart';
+import { Star, Heart, ShoppingBag, Zap, Plus, Minus } from 'lucide-react';
+import { useAddToCart, useCart, useUpdateCartItem, useRemoveCartItem } from '../../hooks/useCart';
 import { useToggleWishlist, useWishlist } from '../../hooks/useWishlist';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useBuyNowStore } from '../../store/useBuyNowStore';
@@ -32,12 +32,23 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const navigate = useNavigate();
   const addToCartMutation = useAddToCart();
+  const updateCartItemMutation = useUpdateCartItem();
+  const removeCartItemMutation = useRemoveCartItem();
+  const { data: cartData } = useCart();
   const toggleWishlistMutation = useToggleWishlist();
   const { data: wishlist } = useWishlist();
   const { isAuthenticated, accessToken } = useAuthStore();
   const openBuyNowModal = useBuyNowStore((state) => state.openModal);
 
   const productId = product.id || (product as any)._id;
+  const cartItem = cartData?.items?.find(
+    (item) => String(item.productId) === String(productId) && !item.variant
+  );
+  const cartQty = cartItem?.quantity ?? 0;
+  const isCartMutating =
+    addToCartMutation.isPending ||
+    updateCartItemMutation.isPending ||
+    removeCartItemMutation.isPending;
   const isWishlisted = wishlist?.items?.some((item: any) => {
     const itemId = typeof item === 'string' ? item : (item?._id || item?.id);
     return itemId?.toString() === productId?.toString();
@@ -79,6 +90,33 @@ export function ProductCard({ product }: ProductCardProps) {
       price: product.price,
       image: product.image,
       stock: stock,
+      skipDrawer: true,
+    });
+  };
+
+  const handleIncreaseQty = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOutOfStock || cartQty >= stock) {
+      showStockToast(stock);
+      return;
+    }
+    updateCartItemMutation.mutate({
+      productId: productId,
+      quantity: cartQty + 1,
+    });
+  };
+
+  const handleDecreaseQty = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (cartQty <= 1) {
+      removeCartItemMutation.mutate({ productId: productId });
+      return;
+    }
+    updateCartItemMutation.mutate({
+      productId: productId,
+      quantity: cartQty - 1,
     });
   };
 
@@ -121,20 +159,22 @@ export function ProductCard({ product }: ProductCardProps) {
     }
     const buyNowPayload = {
       productId: productId,
-      quantity: 1,
+      quantity: cartQty > 0 ? cartQty : 1,
       name: product.name,
       price: product.price,
       image: product.image,
       stock: stock,
     };
 
-    try {
-      await addToCartMutation.mutateAsync({
-        ...buyNowPayload,
-        skipDrawer: true,
-      });
-    } catch (_) {
-      return;
+    if (cartQty === 0) {
+      try {
+        await addToCartMutation.mutateAsync({
+          ...buyNowPayload,
+          skipDrawer: true,
+        });
+      } catch (_) {
+        return;
+      }
     }
 
     if (!accessToken) {
@@ -250,24 +290,56 @@ export function ProductCard({ product }: ProductCardProps) {
                 </>
               )}
             </div>
-            <Button 
-              size="sm" 
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition-all duration-300 flex items-center gap-1.5 active:scale-95 ${
-                isOutOfStock
-                  ? 'bg-neutral-200 text-neutral-600 border border-neutral-300 shadow-none hover:bg-neutral-300'
-                  : 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-md hover:shadow-lg'
-              }`} 
-              onClick={handleAddToCart}
-              disabled={addToCartMutation.isPending}
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              {isOutOfStock ? 'Out of Stock' : addToCartMutation.isPending ? '...' : 'Add to Cart'}
-            </Button>
+            {cartQty > 0 && !isOutOfStock ? (
+              <div
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+                className="inline-flex items-center gap-1 rounded-xl border border-emerald-800/20 bg-emerald-50/50 p-0.5 shrink-0"
+              >
+                <button
+                  type="button"
+                  onClick={handleDecreaseQty}
+                  disabled={isCartMutating}
+                  aria-label="Decrease quantity"
+                  className="w-7 h-7 rounded-lg bg-white hover:bg-neutral-50 text-emerald-800 border border-neutral-200 shadow-xs flex items-center justify-center transition-colors active:scale-95 disabled:opacity-50 cursor-pointer"
+                >
+                  <Minus className="w-3.5 h-3.5" />
+                </button>
+                <span className="min-w-[1.5rem] text-center text-xs font-bold text-emerald-950 select-none">
+                  {cartQty}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleIncreaseQty}
+                  disabled={isCartMutating}
+                  aria-label="Increase quantity"
+                  className="w-7 h-7 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white shadow-xs flex items-center justify-center transition-colors active:scale-95 disabled:opacity-50 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <Button 
+                size="sm" 
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition-all duration-300 flex items-center gap-1.5 active:scale-95 ${
+                  isOutOfStock
+                    ? 'bg-neutral-200 text-neutral-600 border border-neutral-300 shadow-none hover:bg-neutral-300'
+                    : 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-md hover:shadow-lg'
+                }`} 
+                onClick={handleAddToCart}
+                disabled={isCartMutating}
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                {isOutOfStock ? 'Out of Stock' : isCartMutating ? '...' : 'Add to Cart'}
+              </Button>
+            )}
           </div>
 
           <button
             onClick={handleBuyNow}
-            disabled={addToCartMutation.isPending}
+            disabled={isCartMutating}
             className={`w-full py-2.5 px-3 font-bold text-xs rounded-xl transition-all duration-300 shadow-sm active:scale-98 flex items-center justify-center gap-1.5 cursor-pointer ${
               isOutOfStock
                 ? 'bg-neutral-100 text-neutral-500 border border-neutral-200 shadow-none hover:bg-neutral-200'
