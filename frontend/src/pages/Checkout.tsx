@@ -820,10 +820,41 @@ export const Checkout: React.FC = () => {
         return;
       }
 
+      let resolvedAddressId = selectedAddress._id || (selectedAddress as any).id || '';
+      if (!resolvedAddressId) {
+        try {
+          const saveRes = await api.post('/address', {
+            addressLabel: selectedAddress.addressLabel || 'Home',
+            fullName: selectedAddress.fullName || user?.name || 'Customer',
+            flatBuilding: selectedAddress.flatBuilding || '',
+            streetAddress: selectedAddress.streetAddress || '',
+            landmark: selectedAddress.landmark || selectedAddress.streetAddress || '',
+            areaColony: selectedAddress.areaColony || selectedAddress.streetAddress || '',
+            city: selectedAddress.city || '',
+            state: selectedAddress.state || '',
+            pincode: selectedAddress.pincode || '',
+            phoneNumber: selectedAddress.phoneNumber || '',
+            isDefault: true,
+          });
+          const savedAddr = saveRes.data?.data?.address ?? saveRes.data?.data ?? saveRes.data?.address;
+          resolvedAddressId = savedAddr?._id || savedAddr?.id || '';
+          if (resolvedAddressId) {
+            setSelectedAddress({ ...selectedAddress, _id: resolvedAddressId });
+          }
+        } catch (_) { }
+      }
+
+      if (!resolvedAddressId) {
+        toast.error('Please save your delivery address before placing the order.');
+        setIsPaymentProcessing(false);
+        setIsAddressModalOpen(true);
+        return;
+      }
+
       const payload = {
         amount: total,
         total: total,
-        deliveryAddressId: selectedAddress._id || '',
+        deliveryAddressId: resolvedAddressId,
         shippingAddress: selectedAddress,
         deliveryAddress: selectedAddress,
         items: itemsToOrder,
@@ -981,7 +1012,10 @@ export const Checkout: React.FC = () => {
       if (editingAddressId && !isLabelChanged) {
         // Edit existing address
         const res = await api.put(`/address/${editingAddressId}`, addressPayload);
-        const updated = res.data?.data || { ...addressPayload, _id: editingAddressId, isDefault: newAddress.isDefault };
+        const rawUpdated = res.data?.data?.address ?? res.data?.data ?? res.data?.address;
+        const updated = rawUpdated
+          ? { ...addressPayload, ...rawUpdated, _id: rawUpdated._id || rawUpdated.id || editingAddressId }
+          : { ...addressPayload, _id: editingAddressId, isDefault: newAddress.isDefault };
         setSavedAddresses((prev) =>
           prev.map((a) => (a._id === editingAddressId ? updated : a))
         );
@@ -992,9 +1026,17 @@ export const Checkout: React.FC = () => {
       } else {
         // Create new address (also when label changed during edit)
         const res = await api.post('/address', addressPayload);
-        const created = res.data?.data || { ...addressPayload, isDefault: newAddress.isDefault };
-        setSavedAddresses((prev) => [created, ...prev]);
-        setSelectedAddress(created);
+        const rawCreated = res.data?.data?.address ?? res.data?.data ?? res.data?.address;
+        const createdId = rawCreated?._id || rawCreated?.id || '';
+        const created = rawCreated
+          ? { ...addressPayload, ...rawCreated, _id: createdId }
+          : { ...addressPayload, isDefault: newAddress.isDefault };
+        if (createdId) {
+          setSavedAddresses((prev) => [created, ...prev]);
+          setSelectedAddress(created);
+        } else {
+          await fetchAddresses();
+        }
         toast.success('Address saved successfully');
       }
       setEditingAddressId(null);
