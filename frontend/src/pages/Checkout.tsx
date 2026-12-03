@@ -77,6 +77,7 @@ export const Checkout: React.FC = () => {
   const [isPincodeLoading, setIsPincodeLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
+  const [isCustomAddrLabel, setIsCustomAddrLabel] = useState(false);
 
   // New address form state
   const [newAddress, setNewAddress] = useState<SavedAddress>({
@@ -880,9 +881,12 @@ export const Checkout: React.FC = () => {
 
     const { flat, area } = parseAddressFields(addr);
 
+    const existingLabel = (addr.addressLabel || 'Home').trim();
+    const isPresetLabel = existingLabel === 'Home' || existingLabel === 'Office';
+
     setNewAddress({
       _id: addr._id,
-      addressLabel: addr.addressLabel || 'Home',
+      addressLabel: existingLabel,
       fullName: addr.fullName || '',
       phoneNumber: addr.phoneNumber || (addr as any).phone || '',
       flatBuilding: flat,
@@ -892,6 +896,7 @@ export const Checkout: React.FC = () => {
       pincode: addr.pincode || (addr as any).postalCode || '',
       isDefault: addr.isDefault || false,
     });
+    setIsCustomAddrLabel(!isPresetLabel);
     setIsAddAddressFormOpen(true);
   };
 
@@ -1509,6 +1514,7 @@ export const Checkout: React.FC = () => {
                             pincode: '',
                             isDefault: true,
                           });
+                          setIsCustomAddrLabel(false);
                           setIsAddAddressFormOpen(true);
                         }}
                         className="px-4 py-2 bg-[#0a7a40] text-white text-xs font-bold rounded-xl hover:bg-[#086333]"
@@ -1603,6 +1609,7 @@ export const Checkout: React.FC = () => {
                         pincode: '',
                         isDefault: savedAddresses.length === 0,
                       });
+                      setIsCustomAddrLabel(false);
                       setIsAddAddressFormOpen(true);
                     }}
                     className="w-full py-3.5 bg-white border-2 border-dashed border-[#0a7a40] text-[#0a7a40] font-bold text-sm rounded-2xl flex items-center justify-center gap-2 hover:bg-emerald-50/50 transition-colors cursor-pointer"
@@ -1641,14 +1648,36 @@ export const Checkout: React.FC = () => {
                       <label className="block text-xs font-semibold text-neutral-700 mb-1">
                         Address Label (e.g. Home, Office)
                       </label>
-                      <input
-                        type="text"
-                        value={newAddress.addressLabel}
-                        onChange={(e) => setNewAddress({ ...newAddress, addressLabel: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#fbfcfb] border border-neutral-300 rounded-xl text-sm font-medium text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#0a7a40] focus:ring-1 focus:ring-[#0a7a40] transition-all"
-                        placeholder="Home"
-                        required
-                      />
+                      <select
+                        value={isCustomAddrLabel ? 'Custom' : (newAddress.addressLabel === 'Office' ? 'Office' : 'Home')}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          if (val === 'Custom') {
+                            setIsCustomAddrLabel(true);
+                            if (newAddress.addressLabel === 'Home' || newAddress.addressLabel === 'Office') {
+                              setNewAddress({ ...newAddress, addressLabel: '' });
+                            }
+                          } else {
+                            setIsCustomAddrLabel(false);
+                            setNewAddress({ ...newAddress, addressLabel: val });
+                          }
+                        }}
+                        className="w-full px-4 py-3 bg-[#fbfcfb] border border-neutral-300 rounded-xl text-sm font-medium text-neutral-900 focus:outline-none focus:border-[#0a7a40] focus:ring-1 focus:ring-[#0a7a40] transition-all cursor-pointer"
+                      >
+                        <option value="Home">Home</option>
+                        <option value="Office">Office</option>
+                        <option value="Custom">Custom</option>
+                      </select>
+                      {isCustomAddrLabel && (
+                        <input
+                          type="text"
+                          value={newAddress.addressLabel}
+                          onChange={(e) => setNewAddress({ ...newAddress, addressLabel: e.target.value })}
+                          className="mt-2.5 w-full px-4 py-3 bg-[#fbfcfb] border border-neutral-300 rounded-xl text-sm font-medium text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#0a7a40] focus:ring-1 focus:ring-[#0a7a40] transition-all"
+                          placeholder="Enter custom label (e.g. Parents' House, Gym)"
+                          required
+                        />
+                      )}
                     </div>
 
                     {/* Full Name */}

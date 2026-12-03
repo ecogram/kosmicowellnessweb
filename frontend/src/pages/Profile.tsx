@@ -224,6 +224,7 @@ export const Profile: React.FC = () => {
   const [addrFormState, setAddrFormState] = useState('');
   const [addrFormPincode, setAddrFormPincode] = useState('');
   const [addrFormLabel, setAddrFormLabel] = useState('Home');
+  const [isCustomAddrLabel, setIsCustomAddrLabel] = useState(false);
   const [addrFormIsDefault, setAddrFormIsDefault] = useState(false);
   const [isPincodeDetecting, setIsPincodeDetecting] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
@@ -715,6 +716,7 @@ export const Profile: React.FC = () => {
     setAddrFormState('');
     setAddrFormPincode('');
     setAddrFormLabel('Home');
+    setIsCustomAddrLabel(false);
     setAddrFormIsDefault(addresses.length === 0);
     setIsAddingAddress(true);
   };
@@ -731,7 +733,10 @@ export const Profile: React.FC = () => {
     setAddrFormCity(addr.city || '');
     setAddrFormState(addr.state || '');
     setAddrFormPincode(addr.pincode || (addr as any).postalCode || '');
-    setAddrFormLabel(addr.addressLabel || 'Home');
+    const existingLabel = (addr.addressLabel || 'Home').trim();
+    const isPresetLabel = existingLabel === 'Home' || existingLabel === 'Office';
+    setAddrFormLabel(existingLabel);
+    setIsCustomAddrLabel(!isPresetLabel);
     setAddrFormIsDefault(addr.isDefault || false);
     setIsAddingAddress(true);
   };
@@ -1430,14 +1435,36 @@ export const Profile: React.FC = () => {
                     <label className="block text-xs font-semibold text-neutral-700 mb-1">
                       Address Label (e.g. Home, Office)
                     </label>
-                    <input
-                      type="text"
-                      value={addrFormLabel}
-                      onChange={(e) => setAddrFormLabel(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#fbfcfb] border border-neutral-300 rounded-xl text-sm font-medium text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#0a7a40] focus:ring-1 focus:ring-[#0a7a40] transition-all"
-                      placeholder="Home"
-                      required
-                    />
+                    <select
+                      value={isCustomAddrLabel ? 'Custom' : (addrFormLabel === 'Office' ? 'Office' : 'Home')}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === 'Custom') {
+                          setIsCustomAddrLabel(true);
+                          if (addrFormLabel === 'Home' || addrFormLabel === 'Office') {
+                            setAddrFormLabel('');
+                          }
+                        } else {
+                          setIsCustomAddrLabel(false);
+                          setAddrFormLabel(val);
+                        }
+                      }}
+                      className="w-full px-4 py-3 bg-[#fbfcfb] border border-neutral-300 rounded-xl text-sm font-medium text-neutral-900 focus:outline-none focus:border-[#0a7a40] focus:ring-1 focus:ring-[#0a7a40] transition-all cursor-pointer"
+                    >
+                      <option value="Home">Home</option>
+                      <option value="Office">Office</option>
+                      <option value="Custom">Custom</option>
+                    </select>
+                    {isCustomAddrLabel && (
+                      <input
+                        type="text"
+                        value={addrFormLabel}
+                        onChange={(e) => setAddrFormLabel(e.target.value)}
+                        className="mt-2.5 w-full px-4 py-3 bg-[#fbfcfb] border border-neutral-300 rounded-xl text-sm font-medium text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#0a7a40] focus:ring-1 focus:ring-[#0a7a40] transition-all"
+                        placeholder="Enter custom label (e.g. Parents' House, Gym)"
+                        required
+                      />
+                    )}
                   </div>
 
                   {/* Full Name */}
