@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/useAuthStore';
 import { identifyInHubSpot } from '../lib/hubspot';
-import { Contact, ArrowLeft, ShieldCheck, Sparkles, Lock } from 'lucide-react';
+import { Contact, ArrowLeft, ShieldCheck, Sparkles, Lock, User } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 export const Login: React.FC = () => {
@@ -14,6 +14,7 @@ export const Login: React.FC = () => {
   const setAuth = useAuthStore((state) => state.setAuth);
 
   const [step, setStep] = useState<'email' | 'otp'>('email');
+  const [fullName, setFullName] = useState('');
   const [identifier, setIdentifier] = useState('');
   const [email, setEmail] = useState('');
   const [authMethod, setAuthMethod] = useState<'email' | 'phone'>('email');
@@ -103,7 +104,12 @@ export const Login: React.FC = () => {
       try {
         setIsLoading(true);
         setErrorMessage(null);
-        await api.post('/auth/login', { phoneNumber: cleanPhone, type: 'auto' });
+        const cleanName = fullName.trim();
+        await api.post('/auth/login', {
+          ...(cleanName ? { fullName: cleanName } : {}),
+          phoneNumber: cleanPhone,
+          type: 'auto',
+        });
 
         setEmail(cleanPhone);
         setStep('otp');
@@ -215,7 +221,11 @@ export const Login: React.FC = () => {
     try {
       setIsVerifyingModal(true);
       setErrorMessage(null);
-      const payload: any = { otp: otpString };
+      const cleanName = fullName.trim();
+      const payload: any = {
+        otp: otpString,
+        ...(cleanName ? { fullName: cleanName } : {}),
+      };
       if (authMethod === 'phone') {
         payload.phoneNumber = identifier.replace(/[^0-9]/g, '').slice(-10);
       } else {
@@ -225,7 +235,16 @@ export const Login: React.FC = () => {
       const response = await api.post('/auth/login-verify', payload);
 
       const resData = response.data?.data || response.data || {};
-      let userObj = resData?.user || resData;
+      const resolvedName = resData?.user?.name || resData?.name || resData?.fullName || cleanName;
+      let userObj = resData?.user
+        ? {
+            ...resData.user,
+            ...(resolvedName && (!resData.user.name || resData.user.name === 'User') ? { name: resolvedName } : {}),
+          }
+        : {
+            ...resData,
+            ...(resolvedName ? { name: resolvedName } : {}),
+          };
       const authToken = resData?.accessToken || resData?.token || response.data?.token || response.data?.accessToken;
 
       if (authToken) {
@@ -331,6 +350,22 @@ export const Login: React.FC = () => {
 
             {/* Form */}
             <form onSubmit={handleSendOtp} className="w-full space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wider mb-1.5">
+                  Full Name
+                </label>
+                <div className="relative flex items-center">
+                  <User className="w-4 h-4 text-emerald-600 absolute left-3.5 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Enter your full name"
+                    className="w-full pl-10 pr-4 py-3.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:bg-white focus:border-emerald-600 focus:ring-3 focus:ring-emerald-500/20 focus:outline-none transition-all shadow-inner"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-bold text-neutral-700 uppercase tracking-wider mb-1.5">
                   Email or Phone Number

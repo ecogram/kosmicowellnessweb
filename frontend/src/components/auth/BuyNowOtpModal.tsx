@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { X, Smartphone, ShieldCheck, ArrowRight, Loader2, Sparkles, ArrowLeft } from 'lucide-react';
+import { X, Smartphone, ShieldCheck, ArrowRight, Loader2, Sparkles, ArrowLeft, User } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api } from '../../services/api';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -17,6 +17,7 @@ export const BuyNowOtpModal: React.FC = () => {
   const setAuth = useAuthStore((state) => state.setAuth);
 
   const [step, setStep] = useState<'phone' | 'otp'>('phone');
+  const [fullName, setFullName] = useState('');
   const [phoneInput, setPhoneInput] = useState('');
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [isLoading, setIsLoading] = useState(false);
@@ -25,6 +26,7 @@ export const BuyNowOtpModal: React.FC = () => {
   const [resendTimer, setResendTimer] = useState(30);
   const [canResend, setCanResend] = useState(false);
 
+  const fullNameInputRef = useRef<HTMLInputElement | null>(null);
   const phoneInputRef = useRef<HTMLInputElement | null>(null);
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -32,6 +34,7 @@ export const BuyNowOtpModal: React.FC = () => {
   useEffect(() => {
     if (isOpen) {
       setStep('phone');
+      setFullName('');
       setOtp(['', '', '', '', '', '']);
       setErrorMessage(null);
       setIsLoading(false);
@@ -39,7 +42,7 @@ export const BuyNowOtpModal: React.FC = () => {
       setResendTimer(30);
       setCanResend(false);
       setTimeout(() => {
-        phoneInputRef.current?.focus();
+        fullNameInputRef.current?.focus();
       }, 120);
     }
   }, [isOpen]);
@@ -75,7 +78,9 @@ export const BuyNowOtpModal: React.FC = () => {
     try {
       setIsLoading(true);
       setErrorMessage(null);
+      const cleanName = fullName.trim();
       await api.post('/auth/login', {
+        ...(cleanName ? { fullName: cleanName } : {}),
         phoneNumber: cleanPhone,
         type: 'auto',
       });
@@ -186,7 +191,9 @@ export const BuyNowOtpModal: React.FC = () => {
       setIsVerifying(true);
       setErrorMessage(null);
 
+      const cleanName = fullName.trim();
       const response = await api.post('/auth/login-verify', {
+        ...(cleanName ? { fullName: cleanName } : {}),
         phoneNumber: cleanPhone,
         otp: otpString,
       });
@@ -198,14 +205,26 @@ export const BuyNowOtpModal: React.FC = () => {
         response.data?.token ||
         response.data?.accessToken;
 
-      let userObj = resData?.user || {
-        _id: resData?._id,
-        id: resData?._id || resData?.id,
-        name: resData?.name || resData?.fullName || '',
-        email: resData?.email || '',
-        phoneNumber: resData?.phoneNumber || `+91${cleanPhone}`,
-        isNewUser: resData?.isNewUser,
-      };
+      const resolvedName =
+        resData?.user?.name ||
+        resData?.name ||
+        resData?.fullName ||
+        cleanName ||
+        '';
+
+      let userObj = resData?.user
+        ? {
+            ...resData.user,
+            ...(resolvedName && (!resData.user.name || resData.user.name === 'User') ? { name: resolvedName } : {}),
+          }
+        : {
+            _id: resData?._id,
+            id: resData?._id || resData?.id,
+            name: resolvedName,
+            email: resData?.email || '',
+            phoneNumber: resData?.phoneNumber || `+91${cleanPhone}`,
+            isNewUser: resData?.isNewUser,
+          };
 
       if (authToken) {
         setAuth(userObj, authToken);
@@ -373,6 +392,28 @@ export const BuyNowOtpModal: React.FC = () => {
 
           {step === 'phone' ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-2">
+                  Full Name
+                </label>
+                <div className="flex items-center border-2 border-neutral-200 focus-within:border-emerald-700 rounded-xl overflow-hidden bg-neutral-50/50 transition-colors">
+                  <span className="pl-3.5 pr-2 py-3 text-neutral-500 select-none">
+                    <User className="w-4 h-4" />
+                  </span>
+                  <input
+                    ref={fullNameInputRef}
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => {
+                      setFullName(e.target.value);
+                      if (errorMessage) setErrorMessage(null);
+                    }}
+                    placeholder="Enter your full name"
+                    className="w-full pr-3.5 py-3 text-sm font-semibold text-neutral-900 bg-transparent focus:outline-none placeholder:text-neutral-400 placeholder:font-normal"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-2">
                   Enter Mobile Number
