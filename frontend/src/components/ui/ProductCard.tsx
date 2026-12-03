@@ -5,6 +5,7 @@ import { Star, Heart, ShoppingBag, Zap } from 'lucide-react';
 import { useAddToCart } from '../../hooks/useCart';
 import { useToggleWishlist, useWishlist } from '../../hooks/useWishlist';
 import { useAuthStore } from '../../store/useAuthStore';
+import { useBuyNowStore } from '../../store/useBuyNowStore';
 import toast from 'react-hot-toast';
 import { showStockToast } from '../../utils/stockToast';
 
@@ -33,7 +34,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const addToCartMutation = useAddToCart();
   const toggleWishlistMutation = useToggleWishlist();
   const { data: wishlist } = useWishlist();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, accessToken } = useAuthStore();
+  const openBuyNowModal = useBuyNowStore((state) => state.openModal);
 
   const productId = product.id || (product as any)._id;
   const isWishlisted = wishlist?.items?.some((item: any) => {
@@ -117,14 +119,29 @@ export function ProductCard({ product }: ProductCardProps) {
       showStockToast(stock);
       return;
     }
-    await addToCartMutation.mutateAsync({ 
-      productId: productId, 
+    const buyNowPayload = {
+      productId: productId,
       quantity: 1,
       name: product.name,
       price: product.price,
       image: product.image,
       stock: stock,
-    });
+    };
+
+    try {
+      await addToCartMutation.mutateAsync({
+        ...buyNowPayload,
+        skipDrawer: true,
+      });
+    } catch (_) {
+      return;
+    }
+
+    if (!accessToken) {
+      openBuyNowModal(buyNowPayload, '/checkout');
+      return;
+    }
+
     navigate('/checkout');
   };
 

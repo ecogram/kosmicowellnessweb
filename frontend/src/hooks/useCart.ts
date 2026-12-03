@@ -156,6 +156,7 @@ export const useAddToCart = () => {
       images,
       slug,
       stock,
+      skipDrawer: _skipDrawer,
     }: {
       productId: string;
       quantity: number;
@@ -166,6 +167,7 @@ export const useAddToCart = () => {
       images?: string[];
       slug?: string;
       stock?: number;
+      skipDrawer?: boolean;
     }) => {
       // 1. Fetch real stock from database / cache if not provided
       let availableStock = stock;
@@ -267,11 +269,13 @@ export const useAddToCart = () => {
       saveLocalCart(updatedCart);
       return updatedCart;
     },
-    onSuccess: (updatedCart) => {
+    onSuccess: (updatedCart, variables) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
-      toast.success('Added to cart');
-      openDrawer();
+      if (!variables?.skipDrawer) {
+        toast.success('Added to cart');
+        openDrawer();
+      }
     },
     onError: (err: any) => {
       const msg = err?.response?.data?.message || err?.message || 'Failed to add to cart';

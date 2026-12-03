@@ -6,6 +6,7 @@ import { Footer } from '../components/layout/Footer';
 import { WhatsAppButton } from '../components/layout/WhatsAppButton';
 // import { AiConsultantButton } from '../components/layout/AiConsultantButton';
 import { CartDrawer } from '../components/cart/CartDrawer';
+import { BuyNowOtpModal } from '../components/auth/BuyNowOtpModal';
 import { LeadCapturePopup } from '../components/common/LeadCapturePopup';
 
 
@@ -44,6 +45,7 @@ export function MainLayout() {
           <WhatsAppButton />
         </div>
         <CartDrawer />
+        <BuyNowOtpModal />
         <LeadCapturePopup />
       </div>
     </div>

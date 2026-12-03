@@ -1,5 +1,7 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCart, useUpdateCartItem, useRemoveCartItem, useClearCart } from '../hooks/useCart';
+import { useAuthStore } from '../store/useAuthStore';
+import { useBuyNowStore } from '../store/useBuyNowStore';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 import { Trash2, ArrowRight } from 'lucide-react';
@@ -9,7 +11,10 @@ import { SEO } from '../components/SEO';
 import { CartSkeleton } from '../components/skeletons/CartSkeleton';
 
 export const Cart = () => {
+  const navigate = useNavigate();
   const { data: cart, isLoading } = useCart();
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const updateMutation = useUpdateCartItem();
   const removeMutation = useRemoveCartItem();
   const clearMutation = useClearCart();
@@ -185,11 +190,31 @@ export const Cart = () => {
                 </div>
               </div>
               
-              <Link to="/checkout" className="block">
-                <Button className="w-full py-4 text-lg rounded-full flex justify-center items-center group">
-                  Checkout <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
+              <Button
+                type="button"
+                onClick={() => {
+                  if (!accessToken) {
+                    const first = cart.items[0];
+                    const prod: any = typeof first?.product === 'object' && first?.product !== null ? first.product : {};
+                    const pending = first
+                      ? {
+                          productId: first.productId || prod._id || prod.id || first._id,
+                          quantity: first.quantity || 1,
+                          variant: first.variant,
+                          name: prod.name || prod.title || 'Kosmico Wellness Product',
+                          price: first.priceSnapshot || first.price || prod.price || 0,
+                          image: prod.image || prod.images?.[0],
+                        }
+                      : null;
+                    openBuyNowModal(pending, '/checkout');
+                    return;
+                  }
+                  navigate('/checkout');
+                }}
+                className="w-full py-4 text-lg rounded-full flex justify-center items-center group"
+              >
+                Checkout <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
             </div>
           </div>
         </div>

@@ -8,6 +8,7 @@ import { useProduct } from '../hooks/useProducts';
 import { useAddToCart } from '../hooks/useCart';
 import { useToggleWishlist, useWishlist } from '../hooks/useWishlist';
 import { useAuthStore } from '../store/useAuthStore';
+import { useBuyNowStore } from '../store/useBuyNowStore';
 import { ProductReviews } from '../components/reviews/ProductReviews';
 import type { BundleOption } from '../components/product/VisualBundles';
 // import { VisualBundles } from '../components/product/VisualBundles';
@@ -21,7 +22,8 @@ import { ProductDetailSkeleton } from '../components/skeletons/ProductDetailSkel
 export function ProductDetails() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, accessToken } = useAuthStore();
+  const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const { data: product, isLoading, isError } = useProduct(slug as string);
   const addToCartMutation = useAddToCart();
   const toggleWishlistMutation = useToggleWishlist();
@@ -124,8 +126,7 @@ export function ProductDetails() {
     }
     const variantStr = activeBundle.name;
     const finalPrice = activeBundle.id === 'single' ? singlePrice : activeBundle.price;
-
-    await addToCartMutation.mutateAsync({
+    const buyNowPayload = {
       productId: product._id || product.id,
       quantity: totalQtyToAdd,
       variant: variantStr,
@@ -133,7 +134,22 @@ export function ProductDetails() {
       name: product.name,
       image: activeImage || images[0],
       stock: stock,
-    });
+    };
+
+    try {
+      await addToCartMutation.mutateAsync({
+        ...buyNowPayload,
+        skipDrawer: true,
+      });
+    } catch (_) {
+      return;
+    }
+
+    if (!accessToken) {
+      openBuyNowModal(buyNowPayload, '/checkout');
+      return;
+    }
+
     navigate('/checkout');
   };
 

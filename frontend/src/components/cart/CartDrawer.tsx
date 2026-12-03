@@ -3,11 +3,15 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Truck, Lock } from 'lucide-react';
 import { useCartDrawerStore } from '../../store/useCartDrawerStore';
+import { useAuthStore } from '../../store/useAuthStore';
+import { useBuyNowStore } from '../../store/useBuyNowStore';
 import { useCart, useUpdateCartItem, useRemoveCartItem } from '../../hooks/useCart';
 import { showStockToast } from '../../utils/stockToast';
 
 export function CartDrawer() {
   const { isOpen, closeDrawer } = useCartDrawerStore();
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const { data: cart, isLoading } = useCart();
   const updateCartItem = useUpdateCartItem();
   const removeCartItem = useRemoveCartItem();
@@ -57,6 +61,22 @@ export function CartDrawer() {
 
   const handleCheckout = () => {
     closeDrawer();
+    if (!accessToken) {
+      const first = items[0];
+      const prod = first?.product || {};
+      const pending = first
+        ? {
+            productId: first.productId || prod._id || prod.id || first._id,
+            quantity: first.quantity || 1,
+            variant: first.variant,
+            name: prod.name || prod.title || 'Kosmico Wellness Product',
+            price: getItemPrice(first),
+            image: prod.image || prod.images?.[0],
+          }
+        : null;
+      openBuyNowModal(pending, '/checkout');
+      return;
+    }
     navigate('/checkout');
   };
 

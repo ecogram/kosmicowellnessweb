@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/useAuthStore';
 import { identifyInHubSpot } from '../lib/hubspot';
@@ -9,6 +10,7 @@ import { SEO } from '../components/SEO';
 export const Login: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const queryClient = useQueryClient();
   const setAuth = useAuthStore((state) => state.setAuth);
 
   const [step, setStep] = useState<'email' | 'otp'>('email');
@@ -101,7 +103,7 @@ export const Login: React.FC = () => {
       try {
         setIsLoading(true);
         setErrorMessage(null);
-        await api.post('/auth/login', { phoneNumber: cleanPhone });
+        await api.post('/auth/login', { phoneNumber: cleanPhone, type: 'auto' });
 
         setEmail(cleanPhone);
         setStep('otp');
@@ -130,7 +132,7 @@ export const Login: React.FC = () => {
       setErrorMessage(null);
       if (authMethod === 'phone') {
         const cleanPhone = identifier.replace(/[^0-9]/g, '').slice(-10);
-        await api.post('/auth/resend-otp', { phoneNumber: cleanPhone, purpose: 'login' });
+        await api.post('/auth/resend-otp', { phoneNumber: cleanPhone, purpose: 'auto' });
       } else {
         const cleanEmail = email.trim().toLowerCase();
         await api.post('/auth/resend-otp', { email: cleanEmail, purpose: 'login' });
@@ -228,6 +230,10 @@ export const Login: React.FC = () => {
 
       if (authToken) {
         setAuth(userObj, authToken);
+        const returnedAddresses = resData?.addresses || response.data?.addresses;
+        if (Array.isArray(returnedAddresses) && returnedAddresses.length > 0) {
+          queryClient.setQueryData(['addresses'], returnedAddresses);
+        }
         try {
           const profileRes = await api.get('/auth/profile', {
             headers: { Authorization: `Bearer ${authToken}` },
@@ -297,10 +303,10 @@ export const Login: React.FC = () => {
           <div className="flex flex-col">
             <div className="text-center mb-6">
               <h2 className="text-2xl font-bold text-neutral-900 font-sans tracking-tight">
-                Welcome Back
+                Continue / Login with OTP
               </h2>
               <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-                Enter your email or phone number to receive an OTP
+                Enter your mobile number or email to receive a one-time OTP
               </p>
             </div>
 
@@ -356,7 +362,7 @@ export const Login: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <span>Login</span>
+                    <span>Continue with OTP</span>
                     <span className="text-emerald-200">→</span>
                   </>
                 )}
