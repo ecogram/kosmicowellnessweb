@@ -31,7 +31,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'At the same time, shorter daylight hours lower Vitamin D synthesis, which is directly linked to pancreatic beta-cell function and peripheral insulin sensitivity. Combine this with skipped morning walks due to fog or cold winds, and insulin resistance quietly climbs.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-diabetes-care.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Winter morning diabetes care setup with masala chai, glucometer showing 98 mg/dL, salad, and Sweet Monk drops',
             caption: 'Tracking your winter morning readings alongside smart meal and chai swaps keeps HbA1c steady through December.'
           },
@@ -96,7 +96,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Saath hi dhoop kam milne se Vitamin D ghatta hai aur kohre ki wajah se morning walk chhoot jati hai, jisse insulin resistance badh sakta hai.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-diabetes-care.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Winter morning diabetes care setup with masala chai, glucometer showing 98 mg/dL, salad, and Sweet Monk drops',
             caption: 'Sahi winter routine aur Sweet Monk chai swaps se December mein bhi sugar readings stable rehti hain.'
           },
@@ -167,7 +167,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Sweet Monk liquid drops are 100% heat-stable and contain pure monk fruit mogrosides with zero bitter aftertaste. They blend seamlessly into warm milk and roasted carrots, preserving the pure flavor of desi ghee and green cardamom.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-gajar-halwa-sweetmonk.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Traditional brass bowl of rich red sugar-free Gajar Ka Halwa with Sweet Monk drops bottle',
             caption: 'Rich, aromatic Gajar Ka Halwa sweetened cleanly with Sweet Monk drops—no refined sugar, no bitter aftertaste.'
           }
@@ -234,7 +234,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Sweet Monk drops 100% heat-stable hain aur inmein koi kadwa aftertaste nahi hota. Yeh ghee aur elaichi ke asli swaad ko bilkul natural rakhte hain.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-gajar-halwa-sweetmonk.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Traditional brass bowl of rich red sugar-free Gajar Ka Halwa with Sweet Monk drops bottle',
             caption: 'Gajar Ka Halwa bina cheeni aur bina kisi kadwe aftertaste ke—Sweet Monk drops ke saath.'
           }
@@ -295,7 +295,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Here is the shocking clinical reality: table sugar has a Glycemic Index (GI) of 65, whereas Maltodextrin has a GI of 105 to 110—higher than pure glucose! Because regulations allow tiny serving sizes to be rounded down, a "0g sugar" sachet can still spike your insulin.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-hidden-sugar-labels.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Magnifying glass inspecting packaged food label beside clean Sweet Monk Monk Fruit drops bottle and box',
             caption: 'Always read the ingredients list—not the front-of-pack marketing claims. Sweet Monk contains pure monk fruit extract with zero maltodextrin.'
           },
@@ -351,7 +351,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Jahan cheeni ka Glycemic Index 65 hai, wahin Maltodextrin ka GI 105–110 hota hai—jo seedha blood sugar aur insulin ko shoot karta hai.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-hidden-sugar-labels.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Magnifying glass inspecting packaged food label beside clean Sweet Monk Monk Fruit drops bottle and box',
             caption: 'Packet ke front claims par nahi, peeche likhe ingredients list par bharosa karein.'
           },
@@ -419,7 +419,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'High insulin acts like a one-way lock on your fat cells: it tells your body to store energy around your waistline and blocks lipolysis (fat release). By keeping insulin low and steady, your body finally accesses stored belly fat for daily energy.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-sugar-detox-fitness.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Iced black coffee, berries, measuring tape, and Sweet Monk drops bottle on a sunlit counter',
             caption: 'Keeping your morning coffee and smoothies zero-sugar with Sweet Monk unlocks steady fat burning without feeling deprived.'
           }
@@ -467,7 +467,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Jab aap sugar band karte hain aur insulin low rehta hai, toh body energy ke liye stored belly fat ko burn karna shuru kar deti hai.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-sugar-detox-fitness.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Iced black coffee, berries, measuring tape, and Sweet Monk drops bottle on a sunlit counter',
             caption: 'Morning coffee aur shakes mein Sweet Monk drops use karne se bina deprivation ke fat loss fast hota hai.'
           }
@@ -528,7 +528,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Simmer crushed fresh ginger, 2 green cardamom pods, and a pinch of cinnamon in water with Assam tea leaves. Add milk (or almond/soy milk), strain into your favorite mug, and stir in 1–2 drops of Sweet Monk. Rich, spiced, and 100% blood-sugar friendly.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-drinks-sweetmonk.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Three steaming Indian winter drinks—Haldi Doodh, Masala Chai, and Kashmiri Kahwa—beside Sweet Monk bottle',
             caption: 'Keep your winter mugs warm, aromatic, and 100% sugar-free with 1–2 drops of Sweet Monk.'
           }
@@ -580,7 +580,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Kuti hui adrak, 2 hari elaichi aur chutki bhar dalchini ko chai patti aur doodh ke saath ubaalein. Cup mein chhaan kar 1–2 boond Sweet Monk drops milayein—bilkul asli swaad, zero sugar spike.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-drinks-sweetmonk.jpg',
+            src: '/assets/blogs/kosmico-sweet-monk-product.jpg',
             alt: 'Three steaming Indian winter drinks—Haldi Doodh, Masala Chai, and Kashmiri Kahwa—beside Sweet Monk bottle',
             caption: 'Haldi Doodh, Masala Chai aur Kashmiri Kahwa—sabhi 100% sugar-free aur swaadisht Sweet Monk ke saath.'
           }
