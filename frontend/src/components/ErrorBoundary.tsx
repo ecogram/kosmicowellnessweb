@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
+import * as Sentry from '@sentry/react';
 import { Container } from './ui/Container';
 
 interface Props {
@@ -44,6 +45,10 @@ export class ErrorBoundary extends Component<Props, State> {
         return;
       }
     }
+
+    Sentry.captureException(error, {
+      extra: { componentStack: errorInfo.componentStack },
+    });
 
     this.setState({ errorInfo });
   }
