@@ -24,7 +24,7 @@ const DEFAULT_FALLBACK_IMAGES = [
   '/assets/products/Kosmico 1 Drop Spoon Banner.jpg',
   '/assets/products/kosmico_nutritional_test_report_brand_theme.png',
   '/assets/products/Kosmico Sweet Monk Comparison Chart.png',
-  '/assets/products/Modern Nutrition Facts Infographic.png'
+  '/assets/products/Modern Nutrition Facts Infographic.jpg'
 ];
 
 export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
