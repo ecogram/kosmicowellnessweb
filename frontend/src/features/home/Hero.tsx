@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../../components/ui/Container';
-import { Sparkles, ArrowRight, ShieldCheck, Star, Zap, Leaf, Smartphone, HeartPulse, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, Star, Zap, Leaf, Smartphone, HeartPulse, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PlayStoreModal } from '../../components/ui/PlayStoreModal';
 
 export function Hero() {
@@ -78,21 +78,15 @@ export function Hero() {
                 </button>
               </Link>
 
-              <button
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById('how-it-works');
-                  if (el) {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  } else {
-                    window.location.href = '/how-it-works';
-                  }
-                }}
-                className="w-full sm:w-auto px-7 py-4 bg-white/95 hover:bg-emerald-50/80 border-2 border-emerald-800/30 hover:border-emerald-800 text-emerald-950 font-bold text-sm rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 cursor-pointer group/howbtn"
-              >
-                <span>How It Works</span>
-                <ChevronDown className="w-4 h-4 text-emerald-700 group-hover/howbtn:translate-y-0.5 transition-transform" />
-              </button>
+              <Link to="/how-it-works" className="w-full sm:w-auto">
+                <button
+                  type="button"
+                  className="w-full sm:w-auto px-7 py-4 bg-white/95 hover:bg-emerald-50/80 border-2 border-emerald-800/30 hover:border-emerald-800 text-emerald-950 font-bold text-sm rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 cursor-pointer group/howbtn"
+                >
+                  <span>How It Works</span>
+                  <ArrowRight className="w-4 h-4 text-emerald-700 group-hover/howbtn:translate-x-0.5 transition-transform" />
+                </button>
+              </Link>
             </div>
 
             {/* Key Trust Chips */}
