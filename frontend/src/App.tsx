@@ -181,6 +181,10 @@ function App() {
                     <Route path="/products" element={<Shop />} />
                     <Route path="/care" element={<CarePage />} />
                     {/* <Route path="/ai-consultant" element={<AiConsultantPage />} /> */}
+                    <Route
+                      path="/products/kosmico-classic-monk-fruit-sweetener-10g"
+                      element={<Navigate to="/products/kosmico-classic-monk-fruit-sweetener-10ml" replace />}
+                    />
                     <Route path="/products/:slug" element={<ProductDetails />} />
                     <Route path="/wishlist" element={<Wishlist />} />
                     <Route path="/coupons" element={<Coupons />} />

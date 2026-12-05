@@ -63,7 +63,7 @@ export const Cart = () => {
                     ? prod.images[0] 
                     : (prod.image || item.image || '/assets/products/product-box.jpg');
                   const productName = prod.name || item.name || 'Sweet Monk (Monk Fruit Sweetener 10ml)';
-                  const productSlug = prod.slug || 'kosmico-classic-monk-fruit-sweetener-10g';
+                  const productSlug = prod.slug || 'kosmico-classic-monk-fruit-sweetener-10ml';
 
                     return (
                     <li key={`${productId}-${item.variant || 'default'}`} className="p-3.5 sm:p-6 flex flex-col sm:grid sm:grid-cols-12 gap-3.5 sm:gap-6 items-start sm:items-center">
