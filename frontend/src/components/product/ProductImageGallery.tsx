@@ -17,10 +17,14 @@ interface ProductImageGalleryProps {
 }
 
 const DEFAULT_FALLBACK_IMAGES = [
-  '/assets/products/product-box.jpg',
-  '/assets/products/product-front-back.jpg',
-  '/assets/products/lifestyle-tea.jpg',
-  '/assets/products/nutrition-facts-label.jpg'
+  '/assets/products/sweet-monk-original.jpg',
+  '/assets/products/Your Chai in 3 Steps.png',
+  '/assets/products/Sweet Monk Sugar Comparison Chart.png',
+  '/assets/products/Kosmico Sweetness, Skip the Spike.png',
+  '/assets/products/Kosmico 1 Drop Spoon Banner.jpg',
+  '/assets/products/kosmico_nutritional_test_report_brand_theme.png',
+  '/assets/products/Kosmico Sweet Monk Comparison Chart.png',
+  '/assets/products/Modern Nutrition Facts Infographic.png'
 ];
 
 export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
