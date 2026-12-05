@@ -62,9 +62,9 @@ export const Shop = () => {
   return (
     <div className="bg-surface py-12">
       <SEO
-        title={search ? `Search: ${search} | Sweet Monk Shop` : 'Buy Sweet Monk — 100% Natural Monk Fruit Sweetener Drops Online'}
-        description="Buy 100% natural Sweet Monk fruit liquid sweetener drops online. Zero calories, zero carbs, zero glycemic index. Best prices, fast delivery across India."
-        keywords="sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk drops, buy monk fruit sweetener online, sweet monk price in india, natural sugar substitute price, diabetic sugar drops, keto sweetener India, Kosmico store"
+        title={search ? `Search: ${search} | Sweet Monk Shop` : 'Buy Monk Fruit Sweetener India — Erythritol Free Sweet Monk Drops'}
+        description="Buy zero calorie natural sweetener India online. Erythritol free monk fruit sweetener & monk fruit drops for diabetes — the best sugar substitute for chai, coffee & sweets."
+        keywords="monk fruit sweetener india, monk fruit drops for diabetes, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk drops, sweet monk price in india, keto sweetener India, Kosmico store"
         canonicalUrl="https://www.kosmicowellness.com/shop"
         schema={shopSchema}
       />
