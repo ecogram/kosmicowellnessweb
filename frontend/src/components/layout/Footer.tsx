@@ -68,6 +68,15 @@ export function Footer() {
                   <span>Video Gallery</span>
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/comparisons"
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5 pt-0.5"
+                >
+                  <span>Comparisons</span>
+                  <span className="text-[10px] bg-emerald-400/20 text-emerald-200 px-1.5 py-0.5 rounded-sm">New</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

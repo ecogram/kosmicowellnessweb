@@ -228,10 +228,17 @@ export function SweetenerComparisonChart({ variant = 'default' }: SweetenerCompa
       </div>
 
       {/* Slim Compact Footer Strip */}
-      <div className="mt-2.5 px-4 py-2.5 rounded-xl border border-border bg-[#f3f7ef] flex items-center justify-center">
-        <p className="text-xs font-semibold text-text-main text-center">
+      <div className="mt-2.5 px-4 py-2 rounded-xl border border-border bg-[#f3f7ef] flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-text-main text-center sm:text-left">
           <span className="font-extrabold text-primary">Switch to Sweet Monk</span> — Cash on Delivery • 100% Erythritol-Free
         </p>
+        <Link
+          to="/comparisons"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-white font-bold text-[11px] transition-colors shrink-0 shadow-xs"
+        >
+          <span>View All 12 Comparisons</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
     </section>
   );

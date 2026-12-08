@@ -74,6 +74,7 @@ const BlogListPage = lazyWithRetry(() => import('./pages/BlogListPage').then(m =
 const BlogPostPage = lazyWithRetry(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
 const CommunityPage = lazyWithRetry(() => import('./pages/CommunityPage').then(m => ({ default: m.CommunityPage })));
 const VideoGalleryPage = lazyWithRetry(() => import('./pages/VideoGalleryPage').then(m => ({ default: m.VideoGalleryPage })));
+const ComparisonsPage = lazyWithRetry(() => import('./pages/ComparisonsPage').then(m => ({ default: m.ComparisonsPage })));
 
 // Global Loading Fallback
 const PageLoadingFallback = () => (
@@ -195,6 +196,8 @@ function App() {
                     <Route path="/community" element={<CommunityPage />} />
                     <Route path="/videos" element={<VideoGalleryPage />} />
                     <Route path="/videos/:slug" element={<VideoGalleryPage />} />
+                    <Route path="/comparisons" element={<ComparisonsPage />} />
+                    <Route path="/comparisons/:slug" element={<ComparisonsPage />} />
                     <Route path="/blog" element={<BlogListPage />} />
                     <Route path="/blog/:slug" element={<BlogPostPage />} />
                     <Route path="/about" element={<About />} />
