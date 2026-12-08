@@ -6,6 +6,7 @@ import { useProducts, useCategories } from '../hooks/useProducts';
 import { Button } from '../components/ui/Button';
 import { X } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { SweetenerComparisonChart } from '../components/product/SweetenerComparisonChart';
 
 const shopSchema = {
   '@type': 'CollectionPage',
@@ -22,7 +23,7 @@ const shopSchema = {
 export const Shop = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { data: categoriesData } = useCategories();
-  
+
   const page = Number(searchParams.get('page')) || 1;
   const search = searchParams.get('search') || '';
   const rawCategory = searchParams.get('category') || '';
@@ -39,7 +40,7 @@ export const Shop = () => {
   const sort = searchParams.get('sort') || '-createdAt';
 
   const hasActiveFilters = Boolean(search || category || (sort && sort !== '-createdAt'));
-  
+
   const { data, isLoading, isError } = useProducts({ page, limit: 12, search, category, sortBy: sort });
 
   const handlePageChange = (newPage: number) => {
@@ -71,7 +72,7 @@ export const Shop = () => {
       <Container>
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
           <h1 className="font-serif text-4xl font-bold text-primary">All Products</h1>
-          
+
           <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-center gap-4 w-full lg:w-auto">
             <input
               type="text"
@@ -80,8 +81,8 @@ export const Shop = () => {
               value={search}
               onChange={(e) => handleFilterChange('search', e.target.value)}
             />
-            
-            <select 
+
+            <select
               className="px-4 py-2 border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary bg-white w-full sm:w-auto"
               value={category}
               onChange={(e) => handleFilterChange('category', e.target.value)}
@@ -92,7 +93,7 @@ export const Shop = () => {
               ))}
             </select>
 
-            <select 
+            <select
               className="px-4 py-2 border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary bg-white w-full sm:w-auto"
               value={sort}
               onChange={(e) => handleFilterChange('sort', e.target.value)}
@@ -135,7 +136,7 @@ export const Shop = () => {
           <div className="text-center py-20">
             <h2 className="text-2xl font-serif text-primary mb-2">No products found</h2>
             <p className="text-text-muted mb-6">Try adjusting your search or filters.</p>
-            <Button 
+            <Button
               className="px-8 shadow-sm"
               onClick={() => setSearchParams(new URLSearchParams())}
             >
@@ -146,10 +147,16 @@ export const Shop = () => {
 
         {!isLoading && !isError && data?.products && data.products.length > 0 && (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-6 xl:gap-7 mb-12 items-start ${
+                data.products.length <= 2
+                  ? 'lg:grid-cols-[225px_225px_1fr] xl:grid-cols-[255px_255px_1fr]'
+                  : 'lg:grid-cols-4'
+              }`}
+            >
               {data.products.map((product: any) => (
-                <ProductCard 
-                  key={product._id || product.id} 
+                <ProductCard
+                  key={product._id || product.id}
                   product={{
                     id: product._id || product.id,
                     name: product.name,
@@ -162,25 +169,32 @@ export const Shop = () => {
                   }}
                 />
               ))}
+              <div
+                className={`flex flex-col justify-start ${
+                  data.products.length <= 2 ? 'sm:col-span-2 lg:col-span-1' : 'sm:col-span-2 lg:col-span-2'
+                }`}
+              >
+                <SweetenerComparisonChart variant="compact" />
+              </div>
             </div>
 
             {/* Pagination */}
             {data.pagination?.pages > 1 && (
               <div className="flex justify-center items-center gap-2">
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   disabled={data.pagination.page <= 1}
                   onClick={() => handlePageChange(page - 1)}
                 >
                   Previous
                 </Button>
-                
+
                 <span className="text-sm font-medium">
                   Page {data.pagination.page} of {data.pagination.pages}
                 </span>
 
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   disabled={data.pagination.page >= data.pagination.pages}
                   onClick={() => handlePageChange(page + 1)}
                 >

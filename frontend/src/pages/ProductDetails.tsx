@@ -17,6 +17,7 @@ import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
 import { SEO } from '../components/SEO';
 import { ProductImageGallery } from '../components/product/ProductImageGallery';
+import { SweetenerComparisonChart } from '../components/product/SweetenerComparisonChart';
 import { ProductDetailSkeleton } from '../components/skeletons/ProductDetailSkeleton';
 
 export function ProductDetails() {
@@ -475,6 +476,8 @@ export function ProductDetails() {
             </div>
           </div>
         </div>
+
+        <SweetenerComparisonChart />
 
         <ProductReviews productId={product._id} />
       </Container>
