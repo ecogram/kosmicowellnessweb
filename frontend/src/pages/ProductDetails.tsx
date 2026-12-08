@@ -257,9 +257,9 @@ export function ProductDetails() {
   return (
     <div className="py-12 bg-background min-h-[90vh]">
       <SEO
-        title={`${product.name} | Monk Fruit Sweetener India — Kosmico Wellness`}
-        description={product.description ? product.description.slice(0, 160) : `Buy ${product.name} — erythritol free monk fruit sweetener & zero calorie natural sweetener India. Best sugar substitute for chai & monk fruit drops for diabetes.`}
-        keywords={`${product.name}, monk fruit sweetener india, monk fruit drops for diabetes, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, Kosmico Wellness, keto sweetener`}
+        title={`${product.name} | Kosmico Wellness`}
+        description={product.description ? product.description.slice(0, 160) : `Buy ${product.name} online at Kosmico Wellness. 100% natural, zero calories, zero sugar spikes, diabetic and keto safe.`}
+        keywords={`${product.name}, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, buy monk fruit sweetener, zero calorie drops, Kosmico Wellness, keto sweetener, pure natural monk fruit`}
         canonicalUrl={`https://www.kosmicowellness.com/products/${slug}`}
         ogType="product"
         ogImage={images[0] ? (images[0].startsWith('http') ? images[0] : `https://www.kosmicowellness.com${images[0]}`) : 'https://www.kosmicowellness.com/kosmico-logo.png'}
