@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Container } from '../../components/ui/Container';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
-const faqs = [
+export const faqs = [
   {
     question: 'What is Monk Fruit?',
     answer:
