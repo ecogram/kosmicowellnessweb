@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { SEO } from '../components/SEO';
+import { ProsVsConsChart } from '../components/product/ProsVsConsChart';
 import {
   SWEETENER_COMPARISONS,
   COMPARISON_CATEGORIES,
@@ -131,6 +132,16 @@ function ComparisonDetailView({ item }: { item: SweetenerComparison }) {
               </tbody>
             </table>
           </div>
+        </div>
+
+        {/* Pros vs Cons Comparison Chart */}
+        <div className="mb-8">
+          <ProsVsConsChart
+            rightTitle={item.name}
+            left={item.prosVsCons.sweetMonk}
+            right={item.prosVsCons.competitor}
+            subtitle={`Quick pros and cons breakdown: Sweet Monk vs ${item.name}`}
+          />
         </div>
 
         {/* Why Sweet Monk Wins + Shop CTA */}

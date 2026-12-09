@@ -8,6 +8,11 @@ export interface ComparisonMetricRow {
   competitorStatus?: 'good' | 'warn' | 'bad' | 'neutral';
 }
 
+export interface ProsConsItem {
+  pros: string[];
+  cons?: string[];
+}
+
 export interface SweetenerComparison {
   slug: string;
   name: string;
@@ -22,6 +27,10 @@ export interface SweetenerComparison {
   verdictDetail: string;
   rows: ComparisonMetricRow[];
   keyTakeaways: string[];
+  prosVsCons: {
+    sweetMonk: ProsConsItem;
+    competitor: ProsConsItem;
+  };
 }
 
 export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
@@ -55,6 +64,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       '100% free from erythritol, maltodextrin, and artificial fillers.',
       'Heat-stable up to 200°C+ for halwa, kheer, and baking without losing sweetness.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0 calories & 0 Glycemic Index — diabetic & keto safe',
+          'Clean sugar-like taste with zero bitter or licorice aftertaste',
+          '100% Erythritol-free & heat-stable up to 200°C+',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Zero calories and 0 Glycemic Index',
+          'Plant-derived and widely available',
+        ],
+        cons: [
+          'Noticeable bitter / licorice aftertaste in hot chai & coffee',
+          'Commercial blends are often bulked with Erythritol or dextrose',
+          'Can turn bitter when cooked at high temperatures',
+        ],
+      },
+    },
   },
   {
     slug: 'sugar-free-aspartame',
@@ -86,6 +115,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Safe to boil in chai, milk, and mithai — aspartame loses sweetness on heating.',
       'No phenylalanine (PKU) warning or artificial chemical concerns.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '100% natural monk fruit extract — zero synthetic chemicals',
+          'Heat-stable for boiling chai, milk, halwa, and baking',
+          '0 calories, 0 GI, and no PKU warning',
+        ],
+      },
+      competitor: {
+        pros: [
+          '0 Glycemic Index and inexpensive per tablet',
+          'Convenient pocket-sized tablet dispenser',
+        ],
+        cons: [
+          'Synthetic lab-made chemical (Aspartame) with artificial aftertaste',
+          'Breaks down and loses sweetness when heated',
+          'Contains binders/fillers and carries a PKU warning',
+        ],
+      },
+    },
   },
   {
     slug: 'jaggery',
@@ -117,6 +166,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Zero calories vs ~380 kcal/100g in jaggery, making weight loss effortless.',
       'Neutral sweetness that works in coffee, lemon water, and shakes where gud clashes.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0 GI & 0 calories — safe for diabetics, PCOS, and weight loss',
+          'Neutral, clean sweetness for chai, coffee, and lemon water',
+          'Dissolves instantly without altering drink colour or flavour',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Unrefined with rich traditional earthy flavour',
+          'Contains small amounts of trace minerals',
+        ],
+        cons: [
+          'Very high Glycemic Index (~84) — spikes blood sugar faster than white sugar',
+          'High in calories (~20 kcal/tsp) and not keto or diabetic safe',
+          'Strong molasses taste clashes with coffee and light beverages',
+        ],
+      },
+    },
   },
   {
     slug: 'honey',
@@ -148,6 +217,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Safe to cook and stir into boiling tea/milk (unlike honey, which shouldn’t be heated).',
       '100% vegan and diabetic-friendly.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0 calories, 0g carbs, and 0 GI — fully diabetic & keto safe',
+          'Safe to boil and cook at high temperatures',
+          '100% plant-based and vegan',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Natural floral taste with trace enzymes and antioxidants',
+          'Useful occasionally for sore throats and cold remedies',
+        ],
+        cons: [
+          'High in sugar (~80% fructose + glucose) with GI 58 and 21 kcal/tsp',
+          'Not suitable for diabetics, keto, or strict calorie deficits',
+          'Should not be heated in boiling tea or cooking',
+        ],
+      },
+    },
   },
   {
     slug: 'sucralose',
@@ -179,6 +268,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Gut-friendly and 100% free from maltodextrin fillers found in tabletop sachets.',
       'Safe for high-temperature Indian cooking and baking.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '100% natural monk fruit — no chlorinated synthetic molecules',
+          'Gut-friendly and free from maltodextrin or dextrose fillers',
+          'Heat-stable up to 200°C+ for Indian cooking & baking',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Zero Glycemic Index and widely available in sachets',
+          'Very sweet with minimal calories in liquid form',
+        ],
+        cons: [
+          'Chemically chlorinated synthetic sugar with mild chemical linger',
+          'Powdered sachets often contain maltodextrin/dextrose fillers',
+          'Degrades at high baking temperatures (above 120°C–175°C)',
+        ],
+      },
+    },
   },
   {
     slug: 'white-sugar',
@@ -210,6 +319,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Zero insulin spike, zero empty calories, and tooth-friendly.',
       '200+ cups per 10ml bottle (~₹2.50 per cup).',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0 calories, 0g net carbs, and 0 GI — zero insulin spike',
+          'Tooth-friendly and safe for diabetics, keto, and daily use',
+          '100% natural extract — 1 drop equals 1 tsp of sugar',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Very cheap and universally available',
+          'Baseline pure sweetness that caramelizes and adds bulk',
+        ],
+        cons: [
+          'High Glycemic Index (65) — drives insulin spikes & energy crashes',
+          '16 kcal per tsp of empty calories linked to weight gain & tooth decay',
+          'Chemically refined and bleached; unsafe for diabetics & keto',
+        ],
+      },
+    },
   },
   {
     slug: 'brown-sugar',
@@ -241,6 +370,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Sweet Monk saves ~15–20 kcal per cup of tea or coffee.',
       'Ideal for weight loss, diabetes management, and clean eating.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0 calories & 0 GI — no blood sugar spike or insulin crash',
+          'Saves ~15–20 kcal per cup of tea or coffee',
+          '100% natural, diabetic-safe, and keto-friendly',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Adds soft moisture and mild caramel flavour in baking',
+          'Easy 1:1 replacement in traditional dessert recipes',
+        ],
+        cons: [
+          'Just refined white sugar + molasses with a high GI of 64',
+          '15 kcal per tsp — unsafe for diabetics and keto diets',
+          'Contributes to weight gain and blood sugar spikes',
+        ],
+      },
+    },
   },
   {
     slug: 'coconut-sugar',
@@ -272,6 +421,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Keto and strict low-carb compatible.',
       'Does not darken light-coloured drinks or desserts.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0 GI & 0 calories vs GI 54 and 15 kcal/tsp in coconut sugar',
+          'Strictly keto and low-carb compatible',
+          'Keeps light drinks and desserts clear without browning',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Less processed than white sugar with toasted caramel taste',
+          'Lower GI (54) than refined white sugar (65)',
+        ],
+        cons: [
+          'Still ~75–80% sucrose with 15 kcal per tsp',
+          'Raises blood glucose — not keto-friendly or truly diabetic-safe',
+          'Darkens light-coloured beverages and puddings',
+        ],
+      },
+    },
   },
   {
     slug: 'erythritol',
@@ -303,6 +472,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'No weird cooling/menthol sensation in hot chai or desserts.',
       'Pure monk fruit potency: just 1 drop equals 1 full teaspoon of sugar.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '100% Erythritol-free — zero bloating or digestive discomfort',
+          'Warm, clean sweetness with no menthol/cooling aftertaste',
+          'Potent concentrated drops (1 drop = 1 tsp sugar)',
+        ],
+      },
+      competitor: {
+        pros: [
+          '0 GI, near-zero calories, and measures like granulated sugar',
+          'Keto-friendly and tooth-friendly',
+        ],
+        cons: [
+          'Distinct minty/cooling aftertaste in hot chai and desserts',
+          'Can cause gas, bloating, or digestive upset in excess',
+          'Recent studies raise cardiovascular caution with high intake',
+        ],
+      },
+    },
   },
   {
     slug: 'xylitol',
@@ -334,6 +523,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       'Gentle on the stomach with zero sugar-alcohol laxative effects.',
       'Safe to keep in households with pets.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0 calories & 0 net carbs vs ~10 kcal/tsp in xylitol',
+          'Gentle on digestion — zero laxative or bloating effect',
+          '100% pet-safe for households with dogs and cats',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Low GI (7) and ~40% fewer calories than white sugar',
+          'Supports dental health and measures 1:1 like sugar',
+        ],
+        cons: [
+          'Still has ~10 kcal/tsp and net carbs',
+          'Known to cause gas, bloating, and laxative effects',
+          'Highly toxic to dogs even in small amounts',
+        ],
+      },
+    },
   },
   {
     slug: 'dates',
@@ -365,6 +574,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       '0 calories and 0g sugar vs ~5g sugar per date.',
       'Ideal for diabetics and keto diets where dates must be restricted.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          'Dissolves instantly in hot chai, coffee, and cold drinks',
+          '0 calories and 0g sugar — ideal for diabetics & keto',
+          'Clean sweetness without altering beverage flavour',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Whole fruit rich in fibre, potassium, and natural caramel flavour',
+          'Great for binding smoothies, laddoos, and energy bites',
+        ],
+        cons: [
+          '~20 kcal and ~5g natural sugar per date (GI ~42)',
+          'Does not dissolve in chai or coffee',
+          'Not keto-friendly and requires portion limits for diabetics',
+        ],
+      },
+    },
   },
   {
     slug: 'agave-nectar',
@@ -396,6 +625,26 @@ export const SWEETENER_COMPARISONS: SweetenerComparison[] = [
       '0 calories per serving vs 21 kcal/tsp in agave syrup.',
       'True keto & diabetic compatibility without hidden liquid sugars.',
     ],
+    prosVsCons: {
+      sweetMonk: {
+        pros: [
+          '0g fructose & 0 calories — protects metabolic and liver health',
+          '0 Glycemic Index — truly diabetic & keto compatible',
+          'Just 1 drop per cup with zero syrupy aftertaste',
+        ],
+      },
+      competitor: {
+        pros: [
+          'Low Glycemic Index (15) and neutral syrupy sweetness',
+          'Vegan liquid syrup that mixes easily in cold drinks',
+        ],
+        cons: [
+          '75–85% concentrated fructose — stresses liver & metabolism',
+          'High in calories (21 kcal/tsp) and pure sugar syrup',
+          'Not keto-friendly and requires caution for diabetics',
+        ],
+      },
+    },
   },
 ];
 
