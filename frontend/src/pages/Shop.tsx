@@ -7,7 +7,6 @@ import { Button } from '../components/ui/Button';
 import { X } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { SweetenerComparisonChart } from '../components/product/SweetenerComparisonChart';
-import { ProsVsConsChart } from '../components/product/ProsVsConsChart';
 
 const shopSchema = {
   '@type': 'CollectionPage',
@@ -206,34 +205,6 @@ export const Shop = () => {
           </>
         )}
 
-        {/* Pros vs Cons Chart below Shop Products */}
-        <div className="mt-10">
-          <ProsVsConsChart
-            title="Pros vs Cons: Sweet Monk (Monk Fruit) vs Regular Sugar & Alternatives"
-            subtitle="See why thousands switch from refined sugar, jaggery, and artificial sweeteners to 100% natural Sweet Monk."
-            leftTitle="Sweet Monk (Monk Fruit)"
-            rightTitle="Regular Sugar & Artificial Sweeteners"
-            left={{
-              pros: [
-                '0 calories, 0g net carbs, and 0 Glycemic Index — diabetic & keto safe',
-                '100% natural monk fruit extract with zero bitter or metallic aftertaste',
-                '100% Erythritol-free & heat-stable up to 200°C+ for chai, coffee & mithai',
-                '1 drop = 1 tsp sugar (200+ cups per bottle, ~₹2.50/cup)',
-              ],
-            }}
-            right={{
-              pros: [
-                'Cheap and widely available in every kitchen',
-                'Adds bulk and caramelization in traditional baking',
-              ],
-              cons: [
-                'Regular sugar & jaggery spike blood sugar (GI 65–84) and add 16–20 kcal/tsp',
-                'Artificial sweeteners (Aspartame/Sucralose) break down on heat or leave chemical aftertaste',
-                'Stevia & Erythritol blends often cause bitter aftertaste or digestive bloating',
-              ],
-            }}
-          />
-        </div>
       </Container>
     </div>
   );
