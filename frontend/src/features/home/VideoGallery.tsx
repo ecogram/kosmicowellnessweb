@@ -61,7 +61,7 @@ export const DEFAULT_PRODUCT: ProductInfo = {
   image: '/assets/products/sweetmonk-bottle-box.png',
 };
 
-// 7 Real Instagram Reels from @kosmico_wellness with Dynamic Videos
+// 9 Real Instagram Reels from @kosmico_wellness with Dynamic Videos
 const INITIAL_REELS: VideoItem[] = [
   {
     id: 'reel-1',
@@ -145,6 +145,48 @@ const INITIAL_REELS: VideoItem[] = [
     duration: '0:19',
     category: 'Breakfast & Bakery',
     tag: 'Baking',
+    product: DEFAULT_PRODUCT,
+  },
+  {
+    id: 'reel-7',
+    slug: 'sweet-monk-kheer-ritual',
+    reelId: 'kosmico-reel-9',
+    title: 'Zero Sugar Festive Kheer & Sweets',
+    caption: 'Enjoy traditional Indian desserts with 100% natural Monk Fruit sweetness and zero sugar spike! 🍮✨',
+    videoUrl: '/assets/videos/reel-9.mp4',
+    thumbnail: '/assets/dishes/kheer.jpg',
+    instagramPostUrl: INSTAGRAM_URL,
+    duration: '0:20',
+    category: 'Mithai & Desserts',
+    tag: 'Desserts',
+    product: DEFAULT_PRODUCT,
+  },
+  {
+    id: 'reel-8',
+    slug: 'sweet-monk-everyday-wellness',
+    reelId: 'kosmico-reel-10',
+    title: 'Everyday Zero Calorie Sweetness',
+    caption: '1 drop = 1 tsp sugar. Clean, natural, and diabetic-friendly sweetness for your daily routine! 🌿💧',
+    videoUrl: '/assets/videos/reel-10.mp4',
+    thumbnail: '/assets/products/lifestyle-tea.jpg',
+    instagramPostUrl: INSTAGRAM_URL,
+    duration: '0:22',
+    category: 'Chai & Coffee',
+    tag: 'Daily Wellness',
+    product: DEFAULT_PRODUCT,
+  },
+  {
+    id: 'reel-9',
+    slug: 'sweet-monk-fitness-lifestyle',
+    reelId: 'kosmico-reel-11',
+    title: 'Keto & Fitness Friendly Sweetener',
+    caption: 'Stay on track with your fitness goals — 0 calories, 0g carbs, 0 glycemic index! 💪🔥',
+    videoUrl: '/assets/videos/reel-11.mp4',
+    thumbnail: '/assets/products/lifestyle-gym.jpg',
+    instagramPostUrl: INSTAGRAM_URL,
+    duration: '0:24',
+    category: 'Fitness & Snacks',
+    tag: 'Fitness',
     product: DEFAULT_PRODUCT,
   },
 ];
