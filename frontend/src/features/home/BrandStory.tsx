@@ -12,6 +12,8 @@ export function BrandStory() {
               <img
                 src="/assets/products/lifestyle-couple.jpg"
                 alt="Couple enjoying healthy lifestyle with Kosmico Wellness"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

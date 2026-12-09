@@ -1,22 +1,24 @@
+import { lazy, Suspense } from 'react';
 import { SEO } from '../components/SEO';
 import { Hero } from '../features/home/Hero';
 import { TrustIndicators } from '../features/home/TrustIndicators';
-import { DishesAutoScrollSection } from '../features/home/DishesAutoScrollSection';
-import { SmartCareSuite } from '../features/home/SmartCareSuite';
-import { AppDownloadSection } from '../features/home/AppDownloadSection';
-import { HealthTargeting } from '../features/home/HealthTargeting';
-import { ProductShowcase } from '../features/home/ProductShowcase';
-import { MithaiSection } from '../features/home/MithaiSection';
-import { Benefits } from '../features/home/Benefits';
-import { BrandStory } from '../features/home/BrandStory';
-import { Ingredients } from '../features/home/Ingredients';
-import { HowItWorks } from '../features/home/HowItWorks';
-import { Comparison } from '../features/home/Comparison';
-import { Lifestyle } from '../features/home/Lifestyle';
-import { VideoGallery } from '../features/home/VideoGallery';
-import { Reviews } from '../features/home/Reviews';
-import { Faq } from '../features/home/Faq';
-import { FinalCta } from '../features/home/FinalCta';
+
+const DishesAutoScrollSection = lazy(() => import('../features/home/DishesAutoScrollSection').then(m => ({ default: m.DishesAutoScrollSection })));
+const SmartCareSuite = lazy(() => import('../features/home/SmartCareSuite').then(m => ({ default: m.SmartCareSuite })));
+const AppDownloadSection = lazy(() => import('../features/home/AppDownloadSection').then(m => ({ default: m.AppDownloadSection })));
+const HealthTargeting = lazy(() => import('../features/home/HealthTargeting').then(m => ({ default: m.HealthTargeting })));
+const ProductShowcase = lazy(() => import('../features/home/ProductShowcase').then(m => ({ default: m.ProductShowcase })));
+const MithaiSection = lazy(() => import('../features/home/MithaiSection').then(m => ({ default: m.MithaiSection })));
+const Benefits = lazy(() => import('../features/home/Benefits').then(m => ({ default: m.Benefits })));
+const BrandStory = lazy(() => import('../features/home/BrandStory').then(m => ({ default: m.BrandStory })));
+const Ingredients = lazy(() => import('../features/home/Ingredients').then(m => ({ default: m.Ingredients })));
+const HowItWorks = lazy(() => import('../features/home/HowItWorks').then(m => ({ default: m.HowItWorks })));
+const Comparison = lazy(() => import('../features/home/Comparison').then(m => ({ default: m.Comparison })));
+const Lifestyle = lazy(() => import('../features/home/Lifestyle').then(m => ({ default: m.Lifestyle })));
+const VideoGallery = lazy(() => import('../features/home/VideoGallery').then(m => ({ default: m.VideoGallery })));
+const Reviews = lazy(() => import('../features/home/Reviews').then(m => ({ default: m.Reviews })));
+const Faq = lazy(() => import('../features/home/Faq').then(m => ({ default: m.Faq })));
+const FinalCta = lazy(() => import('../features/home/FinalCta').then(m => ({ default: m.FinalCta })));
 
 const homeProductSchema = {
   '@type': 'Product',
@@ -92,23 +94,24 @@ export function Home() {
       />
       <Hero />
       <TrustIndicators />
-      <DishesAutoScrollSection />
-      <SmartCareSuite />
-
-      <HealthTargeting />
-      <ProductShowcase />
-      <MithaiSection />
-      <AppDownloadSection />
-      <Benefits />
-      <BrandStory />
-      <Ingredients />
-      <HowItWorks />
-      <Comparison />
-      <Lifestyle />
-      <VideoGallery />
-      <Reviews />
-      <Faq />
-      <FinalCta />
+      <Suspense fallback={<div className="min-h-[200px]" />}>
+        <DishesAutoScrollSection />
+        <SmartCareSuite />
+        <HealthTargeting />
+        <ProductShowcase />
+        <MithaiSection />
+        <AppDownloadSection />
+        <Benefits />
+        <BrandStory />
+        <Ingredients />
+        <HowItWorks />
+        <Comparison />
+        <Lifestyle />
+        <VideoGallery />
+        <Reviews />
+        <Faq />
+        <FinalCta />
+      </Suspense>
     </div>
   );
 }

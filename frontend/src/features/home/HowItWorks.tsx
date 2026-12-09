@@ -180,6 +180,8 @@ export function HowItWorks() {
                 <img
                   src="/assets/products/lifestyle-tea.jpg"
                   alt="Kosmico Wellness used in morning tea"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
 
@@ -192,16 +194,16 @@ export function HowItWorks() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-600">
                         Active In
                       </span>
                       <span
                         className={`inline-block w-2 h-2 rounded-full ${currentActive.theme.dotColor} animate-ping`}
                       />
                     </div>
-                    <h5 className="font-bold text-sm text-neutral-900 truncate">
+                    <p className="font-bold text-sm text-neutral-900 truncate">
                       {currentActive.title}
-                    </h5>
+                    </p>
                   </div>
                   <span
                     className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${currentActive.theme.badgeBg}`}
@@ -307,13 +309,13 @@ export function HowItWorks() {
                     </div>
 
                     {/* Title with dynamic color change */}
-                    <h4
+                    <h3
                       className={`font-bold text-lg mb-2 transition-colors duration-300 ${
                         isActive ? item.theme.titleColor : 'text-primary-dark group-hover:text-primary'
                       }`}
                     >
                       {item.title}
-                    </h4>
+                    </h3>
 
                     {/* Description */}
                     <p className="text-sm text-neutral-600 leading-relaxed mb-4">
@@ -324,7 +326,7 @@ export function HowItWorks() {
                     {isActive ? (
                       <div className="mt-auto flex items-center gap-1.5 text-[11px] font-semibold text-neutral-600">
                         <span className={`w-1.5 h-1.5 rounded-full ${item.theme.dotColor} animate-ping`} />
-                        <span className="text-neutral-500">Perfect 1:1 measure</span>
+                        <span className="text-neutral-600">Perfect 1:1 measure</span>
                       </div>
                     ) : (
                       <div className="mt-auto h-4" />
@@ -335,18 +337,22 @@ export function HowItWorks() {
             </div>
 
             {/* Mobile Dot Indicators (Hidden on Desktop) */}
-            <div className="md:hidden flex justify-center items-center gap-2 mt-4">
+            <div className="md:hidden flex justify-center items-center gap-1 mt-4">
               {USAGE_ITEMS.map((item, dotIdx) => (
                 <button
                   key={dotIdx}
                   onClick={() => scrollToIndex(dotIdx)}
-                  className={`transition-all duration-300 rounded-full cursor-pointer ${
-                    activeIndex === dotIdx
-                      ? `w-6 h-2 ${item.theme.dotColor}`
-                      : 'w-2 h-2 bg-neutral-300 hover:bg-neutral-400'
-                  }`}
+                  className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer"
                   aria-label={`Go to slide ${dotIdx + 1}`}
-                />
+                >
+                  <span
+                    className={`transition-all duration-300 rounded-full ${
+                      activeIndex === dotIdx
+                        ? `w-6 h-2 ${item.theme.dotColor}`
+                        : 'w-2 h-2 bg-neutral-300 hover:bg-neutral-400'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 
@@ -357,7 +363,7 @@ export function HowItWorks() {
                   ✓
                 </span>
                 <div>
-                  <h5 className="font-bold text-neutral-900 text-sm">Certified 0.00 Calories &amp; 0g Sugar</h5>
+                  <p className="font-bold text-neutral-900 text-sm">Certified 0.00 Calories &amp; 0g Sugar</p>
                   <p className="text-xs text-neutral-600">Standard Certified Nutrition Facts Declaration</p>
                 </div>
               </div>

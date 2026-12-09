@@ -141,7 +141,7 @@ export function Hero() {
                 <div className="bg-white h-[480px] sm:h-[530px] w-full pt-8 pb-4 px-3 flex flex-col justify-between items-center select-none relative z-10 overflow-hidden rounded-[34px] sm:rounded-[40px]">
 
                   {/* Status Bar inside Screen */}
-                  <div className="w-full flex justify-between items-center text-[10px] font-bold text-neutral-400 px-2.5 pb-1">
+                  <div className="w-full flex justify-between items-center text-[10px] font-bold text-neutral-600 px-2.5 pb-1">
                     <span>9:41</span>
                     <div className="flex items-center gap-1">
                       <span className="text-[9px] font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">5G</span>
@@ -165,6 +165,10 @@ export function Hero() {
                     <img
                       src={heroImages[activeHeroImgIdx] || '/assets/products/product-box.jpg'}
                       alt="Kosmico Sweet Monk Fruit Sweetener"
+                      width={340}
+                      height={380}
+                      fetchPriority="high"
+                      decoding="async"
                       className="max-h-[340px] sm:max-h-[380px] w-auto object-contain mix-blend-multiply drop-shadow-xl transition-all duration-500 transform group-hover:scale-105 relative z-10"
                     />
 
@@ -182,18 +186,22 @@ export function Hero() {
 
                     {/* Image indicator dots */}
                     {heroImages.length > 1 && (
-                      <div className="absolute bottom-1 z-20 flex items-center gap-1 bg-white/80 backdrop-blur-xs px-2 py-0.5 rounded-full border border-neutral-200/60 shadow-2xs">
+                      <div className="absolute bottom-1 z-20 flex items-center gap-0.5 bg-white/80 backdrop-blur-xs px-1.5 py-0.5 rounded-full border border-neutral-200/60 shadow-2xs">
                         {heroImages.map((_, i) => (
                           <button
                             key={i}
                             type="button"
+                            aria-label={`View product image ${i + 1}`}
                             onClick={(e) => {
                               e.preventDefault();
                               setActiveHeroImgIdx(i);
                             }}
-                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeHeroImgIdx === i ? 'w-4 bg-emerald-800' : 'w-1.5 bg-neutral-300 hover:bg-neutral-400'
-                              }`}
-                          />
+                            className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer"
+                          >
+                            <span
+                              className={`h-1.5 rounded-full transition-all duration-300 ${activeHeroImgIdx === i ? 'w-4 bg-emerald-800' : 'w-1.5 bg-neutral-400 hover:bg-neutral-500'}`}
+                            />
+                          </button>
                         ))}
                       </div>
                     )}

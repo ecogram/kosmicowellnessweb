@@ -159,6 +159,10 @@ export function DishesAutoScrollSection() {
                 <img
                   src={dish.dishImage}
                   alt={dish.name}
+                  width={460}
+                  height={345}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -176,6 +180,7 @@ export function DishesAutoScrollSection() {
               onClick={() => setSelectedDishModal(null)}
               className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/70 text-white hover:bg-black transition-colors cursor-pointer"
               title="Close modal"
+              aria-label="Close dish modal"
             >
               <X className="w-5 h-5" />
             </button>

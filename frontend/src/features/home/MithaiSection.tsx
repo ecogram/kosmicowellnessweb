@@ -227,6 +227,8 @@ export function MithaiSection() {
             <img
               src={currentImage}
               alt={current.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
             />
             
@@ -235,6 +237,7 @@ export function MithaiSection() {
               onClick={() => setPreviewModalImage({ image: currentImage, title: current.title })}
               className="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md transition-all shadow-lg cursor-pointer"
               title="View full image"
+              aria-label="View full image"
             >
               <Eye className="w-4 h-4" />
             </button>
@@ -266,6 +269,7 @@ export function MithaiSection() {
           <div className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-neutral-700">
             <button
               onClick={() => setPreviewModalImage(null)}
+              aria-label="Close image preview"
               className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/70 text-white hover:bg-black transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />

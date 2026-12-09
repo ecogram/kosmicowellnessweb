@@ -534,11 +534,16 @@ export function VideoGallery() {
                     src={item.videoUrl}
                     poster={item.thumbnail}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    preload="metadata"
+                    preload="none"
                     playsInline
                     loop
-                    autoPlay
                     muted
+                    onMouseEnter={(e) => {
+                      e.currentTarget.play().catch(() => {});
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.pause();
+                    }}
                   />
                 ) : (
                   <img

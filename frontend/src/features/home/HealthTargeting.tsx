@@ -272,18 +272,22 @@ export function HealthTargeting() {
           </div>
 
           {/* Mobile Dot Indicators (Hidden on Desktop) */}
-          <div className="md:hidden flex justify-center items-center gap-2 mt-4">
+          <div className="md:hidden flex justify-center items-center gap-1 mt-4">
             {healthCards.map((card, dotIdx) => (
               <button
                 key={dotIdx}
                 onClick={() => scrollToIndex(dotIdx)}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  activeIndex === dotIdx
-                    ? `w-6 h-2 ${card.theme.dotColor}`
-                    : 'w-2 h-2 bg-neutral-300 hover:bg-neutral-400'
-                }`}
+                className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer"
                 aria-label={`Go to slide ${dotIdx + 1}`}
-              />
+              >
+                <span
+                  className={`transition-all duration-300 rounded-full ${
+                    activeIndex === dotIdx
+                      ? `w-6 h-2 ${card.theme.dotColor}`
+                      : 'w-2 h-2 bg-neutral-300 hover:bg-neutral-400'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

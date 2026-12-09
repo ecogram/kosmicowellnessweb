@@ -117,6 +117,8 @@ export function Navbar() {
               <img
                 src="/logo.png"
                 alt="Kosmico"
+                width={40}
+                height={40}
                 className="h-8 sm:h-9 md:h-10 w-auto object-contain rounded-lg shrink-0 filter drop-shadow-xs transition-transform duration-200 group-hover:scale-105"
               />
               <span className="font-serif font-black text-[15px] sm:text-xl md:text-2xl tracking-tight whitespace-nowrap flex items-center gap-1 leading-none select-none">
@@ -311,7 +313,7 @@ export function Navbar() {
             {/* Drawer Header */}
             <div className="flex items-center justify-between p-4 border-b border-neutral-200 bg-white text-neutral-900 shrink-0">
               <div className="flex items-center gap-2.5">
-                <img src="/logo.png" alt="Kosmico" className="h-7 w-auto object-contain" />
+                <img src="/logo.png" alt="Kosmico" width={28} height={28} className="h-7 w-auto object-contain" />
                 <span className="font-serif text-lg font-bold text-emerald-900">Menu</span>
               </div>
               <button

@@ -79,6 +79,10 @@ export const AppDownloadSection: React.FC = () => {
                   <img
                     src={qrImageSrc}
                     alt="Play Store QR Code"
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -203,6 +207,10 @@ export const AppDownloadSection: React.FC = () => {
               <img
                 src={qrImageSrc}
                 alt="Kosmico Wellness Google Play QR Code"
+                width={160}
+                height={160}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain rounded-lg"
               />
             </div>

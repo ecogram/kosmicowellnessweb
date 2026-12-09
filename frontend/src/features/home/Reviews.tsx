@@ -179,13 +179,13 @@ export function Reviews() {
                         ))}
                       </div>
 
-                      <h4
+                      <h3
                         className={`font-bold transition-colors duration-300 text-lg mb-3 leading-snug ${
                           isActive ? 'text-amber-950 font-black' : 'text-text-main group-hover:text-primary'
                         }`}
                       >
                         "{review.title}"
-                      </h4>
+                      </h3>
                       <p className="text-neutral-600 text-sm leading-relaxed mb-6 italic">
                         "{review.content}"
                       </p>
@@ -221,18 +221,22 @@ export function Reviews() {
           )}
 
           {/* Mobile Dot Indicators (Hidden on Desktop) */}
-          <div className="flex md:hidden justify-center items-center gap-2 mt-6">
+          <div className="flex md:hidden justify-center items-center gap-1 mt-6">
             {reviewsList.map((_: any, dotIdx: number) => (
               <button
                 key={dotIdx}
                 onClick={() => scrollToIndex(dotIdx)}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIndex === dotIdx
-                    ? 'w-7 bg-amber-500'
-                    : 'w-2 bg-neutral-300 hover:bg-neutral-400'
-                }`}
+                className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer"
                 aria-label={`Go to review ${dotIdx + 1}`}
-              />
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    activeIndex === dotIdx
+                      ? 'w-7 bg-amber-500'
+                      : 'w-2 bg-neutral-300 hover:bg-neutral-400'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

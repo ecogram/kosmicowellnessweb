@@ -14,7 +14,7 @@ export function Footer() {
           {/* Brand Info (Full width on mobile, 1 column on desktop) */}
           <div className="col-span-2 md:col-span-1 space-y-4">
             <h3 className="font-serif text-2xl font-bold text-amber-400">Kosmico Wellness</h3>
-            <p className="text-sm text-neutral-300/80 leading-relaxed font-normal">
+            <p className="text-sm text-neutral-200 leading-relaxed font-normal">
               KOSMICO WELLNESS PRIVATE LIMITED — India's leading manufacturer of 100% natural zero-calorie Sweet Monk sweeteners and Ayurvedic healthcare products.
             </p>
             <div className="pt-1 text-xs font-semibold text-emerald-200">
@@ -38,7 +38,7 @@ export function Footer() {
           {/* Shop Column (Left column on mobile) */}
           <div className="col-span-1">
             <h4 className="font-bold text-sm uppercase tracking-wider text-amber-300 mb-4">Shop</h4>
-            <ul className="space-y-2.5 text-xs text-emerald-100/80">
+            <ul className="space-y-1.5 text-xs text-emerald-50">
               <li>
                 <Link to="/shop" className="hover:text-white transition-colors">
                   All Products
@@ -83,7 +83,7 @@ export function Footer() {
           {/* Information Column (Right column on mobile) */}
           <div className="col-span-1">
             <h4 className="font-bold text-sm uppercase tracking-wider text-amber-300 mb-4">Information</h4>
-            <ul className="space-y-2.5 text-xs text-emerald-100/80">
+            <ul className="space-y-1.5 text-xs text-emerald-50">
               <li>
                 <Link to="/community" className="hover:text-white transition-colors">
                   Community

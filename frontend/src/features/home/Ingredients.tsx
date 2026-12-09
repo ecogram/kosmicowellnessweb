@@ -59,6 +59,8 @@ export function Ingredients() {
               <img
                 src="/assets/products/product-front-back.jpg"
                 alt="Kosmico Wellness Ingredients and Nutrition Label"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-contain mix-blend-multiply"
               />
             </div>
