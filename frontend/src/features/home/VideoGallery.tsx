@@ -28,6 +28,53 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+// Auto-plays muted preview only while the card is visible in the viewport
+function ViewportAutoPlayVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster?: string;
+  className?: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+        }
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      className={className}
+      preload="none"
+      playsInline
+      loop
+      muted
+    />
+  );
+}
+
 export type CategoryFilter = 'All' | 'Chai & Coffee' | 'Mithai & Desserts' | 'Breakfast & Bakery' | 'Fitness & Snacks';
 
 interface ProductInfo {
@@ -528,22 +575,12 @@ export function VideoGallery() {
                     <Link2 className="w-3.5 h-3.5" />
                   )}
                 </button>
-                {/* Dynamic Auto-Playing Looping Video Preview with Poster Fallback */}
+                {/* Dynamic Auto-Playing Looping Video Preview when visible in viewport */}
                 {item.videoUrl ? (
-                  <video
+                  <ViewportAutoPlayVideo
                     src={item.videoUrl}
                     poster={item.thumbnail}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    preload="none"
-                    playsInline
-                    loop
-                    muted
-                    onMouseEnter={(e) => {
-                      e.currentTarget.play().catch(() => {});
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.pause();
-                    }}
                   />
                 ) : (
                   <img
