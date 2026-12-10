@@ -2,7 +2,7 @@ import type { BlogPost } from './blogsData';
 
 export const NEW_BLOGS_DEC_04: BlogPost[] = [
   {
-    id: '42',
+    id: '57',
     slug: 'sweet-monk-powder-1-to-10-ratio-replaces-white-sugar',
     title: 'How One 250g Jar of 1:10 Sweet Monk Powder Replaces 2.5 kg of White Sugar',
     titleHinglish: 'Sirf Ek 250g Sweet Monk Powder Jar Kaise 2.5 kg Safed Cheeni Ki Jagah Leta Hai',

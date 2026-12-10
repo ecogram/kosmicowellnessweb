@@ -2,7 +2,7 @@ import type { BlogPost } from './blogsData';
 
 export const NEW_BLOGS_DEC_02: BlogPost[] = [
   {
-    id: '37',
+    id: '52',
     slug: 'winter-blood-sugar-management-india-glucose-control',
     title: 'Winter Blood Sugar Management in India: Why Glucose Rises in Cold Weather & How to Control It',
     titleHinglish: 'Sardiyon Mein Blood Sugar Kyu Badhta Hai? Winter Glucose Control Ke Asan Tarike',
@@ -114,7 +114,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     }
   },
   {
-    id: '38',
+    id: '53',
     slug: 'sugar-free-indian-winter-sweets-gajar-halwa-sweet-monk',
     title: 'Guilt-Free Indian Winter Sweets: Sugar-Free Gajar Halwa & Besan Ladoo with Sweet Monk Drops',
     titleHinglish: 'Sardiyon Ki Meethi Mithai Bina Cheeni: Sugar-Free Gajar Halwa Aur Besan Ladoo Recipe',
@@ -189,7 +189,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     }
   },
   {
-    id: '39',
+    id: '54',
     slug: 'monk-fruit-vs-stevia-vs-artificial-sweeteners-gut-health',
     title: 'Monk Fruit vs Stevia vs Artificial Sweeteners: Complete Gut Health & Taste Comparison',
     titleHinglish: 'Monk Fruit vs Stevia vs Artificial Sweeteners: Taste Aur Gut Health Ke Liye Kaun Sa Best Hai?',
@@ -265,7 +265,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     }
   },
   {
-    id: '40',
+    id: '55',
     slug: 'intermittent-fasting-monk-fruit-does-it-break-fast',
     title: 'Intermittent Fasting & Monk Fruit: Does Sweet Monk Break Your Fast?',
     titleHinglish: 'Intermittent Fasting Mein Monk Fruit: Kya Sweet Monk Se Fast Toot-ta Hai?',
@@ -333,7 +333,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     }
   },
   {
-    id: '41',
+    id: '56',
     slug: 'pcos-insulin-resistance-sugar-cravings-monk-fruit',
     title: 'PCOS, Insulin Resistance & Sugar Cravings: How Zero-Glycemic Sweeteners Help Balance Hormones',
     titleHinglish: 'PCOS, Insulin Resistance Aur Sugar Cravings: Hormones Balance Karne Mein Sweet Monk Kaise Madad Karta Hai',
