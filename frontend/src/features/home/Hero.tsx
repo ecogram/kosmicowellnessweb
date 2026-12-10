@@ -7,6 +7,7 @@ import { PlayStoreModal } from '../../components/ui/PlayStoreModal';
 const HERO_IMAGES = [
   '/assets/products/hero-product-front.jpg',
   '/assets/products/hero-product-back.jpg',
+  '/assets/products/ingredients-front-back.jpg',
 ];
 
 export function Hero() {
