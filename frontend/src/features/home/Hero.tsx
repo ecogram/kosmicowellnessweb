@@ -1,30 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../../components/ui/Container';
 import { Sparkles, ArrowRight, ShieldCheck, Star, Zap, Leaf, Smartphone, HeartPulse, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PlayStoreModal } from '../../components/ui/PlayStoreModal';
 
+const HERO_IMAGES = [
+  '/assets/products/hero-product-front.jpg',
+  '/assets/products/hero-product-back.jpg',
+];
+
 export function Hero() {
   const [isPlayStoreModalOpen, setIsPlayStoreModalOpen] = useState(false);
-  const [heroImages, setHeroImages] = useState<string[]>([
-    '/assets/products/product-box.jpg',
-    '/assets/products/product-front-back.jpg',
-    '/assets/products/lifestyle-tea.jpg',
-    '/assets/products/sweetmonk-lifestyle-drop.png'
-  ]);
+  const heroImages = HERO_IMAGES;
   const [activeHeroImgIdx, setActiveHeroImgIdx] = useState(0);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('kosmico_gallery_sweet-monk');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setHeroImages(parsed);
-        }
-      }
-    } catch (_) { }
-  }, []);
 
   const handlePrevHeroImage = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -163,7 +151,7 @@ export function Hero() {
                     )}
 
                     <img
-                      src={heroImages[activeHeroImgIdx] || '/assets/products/product-box.jpg'}
+                      src={heroImages[activeHeroImgIdx] || '/assets/products/hero-product-front.jpg'}
                       alt="Kosmico Sweet Monk Fruit Sweetener"
                       width={340}
                       height={380}
