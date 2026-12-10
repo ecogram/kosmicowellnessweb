@@ -174,6 +174,9 @@ function generateStaticPages() {
   // Load all blogs from the blog data files
   const dataDir = path.resolve(__dirname, '../src/data');
   const allBlogs = [
+    ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec10.ts')),
+    ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec04.ts')),
+    ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec02.ts')),
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsNov28.ts')),
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsNov17.ts')),
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsNov02.ts')),
