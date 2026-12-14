@@ -2,7 +2,6 @@ import { formatINR } from '../utils/currency';
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
-import { Button } from '../components/ui/Button';
 import { Star, ShieldCheck, ArrowLeft, Heart, Zap, ShieldAlert, Sparkles, CheckCircle2 } from 'lucide-react';
 import { useProduct } from '../hooks/useProducts';
 import { useAddToCart } from '../hooks/useCart';
@@ -16,6 +15,8 @@ import { PincodeEstimator } from '../components/product/PincodeEstimator';
 import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
 import { SEO } from '../components/SEO';
+import { NotFound } from './NotFound';
+import { normalizeProductSlug } from '../utils/slug';
 import { ProductImageGallery } from '../components/product/ProductImageGallery';
 import { SweetenerComparisonChart } from '../components/product/SweetenerComparisonChart';
 import { ProductDetailSkeleton } from '../components/skeletons/ProductDetailSkeleton';
@@ -49,12 +50,12 @@ export function ProductDetails() {
 
   if (isError || !product) {
     return (
-      <div className="py-32 text-center">
-        <h2 className="text-2xl font-serif text-primary mb-4">Product not found</h2>
-        <Link to="/shop">
-          <Button>Back to Shop</Button>
-        </Link>
-      </div>
+      <NotFound
+        title="Product Not Found"
+        message="We could not find the product you were looking for."
+        backTo="/shop"
+        backLabel="Back to Shop"
+      />
     );
   }
 
@@ -192,6 +193,8 @@ export function ProductDetails() {
     }
   };
 
+  const canonicalSlug = normalizeProductSlug(product.slug) || normalizeProductSlug(slug) || slug;
+
   const productSchema = {
     '@type': 'Product',
     name: product.name,
@@ -206,7 +209,7 @@ export function ProductDetails() {
       priceCurrency: 'INR',
       price: product.price,
       availability: (product.stock ?? 1) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      url: `https://www.kosmicowellness.com/products/${slug}`,
+      url: `https://www.kosmicowellness.com/products/${canonicalSlug}`,
       seller: {
         '@type': 'Organization',
         name: 'Kosmico Wellness Private Limited',
@@ -259,9 +262,13 @@ export function ProductDetails() {
     <div className="py-12 bg-background min-h-[90vh]">
       <SEO
         title={`${product.name} | Kosmico Wellness`}
-        description={product.description ? product.description.slice(0, 160) : `Buy ${product.name} online at Kosmico Wellness. 100% natural, zero calories, zero sugar spikes, diabetic and keto safe.`}
+        description={
+          product.description
+            ? `Buy ${product.name} online at Kosmico Wellness. ${product.description}`.slice(0, 160)
+            : `Buy ${product.name} online at Kosmico Wellness. 100% natural, zero calories, zero sugar spikes, diabetic and keto safe.`
+        }
         keywords={`${product.name}, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, buy monk fruit sweetener, zero calorie drops, Kosmico Wellness, keto sweetener, pure natural monk fruit`}
-        canonicalUrl={`https://www.kosmicowellness.com/products/${slug}`}
+        canonicalUrl={`https://www.kosmicowellness.com/products/${canonicalSlug}`}
         ogType="product"
         ogImage={images[0] ? (images[0].startsWith('http') ? images[0] : `https://www.kosmicowellness.com${images[0]}`) : 'https://www.kosmicowellness.com/kosmico-logo.png'}
         schema={productSchema}

@@ -1,7 +1,8 @@
 import { useState, useMemo, useEffect, useCallback, type ReactNode } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { SEO } from '../components/SEO';
+import { NotFound } from './NotFound';
 import { BLOG_POSTS, type BlogGallery } from '../data/blogsData';
 import { 
   Clock, Calendar, ArrowLeft, Share2, 
@@ -391,7 +392,14 @@ export function BlogPostPage() {
   }, [slug]);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return (
+      <NotFound
+        title="Article Not Found"
+        message="We could not find the wellness article you were looking for."
+        backTo="/blog"
+        backLabel="Back to Blog"
+      />
+    );
   }
 
   const isHinglish = language === 'hinglish';

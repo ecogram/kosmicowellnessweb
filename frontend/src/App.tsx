@@ -5,6 +5,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import React, { useEffect, Suspense, lazy } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MainLayout } from './layouts/MainLayout';
+import { NotFound } from './pages/NotFound';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { RealtimeProvider } from './components/layout/RealtimeProvider';
 import { useAuthStore } from './store/useAuthStore';
@@ -235,7 +236,7 @@ function App() {
                       <Route path="/notifications" element={<Notifications />} />
                     </Route>
 
-                    <Route path="*" element={<Navigate to="/" replace />} />
+                    <Route path="*" element={<NotFound />} />
                   </Route>
                 </Routes>
               </Suspense>

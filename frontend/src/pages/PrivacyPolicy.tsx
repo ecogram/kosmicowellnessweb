@@ -1,8 +1,15 @@
 import { Container } from '../components/ui/Container';
+import { SEO } from '../components/SEO';
 
 export function PrivacyPolicy() {
   return (
     <Container className="py-24 max-w-4xl mx-auto">
+      <SEO
+        title="Privacy Policy | Kosmico Wellness"
+        description="Privacy Policy for Kosmico Wellness Private Limited. Learn how we collect, use, and protect your personal information."
+        keywords="privacy policy kosmico wellness, data protection kosmico"
+        canonicalUrl="https://www.kosmicowellness.com/privacy-policy"
+      />
       <h1 className="text-4xl font-serif font-bold text-primary mb-2 text-center">
         Privacy Policy
       </h1>

@@ -21,13 +21,94 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/products/kosmico-classic-monk-fruit-sweetener-10g",
+      "destination": "/products/kosmico-classic-monk-fruit-sweetener-10ml",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweet-monk-monk-fruit-sweetener-250gm%22,",
+      "destination": "/products/sweet-monk-monk-fruit-sweetener-250gm",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweet-monk-monk-fruit-sweetener-250gm\",",
+      "destination": "/products/sweet-monk-monk-fruit-sweetener-250gm",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:match*",
       "destination": "https://api.kosmicowellness.com/api/:match*"
     },
     {
-      "source": "/(.*)",
+      "source": "/products/:id([0-9a-fA-F]{24})",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/videos/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/wishlist",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/coupons",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/help-center",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cart",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/order-success/:orderNumber",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/orders",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/orders/:orderNumber",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/returns-refunds",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/returns",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/my-refunds",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/notifications",
       "destination": "/index.html"
     }
   ]

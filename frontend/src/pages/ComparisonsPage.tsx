@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { SEO } from '../components/SEO';
+import { NotFound } from './NotFound';
 import { ProsVsConsChart } from '../components/product/ProsVsConsChart';
 import {
   SWEETENER_COMPARISONS,
@@ -45,6 +46,8 @@ function ComparisonDetailView({ item }: { item: SweetenerComparison }) {
       <SEO
         title={`Sweet Monk vs ${item.name} — Sweetener Comparison | Kosmico Wellness`}
         description={`${item.verdictHeadline} Compare Sweet Monk (0 GI, 0 cal) vs ${item.name} (GI ${item.gi}) on taste, diabetic safety, cooking stability, and calories.`}
+        keywords={`sweet monk vs ${item.name.toLowerCase()}, monk fruit vs ${item.name.toLowerCase()}, ${item.name.toLowerCase()} glycemic index, best sugar substitute india, kosmico sweet monk`}
+        canonicalUrl={`https://www.kosmicowellness.com/comparisons/${item.slug}`}
       />
       <Container className="max-w-5xl">
         {/* Back Link */}
@@ -237,6 +240,14 @@ export function ComparisonsPage() {
     if (found) {
       return <ComparisonDetailView item={found} />;
     }
+    return (
+      <NotFound
+        title="Comparison Not Found"
+        message="We could not find the sweetener comparison you were looking for."
+        backTo="/comparisons"
+        backLabel="View All Comparisons"
+      />
+    );
   }
 
   return (
@@ -244,6 +255,8 @@ export function ComparisonsPage() {
       <SEO
         title="All Sweetener Comparisons | Sweet Monk vs Stevia, Jaggery, Sugar | Kosmico Wellness"
         description="Compare Kosmico Sweet Monk (0 GI, 0 calories) against Stevia, Jaggery (Gud), Honey, White Sugar, Brown Sugar, Erythritol, Sucralose, and more."
+        keywords="monk fruit vs stevia, monk fruit vs jaggery, monk fruit vs sugar, sweetener glycemic index chart, kosmico sweet monk comparison"
+        canonicalUrl="https://www.kosmicowellness.com/comparisons"
       />
 
       <Container className="max-w-6xl">

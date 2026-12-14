@@ -73,7 +73,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
           ],
           bulletPoints: [
             'Keep one 10ml Sweet Monk bottle on the kitchen counter and one in your bag or office desk.',
-            'Start with 1 drop per cup and adjust to taste—[pure monk fruit extract](/what-is-monk-fruit) is naturally rich.',,
+            'Start with 1 drop per cup and adjust to taste—[pure monk fruit extract](/what-is-monk-fruit) is naturally rich.',
             'Works equally well in boiling chai, cold smoothies, and chilled summer drinks.'
           ],
           callout: 'Daily Win: Replacing 6 teaspoons of sugar daily saves over 2,100 teaspoons (nearly 8.5 kg) of refined sugar in a single year!'

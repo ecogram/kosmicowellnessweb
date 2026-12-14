@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../services/api';
 import { normalizeImageUrl } from '../utils/imageUrl';
+import { normalizeProductSlug } from '../utils/slug';
 
 export interface FetchProductsParams {
   page?: number;
@@ -47,9 +48,10 @@ export const useProducts = (params: FetchProductsParams) => {
         );
       }
 
-      // Normalize images
+      // Normalize images and product slugs
       products = products.map((p: any) => ({
         ...p,
+        slug: normalizeProductSlug(p.slug) || p._id || p.id,
         image: normalizeImageUrl(p.image),
         images: Array.isArray(p.images) ? p.images.map(normalizeImageUrl) : [],
       }));
@@ -74,6 +76,17 @@ export const useProduct = (slug: string) => {
       let product: any = null;
       const isObjectId = Boolean(slug && /^[0-9a-fA-F]{24}$/.test(slug));
 
+      const normalizedTarget = normalizeProductSlug(slug);
+      const matchesSlug = (p: any) => {
+        const normalizedProductSlug = normalizeProductSlug(p.slug);
+        return (
+          p.slug === slug ||
+          (Boolean(normalizedTarget) && normalizedProductSlug === normalizedTarget) ||
+          p._id === slug ||
+          p.id === slug
+        );
+      };
+
       if (isObjectId) {
         // Direct query by MongoDB ObjectId works without CastError
         try {
@@ -85,7 +98,7 @@ export const useProduct = (slug: string) => {
         try {
           const { data } = await api.get('/products/bestsellers');
           const list = Array.isArray(data) ? data : (data?.data?.products ?? (Array.isArray(data?.data) ? data.data : []));
-          product = list.find((p: any) => p.slug === slug || p._id === slug || p.id === slug);
+          product = list.find(matchesSlug);
         } catch { }
 
         if (!product) {
@@ -93,7 +106,7 @@ export const useProduct = (slug: string) => {
             const res = await api.get('/products/user/list', { params: { limit: 50 } });
             const pData = res?.data?.data ?? res?.data ?? {};
             const list = Array.isArray(pData) ? pData : (pData.products ?? []);
-            product = list.find((p: any) => p.slug === slug || p._id === slug || p.id === slug);
+            product = list.find(matchesSlug);
           } catch { }
         }
 
@@ -111,6 +124,10 @@ export const useProduct = (slug: string) => {
 
       if (!product || (!product.name && !product._id && !product.id)) {
         throw new Error('Product not found');
+      }
+
+      if (product.slug) {
+        product.slug = normalizeProductSlug(product.slug) || product.slug;
       }
 
       product.image = normalizeImageUrl(product.image);

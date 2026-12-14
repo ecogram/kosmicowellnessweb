@@ -6,114 +6,280 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const BASE_URL = 'https://www.kosmicowellness.com';
+const API_PRODUCTS_URL = 'https://api.kosmicowellness.com/api/products/user/list?limit=50';
 const DIST_DIR = path.resolve(__dirname, '../dist');
 const ROOT_DIST_DIR = path.resolve(__dirname, '../../dist');
+
+const MONTHS = {
+  january: '01',
+  february: '02',
+  march: '03',
+  april: '04',
+  may: '05',
+  june: '06',
+  july: '07',
+  august: '08',
+  september: '09',
+  october: '10',
+  november: '11',
+  december: '12',
+};
+
+function parseHumanDateToIso(dateStr) {
+  if (!dateStr) return null;
+  const trimmed = String(dateStr).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+    return trimmed.slice(0, 10);
+  }
+  const match = trimmed.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (!match) return null;
+  const month = MONTHS[match[1].toLowerCase()];
+  if (!month) return null;
+  const day = match[2].padStart(2, '0');
+  return `${match[3]}-${month}-${day}`;
+}
 
 // Base static page routes with targeted SEO metadata
 const STATIC_PAGES = [
   {
     path: '/what-is-monk-fruit',
-    title: 'Monk Fruit — The Story Behind Nature\'s Sweetness | Kosmico Wellness',
+    lastmod: '2026-11-28',
+    changefreq: 'weekly',
+    priority: '0.85',
+    title: "Monk Fruit — The Story Behind Nature's Sweetness | Kosmico Wellness",
     description: 'Learn the authentic story of Monk Fruit (Luo Han Guo), native to southern China. Discover its history, uses, mogroside sweetness, and Sweet Monk by Kosmico Wellness.',
     keywords: 'monk fruit story, what is monk fruit, luo han guo history, monk fruit sweetener, sweet monk, sweet monk drops, mogrosides sweetness, uses of monk fruit, kosmico wellness',
   },
   {
     path: '/monk-fruit-history',
+    canonicalPath: '/what-is-monk-fruit',
     title: 'Where Monk Fruit Comes From — History, Origin & Extraction | Kosmico Wellness',
     description: 'Discover the 1,000-year history of Monk Fruit (Luo Han Guo). Learn where it grows in the misty mountains of Guangxi, how farmers hand-harvest it, and how Kosmico Sweet Monk drops are pure water-extracted.',
     keywords: 'where monk fruit comes from, monk fruit history, luo han guo origin, guangxi china monk fruit, how monk fruit is grown, mogroside extraction, sweet monk fruit history, zero calorie natural sweetener',
   },
   {
     path: '/the-monk-fruit-story',
+    canonicalPath: '/what-is-monk-fruit',
     title: 'The Monk Fruit Story — Origin, History & Pure Extraction | Kosmico Wellness',
     description: 'Discover how 13th-century Buddhist monks cultivated the sacred longevity fruit in Guangxi, and how Kosmico brings 100% natural Sweet Monk drops to India.',
     keywords: 'the monk fruit story, monk fruit origin, buddhist monk fruit, pure sweet monk drops, zero calorie history',
   },
   {
+    path: '/monk-fruit-story',
+    canonicalPath: '/what-is-monk-fruit',
+    title: 'Monk Fruit Story — Sacred Longevity Fruit to Sweet Monk | Kosmico Wellness',
+    description: 'Explore the journey of Luo Han Guo (Monk Fruit) from the mountains of Guangxi to Kosmico Sweet Monk 100% natural zero-calorie drops.',
+    keywords: 'monk fruit story, luo han guo, sweet monk, kosmico wellness',
+  },
+  {
+    path: '/origin',
+    canonicalPath: '/what-is-monk-fruit',
+    title: 'Origin of Monk Fruit (Luo Han Guo) | Kosmico Wellness',
+    description: 'Discover the botanical origin of Monk Fruit (Siraitia grosvenorii) and how Kosmico Wellness extracts pure mogroside sweetness without erythritol.',
+    keywords: 'monk fruit origin, siraitia grosvenorii, luo han guo, kosmico wellness',
+  },
+  {
     path: '/how-it-works',
-    title: 'How It Works — Sweet Monk 100% Natural Drops | Kosmico Wellness',
-    description: 'Learn how Kosmico Sweet Monk drops provide natural 0-calorie, zero-glycemic sweetness from 100% pure Monk Fruit (Luo Han Guo) extract.',
+    lastmod: '2026-10-16',
+    changefreq: 'weekly',
+    priority: '0.8',
+    title: 'How It Works & Lab Test Reports — Sweet Monk | Kosmico Wellness',
+    description: 'Learn how to use Sweet Monk monk fruit drops for tea, coffee, cooking, and baking. View verified lab test certificates (COA) and certified pure nutrition facts.',
     keywords: 'how sweet monk works, monk fruit extract drops, zero calorie sweetener india, diabetic sweet drops, mogroside v extraction',
   },
   {
     path: '/blog',
+    lastmod: '2026-12-10',
+    changefreq: 'daily',
+    priority: '0.9',
     title: 'Wellness Blog & Diabetes Care Guides | Kosmico Wellness',
     description: 'Explore evidence-based wellness articles, clinical sweetener comparisons, and doctor-backed daily habits to manage blood glucose and HbA1c naturally.',
     keywords: 'diabetes wellness blog, monk fruit guides, zero calorie sweetener articles, blood sugar tips, keto diet blog India',
   },
   {
     path: '/shop',
-    title: 'Shop Sweet Monk Drops — 100% Natural Sweetener | Kosmico Wellness',
-    description: 'Buy Kosmico Sweet Monk drops online. Zero calories, zero sugar, zero glycemic spike. Best natural monk fruit sweetener in India.',
-    keywords: 'buy sweet monk online, sweet monk drops price, monk fruit sweetener india, best sugar substitute',
+    lastmod: '2026-10-16',
+    changefreq: 'daily',
+    priority: '0.9',
+    title: 'Buy Monk Fruit Sweetener India — Erythritol Free Sweet Monk Drops',
+    description: 'Buy zero calorie natural sweetener India online. Erythritol free monk fruit sweetener & monk fruit drops for diabetes — the best sugar substitute for chai, coffee & sweets.',
+    keywords: 'monk fruit sweetener india, monk fruit drops for diabetes, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, buy sweet monk drops, sweet monk price in india, keto sweetener India',
+  },
+  {
+    path: '/products',
+    changefreq: 'daily',
+    priority: '0.9',
+    title: 'All Products — Sweet Monk Natural Sweetener Drops & Packs | Kosmico Wellness',
+    description: 'Browse all Kosmico Wellness Sweet Monk products: 100% pure monk fruit sweetener drops and packs with zero calories, zero sugar, and zero glycemic index.',
+    keywords: 'sweet monk products, monk fruit sweetener india, buy sweet monk online, zero calorie sweetener drops, kosmico wellness products',
+  },
+  {
+    path: '/comparisons',
+    lastmod: '2026-12-09',
+    changefreq: 'weekly',
+    priority: '0.9',
+    title: 'All Sweetener Comparisons | Sweet Monk vs Stevia, Jaggery, Sugar | Kosmico Wellness',
+    description: 'Compare Kosmico Sweet Monk (0 GI, 0 calories) against Stevia, Jaggery (Gud), Honey, White Sugar, Brown Sugar, Erythritol, Sucralose, and more.',
+    keywords: 'monk fruit vs stevia, monk fruit vs jaggery, monk fruit vs sugar, sweetener glycemic index chart, kosmico sweet monk comparison',
   },
   {
     path: '/benefits',
-    title: 'Health Benefits of Sweet Monk Fruit Drops | Kosmico Wellness',
-    description: 'Discover the clinical benefits of Sweet Monk: zero calories, diabetic friendly, tooth safe, anti-inflammatory mogroside antioxidants.',
-    keywords: 'sweet monk benefits, monk fruit health benefits, zero calorie benefits, diabetes safe sugar substitute',
+    lastmod: '2026-10-16',
+    changefreq: 'weekly',
+    priority: '0.8',
+    title: 'Health Benefits of Sweet Monk Drops | Zero Calories & Diabetic Friendly',
+    description: 'Explore the health benefits of Sweet Monk 100% natural monk fruit sweetener drops: zero glycemic index, zero calorie, zero sugar spikes, and keto friendly.',
+    keywords: 'monk fruit benefits, zero glycemic sweetener, sugar free benefits, diabetic safe sweetener, keto sweetener benefits, natural sweetening drops',
   },
   {
     path: '/ingredients',
-    title: 'Pure Natural Ingredients — Sweet Monk | Kosmico Wellness',
-    description: '100% Pure Monk Fruit Extract (Luo Han Guo) with purified water. Zero sucralose, zero aspartame, zero chemical additives.',
+    lastmod: '2026-10-16',
+    changefreq: 'weekly',
+    priority: '0.8',
+    title: 'Pure Ingredients — 100% Natural Monk Fruit Extract | Kosmico Wellness',
+    description: 'Discover the 100% natural ingredients of Sweet Monk: pure Luo Han Guo monk fruit extract, purified water, and Vitamin C. Free from erythritol, sucralose, and artificial additives.',
     keywords: 'sweet monk ingredients, luo han guo extract, mogroside v, natural sweetener ingredients',
   },
   {
     path: '/care',
-    title: 'Kosmico Care & Customer Wellness | Kosmico Wellness',
-    description: 'Kosmico Care dedicated customer wellness portal. Order support, diabetic consultation, and wellness advice.',
-    keywords: 'kosmico care, customer support, diabetes support india',
+    lastmod: '2026-10-16',
+    changefreq: 'weekly',
+    priority: '0.8',
+    title: 'Kosmico Care Suite — Smart Diabetes Care & Vital Health Monitoring',
+    description: 'Monitor blood glucose trends, hydration, stress, and lifestyle routines with Kosmico Care Suite. Personalized health tracking designed for diabetic wellness.',
+    keywords: 'diabetes care plan, smart health suite, blood sugar tracking, Kosmico Care, gluco health tracker, diabetes management India',
   },
-  // {
-  //   path: '/ai-consultant',
-  //   title: 'AI Wellness Consultant | Kosmico Wellness',
-  //   description: 'Personalized AI sugar-free living and diabetic nutrition consultant by Kosmico Wellness.',
-  //   keywords: 'ai health consultant, sugar free diet plan, diabetic diet consultant',
-  // },
   {
     path: '/community',
+    lastmod: '2026-10-22',
+    changefreq: 'daily',
+    priority: '0.8',
     title: 'Community Hub — Kosmico Wellness',
-    description: 'Join India\'s leading health & wellness community. Share sugar-free recipes, transformation stories, and tips with Sweet Monk.',
+    description: "Join India's leading health & wellness community. Share sugar-free recipes, video tutorials, and healthy transformation stories with Sweet Monk.",
     keywords: 'kosmico community, sugar free recipes india, sweet monk reviews, diabetes community india',
   },
   {
+    path: '/videos',
+    changefreq: 'weekly',
+    priority: '0.8',
+    title: 'Video Gallery — Sweet Monk Recipes & Customer Stories | Kosmico Wellness',
+    description: 'Watch real customer stories, zero-sugar chai & coffee recipes, mithai & desserts, and fitness ideas with Sweet Monk 100% Natural Monk Fruit Sweetener Drops.',
+    keywords: 'Sweet Monk videos, monk fruit recipes, sugar free mithai video, zero calorie sweetener recipes, Kosmico Wellness video gallery',
+  },
+  {
     path: '/about',
-    title: 'About Us — Kosmico Wellness Private Limited',
-    description: 'Learn about Kosmico Wellness mission to eliminate harmful dietary sugar from Indian households through pure botanical wellness.',
-    keywords: 'about kosmico wellness, sweet monk company, natural wellness india',
+    lastmod: '2026-10-16',
+    changefreq: 'weekly',
+    priority: '0.8',
+    title: 'About Us — Kosmico Wellness Private Limited | Ayurvedic & Herbal Manufacturer',
+    description: 'Learn about Kosmico Wellness Private Limited — a premier Indian Ayurvedic and herbal contract manufacturer partnering with 100+ brands and producing 500+ natural formulations.',
+    keywords: 'about Kosmico Wellness, Kosmico Wellness Pvt Ltd, Ayurvedic contract manufacturer India, herbal wellness brand, natural health products',
   },
   {
     path: '/faq',
-    title: 'Frequently Asked Questions (FAQ) | Sweet Monk Drops',
-    description: 'Everything you need to know about Sweet Monk drops: dosage, shelf life, diabetes safety, cooking stability, and taste profile.',
-    keywords: 'sweet monk faq, monk fruit questions, how to use sweet monk drops',
+    lastmod: '2026-10-16',
+    changefreq: 'weekly',
+    priority: '0.8',
+    title: 'Frequently Asked Questions | Kosmico Wellness',
+    description: 'Answers to common questions about Sweet Monk monk fruit drops, glycemic index, diabetic safety, taste, baking, and erythritol-free purity.',
+    keywords: 'sweet monk faq, monk fruit questions, how to use sweet monk drops, erythritol free',
   },
   {
     path: '/contact',
-    title: 'Contact Us | Kosmico Wellness Support',
-    description: 'Have questions about Sweet Monk drops or your order? Get in touch with our customer wellness team.',
-    keywords: 'contact kosmico, customer care sweet monk, kosmico wellness address',
+    lastmod: '2026-10-16',
+    changefreq: 'monthly',
+    priority: '0.7',
+    title: 'Contact Kosmico Wellness — Customer Support & WhatsApp Inquiries',
+    description: 'Connect with Kosmico Wellness Private Limited. WhatsApp & Phone support: +91-9795223355, Email: support@kosmicowellness.com. Fast response for orders and queries.',
+    keywords: 'contact kosmico, customer care sweet monk, kosmico wellness support',
+  },
+  {
+    path: '/privacy-policy',
+    lastmod: '2026-10-26',
+    changefreq: 'monthly',
+    priority: '0.4',
+    title: 'Privacy Policy | Kosmico Wellness',
+    description: 'Privacy Policy for Kosmico Wellness Private Limited. Learn how we collect, use, and protect your personal information.',
+    keywords: 'privacy policy kosmico wellness, data protection kosmico',
   },
   {
     path: '/privacy',
+    canonicalPath: '/privacy-policy',
     title: 'Privacy Policy | Kosmico Wellness',
-    description: 'Privacy Policy for Kosmico Wellness Private Limited.',
-    keywords: 'privacy policy kosmico wellness',
+    description: 'Privacy Policy for Kosmico Wellness Private Limited. Learn how we collect, use, and protect your personal information.',
+    keywords: 'privacy policy kosmico wellness, data protection kosmico',
   },
   {
     path: '/terms-of-service',
+    lastmod: '2026-10-26',
+    changefreq: 'monthly',
+    priority: '0.4',
     title: 'Terms of Service | Kosmico Wellness',
-    description: 'Terms and conditions of use for Kosmico Wellness online store and services.',
+    description: 'Review the Terms of Service for using Kosmico Wellness website, purchasing Sweet Monk products, and accessing digital wellness services.',
     keywords: 'terms of service kosmico wellness',
   },
   {
+    path: '/terms',
+    canonicalPath: '/terms-of-service',
+    title: 'Terms of Service | Kosmico Wellness',
+    description: 'Review the Terms of Service for using Kosmico Wellness website, purchasing Sweet Monk products, and accessing digital wellness services.',
+    keywords: 'terms of service kosmico wellness',
+  },
+  {
+    path: '/terms-and-conditions',
+    canonicalPath: '/terms-of-service',
+    title: 'Terms & Conditions | Kosmico Wellness',
+    description: 'Review the Terms and Conditions for using Kosmico Wellness website, purchasing Sweet Monk products, and accessing digital wellness services.',
+    keywords: 'terms and conditions kosmico wellness',
+  },
+  {
+    path: '/refund-policy',
+    lastmod: '2026-10-26',
+    changefreq: 'monthly',
+    priority: '0.4',
+    title: 'Refund & Return Policy | Kosmico Wellness',
+    description: 'Learn about Kosmico Wellness refund, return, and cancellation policies. Simple and transparent process for customer satisfaction.',
+    keywords: 'refund policy kosmico wellness, return policy, cancellation policy',
+  },
+  {
     path: '/refunds',
+    canonicalPath: '/refund-policy',
     title: 'Refund & Cancellation Policy | Kosmico Wellness',
-    description: 'Refund, return and cancellation terms for Kosmico Wellness purchases.',
+    description: 'Learn about Kosmico Wellness refund, return, and cancellation policies. Simple and transparent process for customer satisfaction.',
     keywords: 'refund policy kosmico wellness, cancellation policy',
   },
+  {
+    path: '/return-policy',
+    canonicalPath: '/refund-policy',
+    title: 'Return & Refund Policy | Kosmico Wellness',
+    description: 'Learn about Kosmico Wellness return, refund, and cancellation policies for Sweet Monk orders.',
+    keywords: 'return policy kosmico wellness, refund policy',
+  },
 ];
+
+// Fallback catalog products in case build environment has no external network access
+const FALLBACK_PRODUCTS = [
+  {
+    slug: 'kosmico-classic-monk-fruit-sweetener-10ml',
+    name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
+    description: 'Buy Sweet Monk (Monk Fruit Sweetener 10ml) online at Kosmico Wellness. Our flagship 1:1 direct white sugar replacement. 100% natural, keto, diabetic & vegan.',
+    image: 'https://api.kosmicowellness.com/uploads/image-1796472027714-445440939.jpg',
+    lastmod: '2026-12-05',
+  },
+  {
+    slug: 'sweet-monk-monk-fruit-sweetener-250gm',
+    name: 'Sweet Monk (Monk Fruit Sweetener 250gm)',
+    description: 'Buy Sweet Monk (Monk Fruit Sweetener 250gm) online at Kosmico Wellness. Our flagship 1:1 direct white sugar replacement. 100% natural, keto, diabetic & vegan.',
+    image: 'https://api.kosmicowellness.com/uploads/image-1796903723215-851064055.jpg',
+  },
+];
+
+function extractQuotedField(block, fieldName) {
+  const regex = new RegExp(`${fieldName}:\\s*(['"])((?:\\\\.|(?!\\1).)*)\\1`);
+  const match = block.match(regex);
+  if (!match) return null;
+  return match[2].replace(/\\'/g, "'").replace(/\\"/g, '"');
+}
 
 // Helper to extract blog posts from typescript data files safely via regex
 function extractBlogsFromFile(filePath) {
@@ -124,32 +290,129 @@ function extractBlogsFromFile(filePath) {
 
   for (let i = 1; i < postBlocks.length; i++) {
     const block = postBlocks[i];
-    const slugMatch = block.match(/slug:\s*['"]([^'"]+)['"]/);
-    if (!slugMatch) continue;
+    const slug = extractQuotedField(block, 'slug');
+    if (!slug) continue;
 
-    const slug = slugMatch[1];
-    const metaTitleMatch = block.match(/metaTitle:\s*['"]([^'"]+)['"]/);
-    const titleMatch = block.match(/title:\s*['"]([^'"]+)['"]/);
-    const metaDescMatch = block.match(/metaDescription:\s*['"]([^'"]+)['"]/);
-    const excerptMatch = block.match(/excerpt:\s*['"]([^'"]+)['"]/);
-    const keywordsMatch = block.match(/keywords:\s*['"]([^'"]+)['"]/);
-    const coverImageMatch = block.match(/coverImage:\s*['"]([^'"]+)['"]/);
+    const metaTitle = extractQuotedField(block, 'metaTitle');
+    const titleField = extractQuotedField(block, 'title');
+    const metaDesc = extractQuotedField(block, 'metaDescription');
+    const excerpt = extractQuotedField(block, 'excerpt');
+    const keywords = extractQuotedField(block, 'keywords');
+    const coverImage = extractQuotedField(block, 'coverImage');
+    const rawDate = extractQuotedField(block, 'date');
+    const lastmod = parseHumanDateToIso(rawDate);
 
-    const title = metaTitleMatch ? metaTitleMatch[1] : (titleMatch ? titleMatch[1] : 'Kosmico Wellness Blog');
-    const description = metaDescMatch ? metaDescMatch[1] : (excerptMatch ? excerptMatch[1] : 'Evidence-based wellness guides from Kosmico Wellness.');
-    const keywords = keywordsMatch ? keywordsMatch[1] : 'sweet monk, monk fruit drops, diabetes care';
-    const image = coverImageMatch ? coverImageMatch[1] : '/assets/blogs/blog-sweetmonk-chai.jpg';
+    const title = metaTitle || titleField || 'Kosmico Wellness Blog';
+    const description = metaDesc || excerpt || 'Evidence-based wellness guides from Kosmico Wellness.';
+    const image = coverImage || '/assets/blogs/blog-sweetmonk-chai.jpg';
 
     blogs.push({
       path: `/blog/${slug}`,
       title,
       description,
-      keywords,
+      keywords: keywords || 'sweet monk, monk fruit drops, diabetes care',
       image,
+      ogType: 'article',
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.85',
     });
   }
 
   return blogs;
+}
+
+// Helper to extract all comparison pages from comparisonsData.ts
+function extractComparisonsFromFile(filePath) {
+  if (!fs.existsSync(filePath)) return [];
+  const content = fs.readFileSync(filePath, 'utf8');
+  const comparisons = [];
+  const blocks = content.split(/\n\s*\{\s*\n\s*slug:\s*['"]/);
+
+  for (let i = 1; i < blocks.length; i++) {
+    const block = blocks[i];
+    const slugEnd = block.search(/['"]/);
+    if (slugEnd === -1) continue;
+    const slug = block.slice(0, slugEnd);
+
+    const name = extractQuotedField(block, 'name') || slug;
+    const verdictHeadline = extractQuotedField(block, 'verdictHeadline') || `Compare Sweet Monk vs ${name}.`;
+    const giMatch = block.match(/gi:\s*([0-9.]+)/);
+    const gi = giMatch ? giMatch[1] : '0';
+
+    comparisons.push({
+      path: `/comparisons/${slug}`,
+      title: `Sweet Monk vs ${name} — Sweetener Comparison | Kosmico Wellness`,
+      description: `${verdictHeadline} Compare Sweet Monk (0 GI, 0 cal) vs ${name} (GI ${gi}) on taste, diabetic safety, cooking stability, and calories.`,
+      keywords: `sweet monk vs ${name.toLowerCase()}, monk fruit vs ${name.toLowerCase()}, ${name.toLowerCase()} glycemic index, best sugar substitute india, kosmico sweet monk`,
+      ogType: 'website',
+      lastmod: '2026-12-09',
+      changefreq: 'weekly',
+      priority: '0.85',
+    });
+  }
+
+  return comparisons;
+}
+
+function sanitizeSlugForPath(rawSlug) {
+  return String(rawSlug || '')
+    .trim()
+    .replace(/[",<>:|?*\\/\s]+$/g, '')
+    .replace(/[<>:"|?*\\]/g, '');
+}
+
+async function fetchProductRoutes() {
+  const productMap = new Map();
+
+  for (const p of FALLBACK_PRODUCTS) {
+    productMap.set(p.slug, p);
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);
+    const res = await fetch(API_PRODUCTS_URL, { signal: controller.signal });
+    clearTimeout(timer);
+
+    if (res.ok) {
+      const json = await res.json();
+      const list = Array.isArray(json)
+        ? json
+        : (json?.data?.products ?? (Array.isArray(json?.data) ? json.data : []));
+
+      for (const p of list) {
+        const cleanSlug = sanitizeSlugForPath(p.slug);
+        if (!cleanSlug) continue;
+        const image = (Array.isArray(p.images) && p.images[0]) || p.image || '/kosmico-logo.png';
+        const productName = p.name || 'Sweet Monk Product';
+        const rawDesc = p.description || '100% natural, zero calories, zero sugar spikes, diabetic and keto safe.';
+        const existingFallback = productMap.get(cleanSlug);
+        const apiLastmod = parseHumanDateToIso(p.updatedAt);
+        productMap.set(cleanSlug, {
+          slug: cleanSlug,
+          name: productName,
+          description: `Buy ${productName} online at Kosmico Wellness. ${rawDesc}`.slice(0, 160),
+          image,
+          lastmod: apiLastmod || existingFallback?.lastmod || null,
+        });
+      }
+    }
+  } catch {
+    // Offline or timeout — proceed with fallback product list
+  }
+
+  return Array.from(productMap.values()).map((p) => ({
+    path: `/products/${p.slug}`,
+    title: `${p.name} | Kosmico Wellness`,
+    description: p.description,
+    keywords: `${p.name}, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, buy monk fruit sweetener, zero calorie drops, Kosmico Wellness, keto sweetener, pure natural monk fruit`,
+    image: p.image,
+    ogType: 'product',
+    lastmod: p.lastmod || null,
+    changefreq: 'daily',
+    priority: '0.95',
+  }));
 }
 
 function escapeHtml(str) {
@@ -162,7 +425,16 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-function generateStaticPages() {
+function upsertMetaTag(html, attrName, attrValue, content) {
+  const regex = new RegExp(`<meta\\s+${attrName}=["']${attrValue}["'][^>]*>`, 'i');
+  const tag = `<meta ${attrName}="${attrValue}" content="${content}" />`;
+  if (regex.test(html)) {
+    return html.replace(regex, tag);
+  }
+  return html.replace('</head>', `  ${tag}\n  </head>`);
+}
+
+async function generateStaticPages() {
   const indexHtmlPath = path.join(DIST_DIR, 'index.html');
   if (!fs.existsSync(indexHtmlPath)) {
     console.error(`[SEO-Prerender] index.html not found at ${indexHtmlPath}. Run vite build first.`);
@@ -170,9 +442,9 @@ function generateStaticPages() {
   }
 
   const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
-
-  // Load all blogs from the blog data files
   const dataDir = path.resolve(__dirname, '../src/data');
+
+  // 1. Load all blogs
   const allBlogs = [
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec14.ts')),
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec10.ts')),
@@ -187,73 +459,75 @@ function generateStaticPages() {
     ...extractBlogsFromFile(path.join(dataDir, 'blogsData.ts')),
   ];
 
-  // Remove duplicates by path
+  // 2. Load all comparisons
+  const allComparisons = extractComparisonsFromFile(path.join(dataDir, 'comparisonsData.ts'));
+
+  // 3. Load all product detail routes
+  const allProducts = await fetchProductRoutes();
+
+  // Deduplicate by path
   const seenPaths = new Set();
   const allRoutes = [];
 
-  for (const page of [...STATIC_PAGES, ...allBlogs]) {
+  for (const page of [...STATIC_PAGES, ...allProducts, ...allComparisons, ...allBlogs]) {
     if (!seenPaths.has(page.path)) {
       seenPaths.add(page.path);
       allRoutes.push(page);
     }
   }
 
-  console.log(`[SEO-Prerender] Generating dedicated static HTML shells for ${allRoutes.length} routes...`);
+  console.log(
+    `[SEO-Prerender] Generating static HTML shells for ${allRoutes.length} routes ` +
+    `(${STATIC_PAGES.length} static, ${allProducts.length} products, ${allComparisons.length} comparisons, ${allBlogs.length} blog entries deduplicated)...`
+  );
 
   let count = 0;
   for (const route of allRoutes) {
-    const canonicalUrl = `${BASE_URL}${route.path}`;
+    const canonicalPath = route.canonicalPath || route.path;
+    const canonicalUrl = `${BASE_URL}${canonicalPath}`;
     const cleanTitle = escapeHtml(route.title);
     const cleanDesc = escapeHtml(route.description);
     const cleanKeywords = escapeHtml(route.keywords || '');
-    const cleanImage = route.image ? (route.image.startsWith('http') ? route.image : `${BASE_URL}${route.image}`) : `${BASE_URL}/kosmico-logo.png`;
+    const cleanImage = route.image
+      ? (route.image.startsWith('http') ? route.image : `${BASE_URL}${route.image}`)
+      : `${BASE_URL}/kosmico-logo.png`;
+    const ogType = route.ogType || 'website';
+    const robotsContent = route.noindex
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
     let html = baseHtml;
 
-    // 1. Replace <title>
+    // 1. Title
     html = html.replace(/<title>.*?<\/title>/is, `<title>${cleanTitle}</title>`);
 
-    // 2. Replace description meta
-    html = html.replace(
-      /<meta\s+name=["']description["'][^>]*>/i,
-      `<meta name="description" content="${cleanDesc}" />`
-    );
-
-    // 3. Replace or inject keywords meta
-    if (html.includes('name="keywords"')) {
-      html = html.replace(
-        /<meta\s+name=["']keywords["'][^>]*>/i,
-        `<meta name="keywords" content="${cleanKeywords}" />`
-      );
+    // 2. Primary Meta Tags
+    html = upsertMetaTag(html, 'name', 'description', cleanDesc);
+    if (cleanKeywords) {
+      html = upsertMetaTag(html, 'name', 'keywords', cleanKeywords);
     }
+    html = upsertMetaTag(html, 'name', 'robots', robotsContent);
 
-    // 4. Clean out any dynamic canonical script or existing link rel=canonical
+    // 3. Clean out existing canonical tags and inject canonical URL
     html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '');
     html = html.replace(/<!--\s*Canonical URL[\s\S]*?<\/script>/gi, '');
-
-    // 5. Inject proper static <link rel="canonical" ... /> directly in <head>
     const canonicalTag = `<link rel="canonical" id="canonical-url" href="${canonicalUrl}" />\n`;
     html = html.replace('</head>', `  ${canonicalTag}</head>`);
 
-    // 6. Update OpenGraph tags
-    html = html.replace(
-      /<meta\s+property=["']og:title["'][^>]*>/i,
-      `<meta property="og:title" content="${cleanTitle}" />`
-    );
-    html = html.replace(
-      /<meta\s+property=["']og:description["'][^>]*>/i,
-      `<meta property="og:description" content="${cleanDesc}" />`
-    );
-    html = html.replace(
-      /<meta\s+property=["']og:url["'][^>]*>/i,
-      `<meta property="og:url" content="${canonicalUrl}" />`
-    );
-    html = html.replace(
-      /<meta\s+property=["']og:image["'][^>]*>/i,
-      `<meta property="og:image" content="${cleanImage}" />`
-    );
+    // 4. Open Graph Meta Tags
+    html = upsertMetaTag(html, 'property', 'og:type', ogType);
+    html = upsertMetaTag(html, 'property', 'og:title', cleanTitle);
+    html = upsertMetaTag(html, 'property', 'og:description', cleanDesc);
+    html = upsertMetaTag(html, 'property', 'og:url', canonicalUrl);
+    html = upsertMetaTag(html, 'property', 'og:image', cleanImage);
 
-    // 7. Write to dist/<route>/index.html
+    // 5. Twitter Card Meta Tags
+    html = upsertMetaTag(html, 'name', 'twitter:card', 'summary_large_image');
+    html = upsertMetaTag(html, 'name', 'twitter:title', cleanTitle);
+    html = upsertMetaTag(html, 'name', 'twitter:description', cleanDesc);
+    html = upsertMetaTag(html, 'name', 'twitter:image', cleanImage);
+
+    // 6. Write to dist/<route>/index.html
     const targetDir = path.join(DIST_DIR, route.path.replace(/^\//, ''));
     if (!fs.existsSync(targetDir)) {
       fs.mkdirSync(targetDir, { recursive: true });
@@ -272,11 +546,91 @@ function generateStaticPages() {
     count++;
   }
 
-  // Also make sure dist/404.html exists
-  const dist404 = path.join(DIST_DIR, '404.html');
-  fs.copyFileSync(indexHtmlPath, dist404);
+function generateSitemapXml(routes) {
+  const entries = [
+    {
+      loc: `${BASE_URL}/`,
+      lastmod: '2026-10-16',
+      changefreq: 'daily',
+      priority: '1.0',
+    },
+  ];
+
+  const seenLocs = new Set([`${BASE_URL}/`]);
+
+  for (const route of routes) {
+    if (route.canonicalPath || route.noindex) continue;
+    const loc = `${BASE_URL}${route.path}`;
+    if (seenLocs.has(loc)) continue;
+    seenLocs.add(loc);
+    entries.push({
+      loc,
+      lastmod: route.lastmod || null,
+      changefreq: route.changefreq || 'weekly',
+      priority: route.priority || '0.8',
+    });
+  }
+
+  const urlBlocks = entries.map((entry) => {
+    const lines = [
+      '  <url>',
+      `    <loc>${escapeHtml(entry.loc)}</loc>`,
+    ];
+    if (entry.lastmod) {
+      lines.push(`    <lastmod>${escapeHtml(entry.lastmod)}</lastmod>`);
+    }
+    if (entry.changefreq) {
+      lines.push(`    <changefreq>${escapeHtml(entry.changefreq)}</changefreq>`);
+    }
+    if (entry.priority) {
+      lines.push(`    <priority>${escapeHtml(entry.priority)}</priority>`);
+    }
+    lines.push('  </url>');
+    return lines.join('\n');
+  });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urlBlocks,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
+function buildNotFoundHtml(baseHtml) {
+  let html = baseHtml;
+  const notFoundTitle = 'Page Not Found (404) | Kosmico Wellness';
+  const notFoundDesc = 'The page you requested could not be found on Kosmico Wellness.';
+
+  html = html.replace(/<title>.*?<\/title>/is, `<title>${notFoundTitle}</title>`);
+  html = upsertMetaTag(html, 'name', 'description', notFoundDesc);
+  html = upsertMetaTag(html, 'name', 'robots', 'noindex, nofollow');
+  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '');
+  html = html.replace(/<!--\s*Canonical URL[\s\S]*?<\/script>/gi, '');
+  html = upsertMetaTag(html, 'property', 'og:title', notFoundTitle);
+  html = upsertMetaTag(html, 'property', 'og:description', notFoundDesc);
+  html = upsertMetaTag(html, 'name', 'twitter:title', notFoundTitle);
+  html = upsertMetaTag(html, 'name', 'twitter:description', notFoundDesc);
+  return html;
+}
+
+  // Generate sitemap.xml from canonical routes only
+  const sitemapXml = generateSitemapXml(allRoutes);
+  const publicSitemapPath = path.resolve(__dirname, '../public/sitemap.xml');
+  fs.writeFileSync(publicSitemapPath, sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
   if (fs.existsSync(ROOT_DIST_DIR)) {
-    fs.copyFileSync(indexHtmlPath, path.join(ROOT_DIST_DIR, '404.html'));
+    fs.writeFileSync(path.join(ROOT_DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+  }
+  console.log(`[SEO-Prerender] Generated sitemap.xml with ${sitemapXml.match(/<url>/g)?.length || 0} canonical URLs.`);
+
+  // Generate dist/404.html with noindex and no homepage canonical
+  const notFoundHtml = buildNotFoundHtml(baseHtml);
+  const dist404 = path.join(DIST_DIR, '404.html');
+  fs.writeFileSync(dist404, notFoundHtml, 'utf8');
+  if (fs.existsSync(ROOT_DIST_DIR)) {
+    fs.writeFileSync(path.join(ROOT_DIST_DIR, '404.html'), notFoundHtml, 'utf8');
   }
 
   console.log(`[SEO-Prerender] Successfully generated static HTML files for all ${count} routes!`);

@@ -90,6 +90,7 @@ export function Home() {
         title="Sweet Monk — 100% Natural Monk Fruit Sweetener India | Kosmico Wellness"
         description="Erythritol free monk fruit sweetener & zero calorie natural sweetener India by Kosmico Wellness. Best sugar substitute for chai, coffee & monk fruit drops for diabetes."
         keywords="monk fruit sweetener india, monk fruit drops for diabetes, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, Sweet Monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, Kosmico Wellness, keto sugar substitute"
+        canonicalUrl="https://www.kosmicowellness.com/"
         schema={homeProductSchema}
       />
       <Hero />

@@ -1,28 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage -->
   <url>
     <loc>https://www.kosmicowellness.com/</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-
-  <!-- Shop & Products Store -->
   <url>
-    <loc>https://www.kosmicowellness.com/shop</loc>
+    <loc>https://www.kosmicowellness.com/what-is-monk-fruit</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/how-it-works</loc>
     <lastmod>2026-10-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/products/kosmico-classic-monk-fruit-sweetener-10ml</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-
-  <!-- Wellness Blog & Health Guides Hub -->
   <url>
     <loc>https://www.kosmicowellness.com/blog</loc>
     <lastmod>2026-12-10</lastmod>
@@ -30,187 +25,22 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/blog/sweet-monk-10ml-drops-1-drop-equals-1-teaspoon-guide</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/post-meal-blood-sugar-walk-and-sugar-free-chai-routine</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/keto-indian-breakfast-ideas-zero-sugar-sweet-monk</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/sugar-free-winter-til-laddu-and-dry-fruit-barfi-recipe</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/travel-friendly-10ml-monk-fruit-drops-office-gym-guide</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/winter-blood-sugar-management-hba1c-guide-india</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/sugar-free-gajar-ka-halwa-winter-recipe-sweet-monk</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/hidden-sugars-in-indian-packaged-foods-label-guide</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/30-day-december-fat-loss-sugar-detox-plan</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/5-warm-sugar-free-winter-drinks-immunity-sweet-monk</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/monk-fruit-vs-stevia-vs-sugar</loc>
+    <loc>https://www.kosmicowellness.com/shop</loc>
     <lastmod>2026-10-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/blog/7-habits-reduce-blood-sugar-naturally</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://www.kosmicowellness.com/products</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/blog/is-monk-fruit-keto-friendly</loc>
-    <lastmod>2026-10-22</lastmod>
+    <loc>https://www.kosmicowellness.com/comparisons</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/how-to-make-sugar-free-indian-sweets-sweet-monk</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/reversing-prediabetes-hba1c-30-day-guide</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/monk-fruit-for-fitness-muscle-building-fat-loss</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/is-monk-fruit-safe-during-pregnancy-breastfeeding</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/guilt-free-festive-sweets-family-celebration</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/morning-chai-jaggery-honey-vs-sweet-monk</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/artificial-sweeteners-gut-health-weight-loss-vs-monk-fruit</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/sugar-free-kids-nutrition-healthy-milk-shakes-monk-fruit</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/sugar-free-indian-mithai-recipes-sweet-monk</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/sugar-free-gajar-ka-halwa-diabetic-winter-sweets</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/sugar-free-morning-chai-coffee-smoothies-monk-fruit</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/sugar-free-baking-cakes-brownies-monk-fruit-sweetener</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/is-jaggery-gud-safe-for-diabetes-scientific-truth</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/how-hidden-sugar-causes-fatty-liver-and-belly-fat</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/why-fasting-blood-sugar-is-high-in-the-morning-dawn-phenomenon</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/monk-fruit-sweetener-drops-in-india-benefits-guide</loc>
-    <lastmod>2026-10-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/blog/how-to-quit-sugar-without-sacrificing-sweets-weight-loss</loc>
-    <lastmod>2026-10-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <!-- Key Marketing & Product Discovery Pages -->
   <url>
     <loc>https://www.kosmicowellness.com/benefits</loc>
     <lastmod>2026-10-16</lastmod>
@@ -224,30 +54,68 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/what-is-monk-fruit</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://www.kosmicowellness.com/care</loc>
+    <lastmod>2026-10-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/monk-fruit-history</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://www.kosmicowellness.com/community</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/the-monk-fruit-story</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.kosmicowellness.com/videos</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
-
-  <!-- Sweetener Comparisons Hub & Detail Pages -->
   <url>
-    <loc>https://www.kosmicowellness.com/comparisons</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.kosmicowellness.com/about</loc>
+    <lastmod>2026-10-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/faq</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/contact</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/privacy-policy</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/terms-of-service</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/refund-policy</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/products/kosmico-classic-monk-fruit-sweetener-10ml</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/products/sweet-monk-monk-fruit-sweetener-250gm</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.kosmicowellness.com/comparisons/stevia</loc>
@@ -322,59 +190,375 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/how-it-works</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>https://www.kosmicowellness.com/blog/daily-morning-to-night-sugar-swap-checklist-sweet-monk</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/care</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>https://www.kosmicowellness.com/blog/office-desk-and-wfh-sugar-cravings-healthy-daily-drinks</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/community</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.kosmicowellness.com/about</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>https://www.kosmicowellness.com/blog/5-minute-daily-breakfast-bowls-daliya-oats-curd-sweet-monk</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/faq</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>https://www.kosmicowellness.com/blog/daily-hydration-protein-shakes-electrolytes-zero-sugar-sweet-monk</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/contact</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.kosmicowellness.com/blog/late-night-sweet-cravings-smart-indian-kitchen-swaps-sweet-monk</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
-
-  <!-- Legal Policies -->
   <url>
-    <loc>https://www.kosmicowellness.com/privacy</loc>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-10ml-drops-1-drop-equals-1-teaspoon-guide</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/post-meal-blood-sugar-walk-and-sugar-free-chai-routine</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/keto-indian-breakfast-ideas-zero-sugar-sweet-monk</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-winter-til-laddu-and-dry-fruit-barfi-recipe</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/travel-friendly-10ml-monk-fruit-drops-office-gym-guide</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-indian-mithai-with-monk-fruit-powder</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/monk-fruit-powder-vs-liquid-drops-which-to-choose</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-baking-guide-india-monk-fruit-powder</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/upgrading-indian-family-kitchen-monk-fruit-powder</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/winter-blood-sugar-management-india-glucose-control</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-indian-winter-sweets-gajar-halwa-sweet-monk</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/monk-fruit-vs-stevia-vs-artificial-sweeteners-gut-health</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/intermittent-fasting-monk-fruit-does-it-break-fast</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/pcos-insulin-resistance-sugar-cravings-monk-fruit</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/stop-post-meal-blood-sugar-spikes-indian-diet</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/monk-fruit-vs-stevia-honest-taste-comparison</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/intermittent-fasting-does-monk-fruit-break-fast</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-winter-besan-ladoo-badam-milk-sweet-monk</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/pcos-insulin-resistance-liquid-sugar-lifestyle-fix</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/5-minute-blood-sugar-reset-for-busy-mornings</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/monk-fruit-vs-erythritol-for-craving-control</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/diabetic-breakfast-plan-that-feels-comforting</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/keto-dessert-without-the-crash</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/festive-sweet-swaps-for-healthier-celebrations</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-weight-loss-journey-10-kg-transform</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-pregnancy-safe-sweetener-moms-babies</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-children-kids-safe-sweetener-healthy-snacks</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-cooking-baking-guide-indian-recipes</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-vs-stevia-vs-erythritol-complete-comparison</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sweet-monk-drops-daily-life-uses-chai-coffee-desserts</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/diabetes-care-sweet-monk-blood-sugar-control-guide</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/keto-weight-loss-sweet-monk-zero-calorie-sweetener-guide</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/zero-sugar-daily-routine-sweet-monk</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-routine-kaise-banaye-free-daily-tracker-app</loc>
+    <lastmod>2026-10-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/is-jaggery-gud-safe-for-diabetes-scientific-truth</loc>
     <lastmod>2026-10-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/terms-of-service</loc>
+    <loc>https://www.kosmicowellness.com/blog/how-hidden-sugar-causes-fatty-liver-and-belly-fat</loc>
     <lastmod>2026-10-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.kosmicowellness.com/refund-policy</loc>
+    <loc>https://www.kosmicowellness.com/blog/why-fasting-blood-sugar-is-high-in-the-morning-dawn-phenomenon</loc>
     <lastmod>2026-10-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/monk-fruit-sweetener-drops-in-india-benefits-guide</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/how-to-quit-sugar-without-sacrificing-sweets-weight-loss</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-7-day-wellness-reset</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-indian-mithai-recipes-sweet-monk</loc>
+    <lastmod>2026-10-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-gajar-ka-halwa-diabetic-winter-sweets</loc>
+    <lastmod>2026-10-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-morning-chai-coffee-smoothies-monk-fruit</loc>
+    <lastmod>2026-10-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-baking-cakes-brownies-monk-fruit-sweetener</loc>
+    <lastmod>2026-10-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/festive-sweets-without-sugar-spike</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/monk-fruit-vs-stevia-vs-sugar</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/7-habits-reduce-blood-sugar-naturally</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/is-monk-fruit-keto-friendly</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/how-to-make-sugar-free-indian-sweets-sweet-monk</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/reversing-prediabetes-hba1c-30-day-guide</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/monk-fruit-for-fitness-muscle-building-fat-loss</loc>
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/is-monk-fruit-safe-during-pregnancy-breastfeeding</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/guilt-free-festive-sweets-family-celebration</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/morning-chai-jaggery-honey-vs-sweet-monk</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/artificial-sweeteners-gut-health-weight-loss-vs-monk-fruit</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.kosmicowellness.com/blog/sugar-free-kids-nutrition-healthy-milk-shakes-monk-fruit</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>
