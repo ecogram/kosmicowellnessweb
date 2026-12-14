@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, type ReactNode } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { SEO } from '../components/SEO';
@@ -12,6 +12,66 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { PLAY_STORE_URL } from '../utils/constants';
+
+const LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+/**
+ * Renders inline Markdown-style links `[label](url)` inside blog text as
+ * clickable internal `<Link>` or external `<a target="_blank">` backlinks.
+ */
+function renderTextWithLinks(text: string): ReactNode {
+  if (!text.includes('](')) return text;
+
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  LINK_PATTERN.lastIndex = 0;
+
+  while ((match = LINK_PATTERN.exec(text)) !== null) {
+    const [fullMatch, label, rawUrl] = match;
+    const matchIndex = match.index;
+
+    if (matchIndex > lastIndex) {
+      parts.push(text.slice(lastIndex, matchIndex));
+    }
+
+    const url = rawUrl.trim();
+    const isInternal = url.startsWith('/');
+    const isExternal = /^https?:\/\//i.test(url);
+    const linkClass =
+      'text-[#0a7a40] font-semibold underline decoration-[#0a7a40]/40 underline-offset-2 hover:text-emerald-800 hover:decoration-emerald-800 transition-colors';
+
+    if (isInternal) {
+      parts.push(
+        <Link key={`${matchIndex}-${url}`} to={url} className={linkClass}>
+          {label}
+        </Link>
+      );
+    } else if (isExternal) {
+      parts.push(
+        <a
+          key={`${matchIndex}-${url}`}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          {label}
+        </a>
+      );
+    } else {
+      parts.push(fullMatch);
+    }
+
+    lastIndex = matchIndex + fullMatch.length;
+  }
+
+  if (lastIndex === 0) return text;
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
 
 function GooglePlayBadge({ url, isHinglish }: { url?: string; isHinglish?: boolean }) {
   const targetUrl = url || PLAY_STORE_URL;
@@ -601,7 +661,7 @@ export function BlogPostPage() {
           
           {/* Intro Paragraph */}
           <p className="text-lg md:text-xl text-neutral-700 font-medium leading-relaxed bg-emerald-50/60 p-6 rounded-2xl border-l-4 border-[#0a7a40]">
-            {currentContent.intro}
+            {renderTextWithLinks(currentContent.intro)}
           </p>
 
           {/* Article Sections */}
@@ -615,7 +675,7 @@ export function BlogPostPage() {
 
                 {section.paragraphs.map((p, pIdx) => (
                   <p key={pIdx} className="text-neutral-700 leading-relaxed">
-                    {p}
+                    {renderTextWithLinks(p)}
                   </p>
                 ))}
 
@@ -623,7 +683,7 @@ export function BlogPostPage() {
                 {section.callout && (
                   <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm md:text-base font-semibold flex items-start gap-3 my-4">
                     <Sparkles className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                    <div>{section.callout}</div>
+                    <div>{renderTextWithLinks(section.callout)}</div>
                   </div>
                 )}
 
@@ -633,7 +693,7 @@ export function BlogPostPage() {
                     {section.bulletPoints.map((bp, bpIdx) => (
                       <li key={bpIdx} className="flex items-start gap-2.5 text-sm md:text-base text-neutral-700">
                         <CheckCircle2 className="w-4 h-4 text-[#0a7a40] shrink-0 mt-1" />
-                        <span>{bp}</span>
+                        <span>{renderTextWithLinks(bp)}</span>
                       </li>
                     ))}
                   </ul>
@@ -782,7 +842,7 @@ export function BlogPostPage() {
                       {faq.question}
                     </h4>
                     <p className="text-neutral-600 text-sm leading-relaxed">
-                      {faq.answer}
+                      {renderTextWithLinks(faq.answer)}
                     </p>
                   </div>
                 ))}
@@ -796,7 +856,7 @@ export function BlogPostPage() {
               {isHinglish ? 'Aakhiri Baat (Summary)' : 'The Bottom Line'}
             </h3>
             <p className="text-neutral-700 leading-relaxed text-sm sm:text-base">
-              {currentContent.conclusion}
+              {renderTextWithLinks(currentContent.conclusion)}
             </p>
           </div>
 
@@ -804,12 +864,13 @@ export function BlogPostPage() {
           <div className="flex items-center gap-2 flex-wrap pt-4">
             <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider mr-1">Tags:</span>
             {post.tags.map((tag) => (
-              <span
+              <Link
                 key={tag}
-                className="text-xs font-semibold px-3 py-1 rounded-lg bg-neutral-100 text-neutral-700"
+                to={`/blog?q=${encodeURIComponent(tag)}`}
+                className="text-xs font-semibold px-3 py-1 rounded-lg bg-neutral-100 text-neutral-700 hover:bg-emerald-50 hover:text-[#0a7a40] hover:border-emerald-200 border border-transparent transition-colors"
               >
                 #{tag}
-              </span>
+              </Link>
             ))}
           </div>
         </div>

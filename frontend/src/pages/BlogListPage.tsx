@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useMemo, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { SEO } from '../components/SEO';
 import { BLOG_POSTS } from '../data/blogsData';
@@ -20,8 +20,17 @@ const blogListSchema = {
 };
 
 export function BlogListPage() {
+  const [searchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(() => searchParams.get('q') || '');
+
+  useEffect(() => {
+    const q = searchParams.get('q');
+    if (q !== null) {
+      setSearchQuery(q);
+      setSelectedCategory('All');
+    }
+  }, [searchParams]);
 
   // Language state: 'en' or 'hinglish'
   const [language, setLanguage] = useState<'en' | 'hinglish'>(() => {
