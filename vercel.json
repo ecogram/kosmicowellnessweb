@@ -43,8 +43,8 @@
       "source": "/api/:match*",
       "destination": "https://api.kosmicowellness.com/api/:match*"
     },
-    {
-      "source": "/products/:id([0-9a-fA-F]{24})",
+        {
+      "source": "/products/:slug",
       "destination": "/index.html"
     },
     {
