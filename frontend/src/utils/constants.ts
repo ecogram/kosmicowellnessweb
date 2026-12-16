@@ -3,5 +3,5 @@ export const APP_NAME = 'Kosmico Wellness';
 export const SUPPORT_EMAIL = 'support@kosmicowellness.com';
 export const SUPPORT_PHONE = '+91 97952 23355';
 export const YOUTUBE_URL = 'https://www.youtube.com/channel/UCtchDJQcLBbMPhZZDMQ6Hog';
-export const INSTAGRAM_URL = 'https://www.instagram.com/kosmico_wellness/?hl=en';
+export const INSTAGRAM_URL = 'https://www.instagram.com/kosmicowellness/';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61594489357441';

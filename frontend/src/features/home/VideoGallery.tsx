@@ -504,7 +504,7 @@ export function VideoGallery() {
               className="text-[#0a7a40] hover:text-emerald-800 font-semibold inline-flex items-center gap-1 hover:underline"
             >
               <InstagramIcon className="w-3.5 h-3.5 text-[#0a7a40]" />
-              <span>@kosmico_wellness</span>
+              <span>@kosmicowellness</span>
             </a>
           </p>
         </div>
@@ -688,7 +688,7 @@ export function VideoGallery() {
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-emerald-600 via-[#0a7a40] to-emerald-800 hover:from-emerald-700 hover:via-emerald-800 hover:to-emerald-900 text-white font-bold text-xs md:text-sm shadow-lg hover:shadow-xl hover:shadow-emerald-900/20 border border-emerald-500/40 transition-all duration-300 hover:scale-105 active:scale-95"
           >
             <InstagramIcon className="w-4 h-4 text-emerald-200" />
-            <span>Follow @kosmico_wellness on Instagram</span>
+            <span>Follow @kosmicowellness on Instagram</span>
             <ExternalLink className="w-3.5 h-3.5 text-emerald-200" />
           </a>
         </div>
