@@ -6,7 +6,6 @@ import { TrustIndicators } from '../features/home/TrustIndicators';
 const DishesAutoScrollSection = lazy(() => import('../features/home/DishesAutoScrollSection').then(m => ({ default: m.DishesAutoScrollSection })));
 const SmartCareSuite = lazy(() => import('../features/home/SmartCareSuite').then(m => ({ default: m.SmartCareSuite })));
 const AppDownloadSection = lazy(() => import('../features/home/AppDownloadSection').then(m => ({ default: m.AppDownloadSection })));
-const HealthTargeting = lazy(() => import('../features/home/HealthTargeting').then(m => ({ default: m.HealthTargeting })));
 const ProductShowcase = lazy(() => import('../features/home/ProductShowcase').then(m => ({ default: m.ProductShowcase })));
 const MithaiSection = lazy(() => import('../features/home/MithaiSection').then(m => ({ default: m.MithaiSection })));
 const Benefits = lazy(() => import('../features/home/Benefits').then(m => ({ default: m.Benefits })));
@@ -98,7 +97,6 @@ export function Home() {
       <Suspense fallback={<div className="min-h-[200px]" />}>
         <DishesAutoScrollSection />
         <SmartCareSuite />
-        <HealthTargeting />
         <ProductShowcase />
         <MithaiSection />
         <AppDownloadSection />
