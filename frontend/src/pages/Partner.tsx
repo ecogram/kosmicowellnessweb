@@ -94,6 +94,7 @@ export function Partner() {
   const [formData, setFormData] = useState<PartnerFormData>(INITIAL_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedMessage, setSubmittedMessage] = useState('');
   const [isZipLoading, setIsZipLoading] = useState(false);
   const zipAbortRef = useRef<AbortController | null>(null);
 
@@ -236,21 +237,31 @@ export function Partner() {
       const payload = {
         name: formData.name.trim(),
         companyName: formData.companyName.trim(),
-        email: formData.email.trim().toLowerCase(),
         city: formData.city.trim(),
         state: formData.state.trim(),
         country: formData.country.trim(),
         zipCode: formData.zipCode.trim(),
+        email: formData.email.trim().toLowerCase(),
         phone: formData.phone.trim(),
       };
 
-      await api.post('/partner', payload);
-      toast.success('Partner request submitted successfully!');
+      const { data } = await api.post('/partners', payload);
+      if (!data?.success) {
+        throw new Error(data?.message || 'Submission failed');
+      }
+
+      const successMessage =
+        data.message ||
+        'Thank you! Your partner application has been submitted successfully. Our team will contact you soon.';
+      toast.success(successMessage);
+      setSubmittedMessage(successMessage);
       setIsSubmitted(true);
       setFormData(INITIAL_FORM);
     } catch (err: any) {
       const message =
-        err?.response?.data?.message || 'Unable to submit form. Please try again.';
+        err?.response?.data?.message ||
+        err?.message ||
+        'Unable to submit form. Please try again.';
       toast.error(message);
     } finally {
       setIsSubmitting(false);
@@ -290,11 +301,15 @@ export function Partner() {
                 Thank You!
               </h2>
               <p className="text-sm text-neutral-600 max-w-md mx-auto">
-                Your partner details have been saved. Our team will reach out to you shortly.
+                {submittedMessage ||
+                  'Your partner details have been saved. Our team will reach out to you shortly.'}
               </p>
               <button
                 type="button"
-                onClick={() => setIsSubmitted(false)}
+                onClick={() => {
+                  setIsSubmitted(false);
+                  setSubmittedMessage('');
+                }}
                 className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-emerald-900 hover:bg-[#0a7a40] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 Submit Another Response
