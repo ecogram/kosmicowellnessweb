@@ -9,8 +9,8 @@ const partnerSchema = new mongoose.Schema(
     },
     companyName: {
       type: String,
-      required: [true, 'Company Name is required'],
       trim: true,
+      default: '',
     },
     email: {
       type: String,

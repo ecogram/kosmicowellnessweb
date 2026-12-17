@@ -35,6 +35,7 @@ const FORM_FIELDS: Array<{
   type?: string;
   autoComplete?: string;
   colSpan?: string;
+  required?: boolean;
 }> = [
   {
     name: 'name',
@@ -45,8 +46,9 @@ const FORM_FIELDS: Array<{
   {
     name: 'companyName',
     label: 'Company Name',
-    placeholder: 'Enter your company name',
+    placeholder: 'Enter your company name (optional)',
     autoComplete: 'organization',
+    required: false,
   },
   {
     name: 'city',
@@ -218,7 +220,7 @@ export function Partner() {
     e.preventDefault();
 
     for (const field of FORM_FIELDS) {
-      if (!formData[field.name].trim()) {
+      if (field.required !== false && !formData[field.name].trim()) {
         toast.error(`Please enter ${field.label}`);
         return;
       }
@@ -308,7 +310,13 @@ export function Partner() {
                         htmlFor={`partner-${field.name}`}
                         className="block text-sm font-semibold text-neutral-800"
                       >
-                        {field.label} <span className="text-rose-500">*</span>
+                        {field.label}
+                        {field.required !== false && (
+                          <>
+                            {' '}
+                            <span className="text-rose-500">*</span>
+                          </>
+                        )}
                       </label>
                       {field.name === 'zipCode' && isZipLoading && (
                         <span className="text-xs font-semibold text-[#0a7a40] animate-pulse">
@@ -321,7 +329,7 @@ export function Partner() {
                       name={field.name}
                       type={field.type || 'text'}
                       autoComplete={field.autoComplete}
-                      required
+                      required={field.required !== false}
                       value={formData[field.name]}
                       onChange={handleChange}
                       placeholder={field.placeholder}

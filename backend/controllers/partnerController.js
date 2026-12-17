@@ -11,7 +11,6 @@ const createPartner = asyncHandler(async (req, res) => {
 
   const requiredFields = [
     { key: 'name', label: 'Name', value: name },
-    { key: 'companyName', label: 'Company Name', value: companyName },
     { key: 'email', label: 'Email', value: email },
     { key: 'city', label: 'City', value: city },
     { key: 'state', label: 'State', value: state },
@@ -32,7 +31,7 @@ const createPartner = asyncHandler(async (req, res) => {
 
   const partner = await Partner.create({
     name: String(name).trim(),
-    companyName: String(companyName).trim(),
+    companyName: companyName ? String(companyName).trim() : '',
     email: cleanEmail,
     city: String(city).trim(),
     state: String(state).trim(),
