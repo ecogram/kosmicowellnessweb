@@ -111,7 +111,51 @@ const sendOtpEmail = async (email, otp) => {
   }
 };
 
+const sendPartnerAlertEmail = async (partner) => {
+  const adminEmail = process.env.ADMIN_EMAIL || process.env.EMAIL_USER;
+  if (!adminEmail) {
+    console.log('[PARTNER] ADMIN_EMAIL / EMAIL_USER not configured; skipping partner alert email.');
+    return;
+  }
+
+  const mailOptions = {
+    from: getFromAddress(),
+    to: adminEmail,
+    subject: `New Partner Application: ${partner.name}${partner.companyName ? ` (${partner.companyName})` : ''}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e0e0e0; border-radius: 12px;">
+        <h2 style="color: #064e3b; margin-top: 0;">New Partner Application Received</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 6px 0; font-weight: bold;">Name:</td><td>${partner.name}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Company Name:</td><td>${partner.companyName || 'N/A'}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td>${partner.email}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td>${partner.phoneNumber}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">City:</td><td>${partner.city}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">State:</td><td>${partner.state}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Country:</td><td>${partner.country}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Zip Code:</td><td>${partner.zipCode}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Status:</td><td>${partner.status}</td></tr>
+        </table>
+      </div>
+    `,
+  };
+
+  try {
+    const hasCredentials = process.env.EMAIL_USER && (process.env.EMAIL_PASSWORD || process.env.EMAIL_PASS);
+    if (hasCredentials) {
+      const transporter = getTransporter();
+      await transporter.sendMail(mailOptions);
+      console.log(`[PARTNER] Admin alert email sent for ${partner.email}`);
+    } else {
+      console.log(`[PARTNER-DEV] Email credentials not configured. Partner alert for ${partner.name} (${partner.email})`);
+    }
+  } catch (error) {
+    console.error('[PARTNER] Failed to send admin alert email:', error?.message || error);
+  }
+};
+
 module.exports = {
   sendOrderConfirmationEmail,
   sendOtpEmail,
+  sendPartnerAlertEmail,
 };
