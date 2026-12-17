@@ -149,7 +149,7 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right: Action Icons (Search, Wishlist, Notifications, Account, Cart) */}
+          {/* Right: Action Icons (Search, Wishlist, Notifications, Account, Cart, Partner) */}
           <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
 
             {/* Search Button */}
@@ -248,6 +248,18 @@ export function Navbar() {
                 </span>
               )}
             </button>
+
+            {/* Partner Link */}
+            <Link
+              to="/partner"
+              className={`hidden sm:flex items-center gap-1.5 text-xs lg:text-sm font-semibold px-2.5 lg:px-3 py-1.5 rounded-xl transition-all duration-200 whitespace-nowrap ${
+                location.pathname.startsWith('/partner')
+                  ? 'bg-emerald-900 text-white shadow-xs'
+                  : 'text-text-main hover:text-primary hover:bg-emerald-50/60'
+              }`}
+            >
+              <span>Partner</span>
+            </Link>
           </div>
         </div>
       </Container>
@@ -348,6 +360,18 @@ export function Navbar() {
                   </Link>
                 );
               })}
+
+              <Link
+                to="/partner"
+                className={`px-4 py-3 rounded-2xl font-bold text-base border transition-all active:scale-98 flex items-center justify-between ${
+                  location.pathname.startsWith('/partner')
+                    ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs'
+                    : 'bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
+                }`}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <span>Partner</span>
+              </Link>
 
               <div className="compact-nav-links hidden grid-cols-2 gap-2">
                 <Link

@@ -67,6 +67,7 @@ const HowItWorksPage = lazyWithRetry(() => import('./pages/HowItWorksPage').then
 const MonkFruitHistoryPage = lazyWithRetry(() => import('./pages/MonkFruitHistoryPage').then(m => ({ default: m.MonkFruitHistoryPage })));
 const FaqPage = lazyWithRetry(() => import('./pages/FaqPage').then(m => ({ default: m.FaqPage })));
 const Contact = lazyWithRetry(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const Partner = lazyWithRetry(() => import('./pages/Partner').then(m => ({ default: m.Partner })));
 const PrivacyPolicy = lazyWithRetry(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
 const RefundPolicy = lazyWithRetry(() => import('./pages/RefundPolicy').then(m => ({ default: m.RefundPolicy })));
 const TermsOfService = lazyWithRetry(() => import('./pages/TermsOfService').then(m => ({ default: m.TermsOfService })));
@@ -212,6 +213,7 @@ function App() {
                     <Route path="/origin" element={<MonkFruitHistoryPage />} />
                     <Route path="/faq" element={<FaqPage />} />
                     <Route path="/contact" element={<Contact />} />
+                    <Route path="/partner" element={<Partner />} />
                     <Route path="/privacy" element={<PrivacyPolicy />} />
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="/terms" element={<TermsOfService />} />
