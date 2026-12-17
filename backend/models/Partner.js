@@ -12,6 +12,12 @@ const partnerSchema = new mongoose.Schema(
       required: [true, 'Company Name is required'],
       trim: true,
     },
+    email: {
+      type: String,
+      required: [true, 'Email is required'],
+      trim: true,
+      lowercase: true,
+    },
     city: {
       type: String,
       required: [true, 'City is required'],

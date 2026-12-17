@@ -1,5 +1,6 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type ChangeEvent, type FormEvent } from 'react';
 import { CheckCircle2, Handshake, Loader2 } from 'lucide-react';
+import axios from 'axios';
 import toast from 'react-hot-toast';
 import { Container } from '../components/ui/Container';
 import { SEO } from '../components/SEO';
@@ -8,6 +9,7 @@ import { api } from '../services/api';
 interface PartnerFormData {
   name: string;
   companyName: string;
+  email: string;
   city: string;
   state: string;
   country: string;
@@ -18,6 +20,7 @@ interface PartnerFormData {
 const INITIAL_FORM: PartnerFormData = {
   name: '',
   companyName: '',
+  email: '',
   city: '',
   state: '',
   country: '',
@@ -70,12 +73,18 @@ const FORM_FIELDS: Array<{
     autoComplete: 'postal-code',
   },
   {
+    name: 'email',
+    label: 'Email',
+    placeholder: 'Enter your email address',
+    type: 'email',
+    autoComplete: 'email',
+  },
+  {
     name: 'phone',
     label: 'Phone',
     placeholder: 'Enter phone number',
     type: 'tel',
     autoComplete: 'tel',
-    colSpan: 'sm:col-span-2',
   },
 ];
 
@@ -83,6 +92,122 @@ export function Partner() {
   const [formData, setFormData] = useState<PartnerFormData>(INITIAL_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isZipLoading, setIsZipLoading] = useState(false);
+  const zipAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const cleanZip = formData.zipCode.trim();
+
+    if (cleanZip.length < 4) {
+      zipAbortRef.current?.abort();
+      setIsZipLoading(false);
+      return;
+    }
+
+    const timer = setTimeout(async () => {
+      zipAbortRef.current?.abort();
+      const controller = new AbortController();
+      zipAbortRef.current = controller;
+      setIsZipLoading(true);
+
+      try {
+        let detectedCity = '';
+        let detectedState = '';
+        let detectedCountry = '';
+
+        if (/^\d{6}$/.test(cleanZip)) {
+          try {
+            const res = await axios.get(`https://api.postalpincode.in/pincode/${cleanZip}`, {
+              signal: controller.signal,
+            });
+            if (res.data?.[0]?.Status === 'Success' && res.data[0].PostOffice?.length > 0) {
+              const po = res.data[0].PostOffice[0];
+              detectedCity = po.District || po.Block || po.Name || '';
+              detectedState = po.State || '';
+              detectedCountry = po.Country || 'India';
+            }
+          } catch (err: any) {
+            if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') throw err;
+          }
+
+          if (!detectedCity && !detectedState) {
+            const nomRes = await axios.get('https://nominatim.openstreetmap.org/search', {
+              params: {
+                postalcode: cleanZip,
+                countrycodes: 'in',
+                format: 'json',
+                addressdetails: 1,
+                limit: 1,
+                'accept-language': 'en',
+              },
+              signal: controller.signal,
+            });
+            const addr = nomRes.data?.[0]?.address;
+            if (addr) {
+              detectedCity = addr.city || addr.town || addr.village || addr.county || addr.state_district || '';
+              detectedState = addr.state || '';
+              detectedCountry = addr.country || 'India';
+            }
+          }
+        } else if (/^\d{5}$/.test(cleanZip)) {
+          try {
+            const res = await axios.get(`https://api.zippopotam.us/us/${cleanZip}`, {
+              signal: controller.signal,
+            });
+            if (res.data?.places?.length > 0) {
+              const place = res.data.places[0];
+              detectedCity = place['place name'] || '';
+              detectedState = place.state || '';
+              detectedCountry = res.data.country || 'United States';
+            }
+          } catch (err: any) {
+            if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') throw err;
+          }
+        }
+
+        if (!detectedCity && !detectedState && !detectedCountry) {
+          const res = await axios.get('https://nominatim.openstreetmap.org/search', {
+            params: {
+              postalcode: cleanZip,
+              format: 'json',
+              addressdetails: 1,
+              limit: 1,
+              'accept-language': 'en',
+            },
+            signal: controller.signal,
+          });
+          const addr = res.data?.[0]?.address;
+          if (addr) {
+            detectedCity = addr.city || addr.town || addr.village || addr.county || addr.state_district || '';
+            detectedState = addr.state || '';
+            detectedCountry = addr.country || '';
+          }
+        }
+
+        if (!controller.signal.aborted && (detectedCity || detectedState || detectedCountry)) {
+          setFormData((prev) => ({
+            ...prev,
+            city: detectedCity || prev.city,
+            state: detectedState || prev.state,
+            country: detectedCountry || prev.country,
+          }));
+        }
+      } catch (err: any) {
+        if (err?.name !== 'CanceledError' && err?.code !== 'ERR_CANCELED') {
+          // Silently ignore lookup failures so user can still type manually
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsZipLoading(false);
+        }
+      }
+    }, 350);
+
+    return () => {
+      clearTimeout(timer);
+      zipAbortRef.current?.abort();
+    };
+  }, [formData.zipCode]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -99,11 +224,17 @@ export function Partner() {
       }
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const payload = {
         name: formData.name.trim(),
         companyName: formData.companyName.trim(),
+        email: formData.email.trim().toLowerCase(),
         city: formData.city.trim(),
         state: formData.state.trim(),
         country: formData.country.trim(),
@@ -172,12 +303,19 @@ export function Partner() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {FORM_FIELDS.map((field) => (
                   <div key={field.name} className={field.colSpan || ''}>
-                    <label
-                      htmlFor={`partner-${field.name}`}
-                      className="block text-sm font-semibold text-neutral-800 mb-1.5"
-                    >
-                      {field.label} <span className="text-rose-500">*</span>
-                    </label>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label
+                        htmlFor={`partner-${field.name}`}
+                        className="block text-sm font-semibold text-neutral-800"
+                      >
+                        {field.label} <span className="text-rose-500">*</span>
+                      </label>
+                      {field.name === 'zipCode' && isZipLoading && (
+                        <span className="text-xs font-semibold text-[#0a7a40] animate-pulse">
+                          Detecting...
+                        </span>
+                      )}
+                    </div>
                     <input
                       id={`partner-${field.name}`}
                       name={field.name}
