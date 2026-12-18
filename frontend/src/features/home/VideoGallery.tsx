@@ -366,6 +366,40 @@ export function VideoGallery() {
     return null;
   }, [productsData]);
 
+  // Compute live display product info matching Shop / ProductCard pricing logic
+  const getDisplayProduct = (fallback: ProductInfo): ProductInfo => {
+    if (!liveProduct || typeof liveProduct.price !== 'number') {
+      return fallback;
+    }
+
+    const price = liveProduct.price;
+    const rawCompare =
+      liveProduct.compareAtPrice ||
+      liveProduct.originalPrice ||
+      liveProduct.mrp ||
+      liveProduct.marketPrice;
+
+    const comparePrice =
+      rawCompare && rawCompare > price
+        ? rawCompare
+        : price === 389
+          ? 499
+          : Math.round(price * 1.28);
+
+    const discountPercent =
+      comparePrice > price
+        ? Math.round(((comparePrice - price) / comparePrice) * 100)
+        : 0;
+
+    return {
+      name: liveProduct.name || fallback.name,
+      price,
+      originalPrice: comparePrice > price ? comparePrice : undefined,
+      discount: discountPercent > 0 ? `${discountPercent}% OFF` : undefined,
+      image: liveProduct.image || fallback.image,
+    };
+  };
+
   // Filtered Reels based on active category
   const filteredReels = useMemo(() => {
     if (activeCategory === 'All') return INITIAL_REELS;
@@ -555,7 +589,9 @@ export function VideoGallery() {
             className="flex gap-4 md:gap-5 overflow-x-auto pb-4 pt-1 px-1 scrollbar-none snap-x snap-mandatory scroll-smooth"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {filteredReels.map((item) => (
+            {filteredReels.map((item) => {
+              const displayProduct = getDisplayProduct(item.product);
+              return (
               <div
                 key={item.id}
                 onClick={() => openVideoModal(item)}
@@ -611,22 +647,26 @@ export function VideoGallery() {
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <img
-                        src={item.product.image}
-                        alt="Sweet Monk"
+                        src={displayProduct.image}
+                        alt={displayProduct.name}
                         className="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shrink-0 border border-emerald-300 shadow-xs"
                       />
                       <div className="min-w-0 leading-tight">
                         <div className="text-[10px] font-semibold text-white truncate max-w-[105px]">
-                          Sweet Monk (10ml)
+                          {liveProduct?.name || 'Sweet Monk (10ml)'}
                         </div>
                         <div className="text-[10px] text-amber-300 font-bold flex items-center gap-1">
-                          <span>₹{item.product.price}</span>
-                          <span className="line-through text-white/50 text-[9px] font-normal">
-                            ₹{item.product.originalPrice}
-                          </span>
-                          <span className="text-[8px] bg-emerald-500/90 text-white px-1 rounded font-semibold">
-                            {item.product.discount || '22% OFF'}
-                          </span>
+                          <span>₹{displayProduct.price}</span>
+                          {displayProduct.originalPrice && (
+                            <span className="line-through text-white/50 text-[9px] font-normal">
+                              ₹{displayProduct.originalPrice}
+                            </span>
+                          )}
+                          {displayProduct.discount && (
+                            <span className="text-[8px] bg-emerald-500/90 text-white px-1 rounded font-semibold">
+                              {displayProduct.discount}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -648,7 +688,8 @@ export function VideoGallery() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -779,25 +820,32 @@ export function VideoGallery() {
             {/* Bottom Modal Info + Shoppable Box + Instagram Link */}
             <div className="p-3.5 bg-zinc-900/95 border-t border-white/10 text-white space-y-2.5">
               {/* 🛒 Shoppable Product Card inside Modal */}
+              {(() => {
+                const modalProduct = getDisplayProduct(selectedVideo.product);
+                return (
               <div className="flex items-center justify-between p-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15">
                 <div className="flex items-center gap-2 min-w-0">
                   <img
-                    src={selectedVideo.product.image}
-                    alt={selectedVideo.product.name}
+                    src={modalProduct.image}
+                    alt={modalProduct.name}
                     className="w-10 h-10 rounded-lg object-contain bg-white p-0.5 border border-emerald-300 shadow-xs shrink-0"
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white leading-tight truncate">
-                      {selectedVideo.product.name}
+                      {modalProduct.name}
                     </div>
                     <div className="text-xs text-amber-300 font-extrabold mt-0.5 flex items-center gap-1.5">
-                      <span>₹{selectedVideo.product.price}</span>
-                      <span className="line-through text-white/50 text-[10px] font-normal">
-                        ₹{selectedVideo.product.originalPrice}
-                      </span>
-                      <span className="text-[9px] bg-emerald-500 text-white px-1.5 py-0.5 rounded font-bold">
-                        {selectedVideo.product.discount || '22% OFF'}
-                      </span>
+                      <span>₹{modalProduct.price}</span>
+                      {modalProduct.originalPrice && (
+                        <span className="line-through text-white/50 text-[10px] font-normal">
+                          ₹{modalProduct.originalPrice}
+                        </span>
+                      )}
+                      {modalProduct.discount && (
+                        <span className="text-[9px] bg-emerald-500 text-white px-1.5 py-0.5 rounded font-bold">
+                          {modalProduct.discount}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -811,6 +859,8 @@ export function VideoGallery() {
                   <span>{addedItemSuccess === selectedVideo.id ? 'Added!' : 'Buy Now'}</span>
                 </button>
               </div>
+                );
+              })()}
 
               {/* Green Action Button matching Kosmico brand */}
               <a
