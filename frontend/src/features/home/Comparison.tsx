@@ -37,7 +37,7 @@ export function Comparison() {
                 { label: 'Calories per serving', sm: '0', sugar: '16', art: '0' },
                 { label: 'Net Carbs', sm: '0g', sugar: '4g', art: '0g' },
                 { label: '100% Natural', sm: true, sugar: true, art: false },
-                { label: 'Zero Glycemic Index', sm: true, sugar: false, art: true },
+                { label: 'Zero Sugar', sm: true, sugar: false, art: true },
                 { label: 'No Bitter Aftertaste', sm: true, sugar: true, art: false },
                 { label: 'Keto Friendly', sm: true, sugar: false, art: true },
               ].map((row, i) => (

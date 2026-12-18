@@ -29,14 +29,14 @@ const FEATURES: FeatureItem[] = [
     id: 'gluco',
     side: 'left',
     slot: 0,
-    title: 'GlucoRhythm Glucose Tracker',
+    title: 'Daily Wellness & Rhythm Tracker',
     badge: 'APP EXCLUSIVE',
     badgeIcon: '⚡',
-    desc: 'Continuous Glucose Monitoring (CGM) with real-time trends.',
+    desc: 'Track daily hydration, meal habits, and lifestyle trends in real time.',
     icon: Activity,
     iconBg: 'bg-[#0f4a2d]',
     iconColor: 'text-[#4ade80]',
-    featureDetails: 'Requires Kosmico App for continuous CGM sensor sync & background alerts.',
+    featureDetails: 'Requires Kosmico App for daily wellness rhythm sync & habit reminders.',
     widgetType: 'gluco',
   },
   {
@@ -76,7 +76,7 @@ const FEATURES: FeatureItem[] = [
     title: 'Plate AI Meal Scanner',
     badge: 'AI VISION SCAN',
     badgeIcon: '⚡',
-    desc: 'AI Vision meal scanner estimating calories, net carbs, and Glycemic Index (GI).',
+    desc: 'AI Vision meal scanner estimating calories, carbs, and everyday nutrition.',
     icon: Camera,
     iconBg: 'bg-[#0f4a2d]',
     iconColor: 'text-[#4ade80]',
@@ -101,14 +101,14 @@ const FEATURES: FeatureItem[] = [
     id: 'community',
     side: 'right',
     slot: 2,
-    title: 'Care Community & SOS',
-    badge: 'CARE NETWORK',
+    title: 'Wellness Community & Recipes',
+    badge: 'WELLNESS CIRCLE',
     badgeIcon: '⚡',
-    desc: 'Connect with peer health groups, doctor SOS support, and share keto/diabetes recipes.',
+    desc: 'Connect with peer wellness groups, share zero-sugar recipes, and stay motivated.',
     icon: Users,
     iconBg: 'bg-[#064e3b]',
     iconColor: 'text-[#34d399]',
-    featureDetails: 'Requires Kosmico Mobile App for family care circle sync & emergency doctor SOS.',
+    featureDetails: 'Requires Kosmico Mobile App for family wellness circle sync & recipe sharing.',
     widgetType: 'community',
   },
 ];
@@ -405,7 +405,7 @@ export const SmartCareSuite: React.FC = () => {
               <span>Premium Mobile Health &amp; Care Suite</span>
             </div>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-serif font-black text-neutral-900 leading-tight">
-              Clinical-Grade Wellness Features, <br />
+              Smart Daily Wellness Features, <br />
               <span className="bg-gradient-to-r from-emerald-800 via-emerald-600 to-amber-600 bg-clip-text text-transparent italic">
                 Built for Your Everyday Life.
               </span>
@@ -416,7 +416,7 @@ export const SmartCareSuite: React.FC = () => {
             onClick={() =>
               openAppModal(
                 'Kosmico Mobile App Download',
-                'Download the official Kosmico Wellness mobile app on Google Play Store to unlock continuous glucose sync, BLE tracking, and AI meal scans.'
+                'Download the official Kosmico Wellness mobile app on Google Play Store to unlock daily wellness tracking, smartwatch sync, and AI meal scans.'
               )
             }
             className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-emerald-800 via-emerald-900 to-emerald-950 hover:from-emerald-900 hover:to-emerald-950 px-4 py-3 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg shadow-emerald-900/20 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 group border border-emerald-700/50 cursor-pointer mx-auto md:mx-0 shrink-0"
@@ -953,7 +953,7 @@ export const SmartCareSuite: React.FC = () => {
                             />
                             <img
                               src="/assets/blogs/dr-anita-deshmukh.jpg"
-                              alt="Clinical Lead"
+                              alt="Wellness Coach"
                               className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-white shadow-xs"
                               onError={(e) => {
                                 (e.target as HTMLElement).style.display = 'none';

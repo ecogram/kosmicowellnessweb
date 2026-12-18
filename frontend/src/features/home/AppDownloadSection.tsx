@@ -37,7 +37,7 @@ export const AppDownloadSection: React.FC = () => {
             <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-semibold text-emerald-100 max-w-lg mx-auto lg:mx-0">
               <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-3">
                 <Activity className="w-4 h-4 text-amber-400" />
-                <span>GlucoRhythm Glucose Tracker</span>
+                <span>Daily Wellness Tracker</span>
               </div>
               <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-3">
                 <Smartphone className="w-4 h-4 text-amber-400" />
@@ -124,33 +124,33 @@ export const AppDownloadSection: React.FC = () => {
                   </span>
                 </div>
 
-                {/* GlucoRhythm Widget Mock */}
+                {/* Wellness Sync Widget Mock */}
                 <div className="bg-white rounded-2xl p-3 shadow-sm border border-emerald-900/10 space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-emerald-900">GlucoRhythm Sync</span>
-                    <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">CGM Active</span>
+                    <span className="text-emerald-900">Daily Wellness Sync</span>
+                    <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">Live Sync</span>
                   </div>
                   <div className="grid grid-cols-3 gap-1 text-center py-1">
                     <div className="bg-emerald-50 p-1.5 rounded-lg">
-                      <div className="text-[9px] text-neutral-500">Glucose</div>
-                      <div className="text-xs font-black text-emerald-800">112 mg/dL</div>
+                      <div className="text-[9px] text-neutral-500">Hydration</div>
+                      <div className="text-xs font-black text-emerald-800">2.2 L</div>
                     </div>
                     <div className="bg-amber-50 p-1.5 rounded-lg">
-                      <div className="text-[9px] text-neutral-500">HRV</div>
+                      <div className="text-[9px] text-neutral-500">Heart Rate</div>
                       <div className="text-xs font-black text-amber-700">74 BPM</div>
                     </div>
                     <div className="bg-emerald-50 p-1.5 rounded-lg">
-                      <div className="text-[9px] text-neutral-500">SpO2</div>
-                      <div className="text-xs font-black text-emerald-800">98%</div>
+                      <div className="text-[9px] text-neutral-500">Steps</div>
+                      <div className="text-xs font-black text-emerald-800">8,420</div>
                     </div>
                   </div>
                 </div>
 
                 {/* AI Assistant Quick Pill Mock */}
                 <div className="bg-emerald-800 text-white rounded-2xl p-3 text-xs space-y-1">
-                  <div className="font-bold text-[11px] text-amber-300">🤖 AI Consultant</div>
+                  <div className="font-bold text-[11px] text-amber-300">🤖 Wellness Assistant</div>
                   <p className="text-[10px] text-emerald-100 leading-snug">
-                    "Namaste! Aapki glucose levels optimal range (112 mg/dL) mein hain."
+                    "Namaste! Aapka daily hydration aur activity routine bilkul on track hai."
                   </p>
                 </div>
 

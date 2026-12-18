@@ -496,7 +496,7 @@ export function Navbar() {
         isOpen={isPlayStoreModalOpen}
         onClose={() => setIsPlayStoreModalOpen(false)}
         featureTitle="Kosmico Care Hub Mobile App"
-        featureDescription="Access all clinical-grade health suite tools, smartwatch biometrics, and AI food scanner directly on the Kosmico Mobile App."
+        featureDescription="Access all daily wellness tools, smartwatch fitness sync, and AI food scanner directly on the Kosmico Mobile App."
       />
 
       {/* Hanging Play Store Ornament anchored inside Navbar */}

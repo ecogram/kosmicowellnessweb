@@ -19,11 +19,6 @@ export const faqs = [
       'Yes! Kosmico Wellness drops can be used in your favorite beverages, recipes, and liquid preparations to add clean sweetness.',
   },
   {
-    question: 'Is it safe for diabetics?',
-    answer:
-      'Kosmico Wellness has zero calories and zero net carbs, meaning it does not spike blood glucose or insulin levels, making it a popular choice for individuals managing diabetes or following a ketogenic diet.',
-  },
-  {
     question: 'Does Sweet Monk contain sugar alcohols or Erythritol?',
     answer:
       'No. Sweet Monk drops contain zero sugar alcohols like erythritol. Our sweetener drops are made with pure monk fruit extract, purified water, and ascorbic acid (Vitamin C).',

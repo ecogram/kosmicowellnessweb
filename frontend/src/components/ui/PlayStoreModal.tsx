@@ -77,7 +77,7 @@ export const PlayStoreModal: React.FC<PlayStoreModalProps> = ({
             </div>
             <div className="flex-1 min-w-0">
               <h4 className="font-serif font-bold text-neutral-900 text-sm">Kosmico Wellness Official App</h4>
-              <p className="text-xs text-neutral-600 truncate">GlucoRhythm • BLE Biometrics • AI Scanner</p>
+              <p className="text-xs text-neutral-600 truncate">Daily Wellness • Smartwatch Sync • AI Meal Scanner</p>
               <div className="flex items-center gap-2 mt-1.5">
                 <span className="inline-flex items-center gap-1 text-[10px] font-black text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">
                   <Star className="w-3 h-3 text-amber-500 fill-amber-500" />

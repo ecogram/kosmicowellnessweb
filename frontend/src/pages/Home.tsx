@@ -23,7 +23,7 @@ const homeProductSchema = {
   '@type': 'Product',
   name: 'Sweet Monk — 100% Natural Zero-Calorie Sweetener Drops',
   image: 'https://www.kosmicowellness.com/kosmico-logo.png',
-  description: 'Pure monk fruit extract liquid sweetener drops. 100% natural, zero glycemic index, zero calories, zero sugar spikes. Ideal for diabetes, weight loss, and keto lifestyles.',
+  description: 'Pure monk fruit extract liquid sweetener drops. 100% natural, zero calories, zero added sugar. Ideal for keto, fitness, and everyday wellness lifestyles.',
   brand: {
     '@type': 'Brand',
     name: 'Kosmico Wellness',
@@ -31,7 +31,7 @@ const homeProductSchema = {
   offers: {
     '@type': 'Offer',
     priceCurrency: 'INR',
-    price: '549',
+    price: '389',
     availability: 'https://schema.org/InStock',
     url: 'https://www.kosmicowellness.com/shop',
     seller: {
@@ -87,8 +87,8 @@ export function Home() {
     <div className="flex flex-col w-full">
       <SEO
         title="Sweet Monk — 100% Natural Monk Fruit Sweetener India | Kosmico Wellness"
-        description="Erythritol free monk fruit sweetener & zero calorie natural sweetener India by Kosmico Wellness. Best sugar substitute for chai, coffee & monk fruit drops for diabetes."
-        keywords="monk fruit sweetener india, monk fruit drops for diabetes, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, Sweet Monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, Kosmico Wellness, keto sugar substitute"
+        description="Erythritol free monk fruit sweetener & zero calorie natural sweetener India by Kosmico Wellness. Best sugar substitute for chai, coffee & daily sweets."
+        keywords="monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, Sweet Monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, Kosmico Wellness, keto sugar substitute"
         canonicalUrl="https://www.kosmicowellness.com/"
         schema={homeProductSchema}
       />

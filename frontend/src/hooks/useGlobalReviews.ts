@@ -6,14 +6,14 @@ const DEFAULT_REVIEWS = [
     _id: 'rev-default-1',
     rating: 5,
     title: 'Zero aftertaste, truly natural sweetening!',
-    content: 'Sweet Monk completely replaced regular sugar in my morning chai. No blood sugar spike and tastes 100% natural with zero metallic aftertaste.',
+    content: 'Sweet Monk completely replaced regular sugar in my morning chai. Zero calories and tastes 100% natural with zero metallic aftertaste.',
     user: { name: 'Priya Sharma' },
   },
   {
     _id: 'rev-default-2',
     rating: 5,
-    title: 'A game changer for my diabetes care',
-    content: 'My HbA1c levels have significantly improved after switching from refined sugar to Sweet Monk drops. Highly recommended to anyone managing glucose.',
+    title: 'A game changer for my daily wellness routine',
+    content: 'Switching from refined sugar to Sweet Monk drops has been effortless. Just a drop in my tea or coffee gives clean, natural sweetness with zero calories.',
     user: { name: 'Rajesh Verma' },
   },
   {
@@ -21,7 +21,7 @@ const DEFAULT_REVIEWS = [
     rating: 5,
     title: 'Best Monk Fruit extract in India',
     content: 'Just 1-2 drops are enough for a large cup. It has zero calories and zero net carbs. Truly a blessing for healthy living.',
-    user: { name: 'Dr. Ananya Sen' },
+    user: { name: 'Meera Nair' },
   },
 ];
 

@@ -20,8 +20,8 @@ export function FaqPage() {
     <div className="flex flex-col w-full pt-20">
       <SEO
         title="Frequently Asked Questions | Kosmico Wellness"
-        description="Answers to common questions about Sweet Monk monk fruit drops, glycemic index, diabetic safety, taste, baking, and erythritol-free purity."
-        keywords="sweet monk faq, monk fruit sweetener questions, is monk fruit safe for diabetics, erythritol free sweetener faq"
+        description="Answers to common questions about Sweet Monk monk fruit drops, zero calories, taste, baking, and erythritol-free purity."
+        keywords="sweet monk faq, monk fruit sweetener questions, zero calorie natural sweetener faq, erythritol free sweetener faq"
         canonicalUrl="https://www.kosmicowellness.com/faq"
         schema={faqSchema}
       />

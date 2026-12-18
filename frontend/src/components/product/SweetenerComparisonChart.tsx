@@ -22,11 +22,11 @@ const COMPARISON_ROWS: ComparisonRow[] = [
     sugar: { text: '~400 / 100g', status: 'no' },
   },
   {
-    feature: 'Blood Sugar Spike (GI)',
-    sweetMonk: { text: '0 (Diabetic Safe)', status: 'best' },
-    stevia: { text: '0 GI', status: 'neutral' },
-    jaggery: { text: 'High (~84 GI)', status: 'no' },
-    sugar: { text: 'High (~65 GI)', status: 'no' },
+    feature: 'Added Sugar',
+    sweetMonk: { text: '0g (Zero Sugar)', status: 'best' },
+    stevia: { text: '0g', status: 'neutral' },
+    jaggery: { text: 'High Sugar', status: 'no' },
+    sugar: { text: '100% Sugar', status: 'no' },
   },
   {
     feature: 'Taste & Aftertaste',
@@ -119,7 +119,7 @@ export function SweetenerComparisonChart({ variant = 'default' }: SweetenerCompa
           </h3>
         </div>
         <p className={`${isCompact ? 'text-[11px] sm:text-xs leading-snug' : 'text-xs sm:text-[13px] leading-relaxed'} text-text-main`}>
-          Monk Fruit (<em>Luo Han Guo</em>) is a natural green fruit rich in antioxidants called mogrosides, delivering clean sweetness like real sugar with zero calories and zero blood sugar spikes. Unlike Stevia or artificial sweeteners, Kosmico Sweet Monk has no bitter aftertaste and is 100% erythritol-free.{' '}
+          Monk Fruit (<em>Luo Han Guo</em>) is a natural green fruit rich in antioxidants called mogrosides, delivering clean sweetness like real sugar with zero calories and zero added sugar. Unlike Stevia or artificial sweeteners, Kosmico Sweet Monk has no bitter aftertaste and is 100% erythritol-free.{' '}
           <Link
             to="/what-is-monk-fruit"
             className="inline-flex items-center gap-1 font-bold text-primary hover:text-primary/80 underline underline-offset-2 transition-colors"

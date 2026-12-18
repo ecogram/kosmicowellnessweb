@@ -47,7 +47,7 @@ const benefits = [
     badge: '0 NET CARBS',
     title: 'Zero Net Carbs',
     description:
-      "Keto-friendly and guaranteed won't spike your blood sugar levels. A clean alternative for your daily diet.",
+      "Keto-friendly and zero-calorie, offering a clean, plant-based sugar substitute for your daily diet.",
     theme: {
       gradient: 'from-cyan-500/15 via-sky-50/70 to-blue-100/50',
       border: 'border-cyan-400/80',

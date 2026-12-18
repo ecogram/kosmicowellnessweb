@@ -34,8 +34,8 @@ export const CarePage: React.FC = () => {
     if (tabId !== 'today') {
       const titles: Record<string, { title: string; desc: string }> = {
         'bp-scan': {
-          title: 'Camera PPG Blood Pressure & Vitals Scanner',
-          desc: 'Instant non-invasive optical BP pulse estimation and blood pressure trend scanning via smartphone camera & flash is exclusively available on the Kosmico Mobile App on Google Play.',
+          title: 'Daily Activity & Pulse Sync',
+          desc: 'Sync daily activity, step count, and wellness pulse trends with your smartphone via the Kosmico Mobile App on Google Play.',
         },
         community: {
           title: 'Kosmico Community & Social',
@@ -43,15 +43,15 @@ export const CarePage: React.FC = () => {
         },
         scan: {
           title: 'AI Camera Plate Scanner',
-          desc: 'Real-time AI camera plate food scanning and carb analysis is exclusively available on the Kosmico Mobile App on Google Play.',
+          desc: 'Real-time AI camera plate food scanning and calorie analysis is exclusively available on the Kosmico Mobile App on Google Play.',
         },
         log: {
-          title: 'Daily Glucose & Insulin Logger',
-          desc: 'Direct biometric sync and clinical diabetes logging is exclusively available on the Kosmico Mobile App.',
+          title: 'Daily Wellness & Habit Logger',
+          desc: 'Direct smartwatch sync and daily wellness habit logging is exclusively available on the Kosmico Mobile App.',
         },
         network: {
-          title: 'Care Network & SOS Emergency Alert',
-          desc: 'Emergency SOS alerts, doctor network and caregiver sync are exclusively available on the Kosmico Mobile App.',
+          title: 'Wellness Circle & Family Sync',
+          desc: 'Share wellness milestones, recipes, and family routine updates exclusively on the Kosmico Mobile App.',
         },
       };
 
@@ -69,9 +69,9 @@ export const CarePage: React.FC = () => {
   return (
     <div className="py-8 md:py-14 bg-gradient-to-b from-[#eef9f2] via-stone-50 to-[#eef9f2] min-h-screen relative">
       <SEO
-        title="Kosmico Care Suite — Smart Diabetes Care & Vital Health Monitoring"
-        description="Monitor blood glucose trends, hydration, stress, and lifestyle routines with Kosmico Care Suite. Personalized health tracking designed for diabetic wellness."
-        keywords="diabetes care plan, smart health suite, blood sugar tracking, Kosmico Care, gluco health tracker, diabetes management India"
+        title="Kosmico Care Hub — Daily Wellness & Lifestyle Companion"
+        description="Track daily hydration, activity, mindful habits, and lifestyle routines with Kosmico Care Hub. Your everyday wellness companion."
+        keywords="daily wellness hub, hydration tracker, mindful lifestyle, Kosmico Care Hub, wellness companion India"
         canonicalUrl="https://www.kosmicowellness.com/care"
       />
       <Container className="max-w-4xl">
@@ -84,14 +84,14 @@ export const CarePage: React.FC = () => {
             </div>
             <div>
               <div className="font-serif font-bold text-sm text-amber-300 flex items-center gap-2">
-                <span>Kosmico GlucoRhythm &amp; Care Suite</span>
+                <span>Kosmico Wellness &amp; Care Hub</span>
                 <span className="text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full font-sans">App Exclusive</span>
               </div>
-              <div className="text-xs text-emerald-100/90 mt-0.5">Your Clinical Diabetes &amp; Wellness Management Partner</div>
+              <div className="text-xs text-emerald-100/90 mt-0.5">Your Everyday Natural Wellness &amp; Lifestyle Partner</div>
             </div>
           </div>
           <button
-            onClick={() => openAppStoreModal('Bluetooth Smartwatch & CGM Sync', 'Pairing smartwatches (Samsung, Apple, Noise, boAt) and CGM monitors requires the Kosmico Mobile App on Google Play.')}
+            onClick={() => openAppStoreModal('Bluetooth Smartwatch Sync', 'Pairing smartwatches (Samsung, Apple, Noise, boAt) requires the Kosmico Mobile App on Google Play.')}
             className="px-5 py-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 text-neutral-950 font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-2 active:scale-95 shrink-0 cursor-pointer"
           >
             <Watch className="w-3.5 h-3.5 text-neutral-950" />
@@ -104,19 +104,19 @@ export const CarePage: React.FC = () => {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-serif text-2xl sm:text-3xl font-bold text-[#14532d]">
-                GlucoRhythm
+                Kosmico Care Hub
               </span>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                 <Lock className="w-3 h-3" /> App View
               </span>
             </div>
             <p className="text-xs text-neutral-600 mt-0.5">
-              Your Diabetes Management Partner (Preview Dashboard)
+              Your Everyday Wellness Companion (Preview Dashboard)
             </p>
           </div>
 
           <button
-            onClick={() => openAppStoreModal('Smartwatch & CGM Devices', 'Connect your smartwatches and CGMs via Bluetooth on the Kosmico Mobile App.')}
+            onClick={() => openAppStoreModal('Smartwatch Devices', 'Connect your smartwatches via Bluetooth on the Kosmico Mobile App.')}
             className="self-start sm:self-auto px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#16a34a] border border-[#16a34a]/30 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
           >
             <Watch className="w-4 h-4" />
@@ -128,11 +128,11 @@ export const CarePage: React.FC = () => {
         <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none">
           {[
             { id: 'today', label: 'Today', isAppOnly: false },
-            { id: 'bp-scan', label: 'BP Scan', isAppOnly: true },
+            { id: 'bp-scan', label: 'Activity Sync', isAppOnly: true },
             { id: 'community', label: 'Community', isAppOnly: true },
             { id: 'scan', label: 'Scan Meal', isAppOnly: true },
             { id: 'log', label: 'Log Entry', isAppOnly: true },
-            { id: 'network', label: 'Care Network', isAppOnly: true },
+            { id: 'network', label: 'Wellness Circle', isAppOnly: true },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -185,79 +185,79 @@ export const CarePage: React.FC = () => {
               })}
             </div>
 
-            {/* Hardware & CGM Sync Strip */}
+            {/* Smartwatch & Wellness Sync Strip */}
             <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white rounded-2xl p-4 sm:p-5 shadow-md border border-emerald-700/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="space-y-1 text-xs">
                 <div className="flex items-center gap-2 font-bold text-amber-300">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                  <span>Hardware &amp; CGM Sync</span>
+                  <span>Smartwatch &amp; Wellness Sync</span>
                 </div>
                 <div className="text-emerald-100/90 text-[11px] flex flex-wrap gap-2">
-                  <span>Live: <strong className="text-white">112 mg/dL</strong> (Steady &amp; Stable)</span>
+                  <span>Steps: <strong className="text-white">8,420</strong> (On Track)</span>
                   <span>•</span>
-                  <span>BP: <strong className="text-white">118/76 mmHg</strong></span>
+                  <span>Hydration: <strong className="text-white">2.2 L</strong></span>
                   <span>•</span>
                   <span><strong className="text-white">74 BPM</strong></span>
                   <span>•</span>
-                  <span><strong className="text-white">98% SpO2</strong></span>
+                  <span><strong className="text-white">7h 30m Sleep</strong></span>
                 </div>
               </div>
               <button
-                onClick={() => openAppStoreModal('Pair Smartwatch / CGM', 'Hardware pairing with Dexcom, Abbott, Apple Watch & Samsung Galaxy Watch requires the Kosmico Mobile App on Google Play.')}
+                onClick={() => openAppStoreModal('Pair Smartwatch', 'Smartwatch pairing with Apple Watch, Samsung Galaxy Watch, Noise & boAt requires the Kosmico Mobile App on Google Play.')}
                 className="px-4 py-1.5 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold rounded-xl text-xs transition-colors shrink-0 cursor-pointer"
               >
                 Pair on App
               </button>
             </div>
 
-            {/* 4 Vitals Metric Cards */}
+            {/* 4 Wellness Metric Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
               <div 
-                onClick={() => openAppStoreModal('Continuous Glucose Monitor (CGM)', 'Live minute-by-minute glucose streaming is active on the Kosmico Mobile App.')}
+                onClick={() => openAppStoreModal('Daily Step & Activity Goal', 'Live step and activity tracking is active on the Kosmico Mobile App.')}
                 className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-2xl p-3.5 space-y-1 cursor-pointer hover:border-emerald-500 transition-all hover:scale-[1.02]"
               >
-                <div className="text-lg font-black text-[#14532d]">112 mg/dL</div>
+                <div className="text-lg font-black text-[#14532d]">8,420</div>
                 <div className="text-[10px] text-emerald-700 font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Steady &amp; Stable
+                  <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Daily Steps
                 </div>
               </div>
 
               <div 
-                onClick={() => openAppStoreModal('Blood Pressure Sync', 'Optical BP vitals sync requires the Kosmico Mobile App.')}
+                onClick={() => openAppStoreModal('Hydration Goal', 'Daily water and hydration tracking requires the Kosmico Mobile App.')}
                 className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-2xl p-3.5 space-y-1 cursor-pointer hover:border-emerald-500 transition-all hover:scale-[1.02]"
               >
-                <div className="text-lg font-black text-[#14532d]">118/76</div>
-                <div className="text-[10px] text-emerald-700 font-bold">Optimal Normal</div>
+                <div className="text-lg font-black text-[#14532d]">2.2 L</div>
+                <div className="text-[10px] text-emerald-700 font-bold">Hydration Goal</div>
               </div>
 
               <div 
-                onClick={() => openAppStoreModal('Heart Rate & HRV', 'Live heart rate pulse sync is available on the Kosmico Mobile App.')}
+                onClick={() => openAppStoreModal('Activity & Pulse', 'Live smartwatch pulse sync is available on the Kosmico Mobile App.')}
                 className="bg-[#fdf2f8] border border-[#fbcfe8] rounded-2xl p-3.5 space-y-1 cursor-pointer hover:border-pink-400 transition-all hover:scale-[1.02]"
               >
                 <div className="text-lg font-black text-pink-900">74 BPM</div>
-                <div className="text-[10px] text-pink-700 font-bold">HRV 52ms</div>
+                <div className="text-[10px] text-pink-700 font-bold">Resting Pulse</div>
               </div>
 
               <div 
-                onClick={() => openAppStoreModal('SpO2 Blood Oxygen', 'Continuous blood oxygen saturation is available on the Kosmico Mobile App.')}
+                onClick={() => openAppStoreModal('Sleep & Recovery', 'Daily sleep and recovery insights are available on the Kosmico Mobile App.')}
                 className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-2xl p-3.5 space-y-1 cursor-pointer hover:border-emerald-500 transition-all hover:scale-[1.02]"
               >
-                <div className="text-lg font-black text-[#14532d]">98%</div>
-                <div className="text-[10px] text-emerald-700 font-bold">Optimal</div>
+                <div className="text-lg font-black text-[#14532d]">7h 30m</div>
+                <div className="text-[10px] text-emerald-700 font-bold">Restful Sleep</div>
               </div>
             </div>
 
-            {/* Continuous Glucose Waveform Section */}
+            {/* Daily Wellness Rhythm Section */}
             <div className="bg-white rounded-3xl p-5 sm:p-6 border border-neutral-200 shadow-sm space-y-4">
               <div className="flex justify-between items-center">
                 <div>
                   <h3 className="font-serif font-bold text-base text-neutral-900">
-                    Continuous Glucose Waveform <span className="text-xs text-neutral-500 font-normal">({timeOfDay.toUpperCase()})</span>
+                    Daily Wellness Rhythm <span className="text-xs text-neutral-500 font-normal">({timeOfDay.toUpperCase()})</span>
                   </h3>
-                  <p className="text-[11px] text-neutral-500">Target: 70 - 180 mg/dL (ADA Standard)</p>
+                  <p className="text-[11px] text-neutral-500">Zero-Sugar Lifestyle • Balanced Daily Routine</p>
                 </div>
                 <span className="px-3 py-1 bg-emerald-50 text-[#16a34a] font-bold text-xs rounded-full border border-emerald-200">
-                  112 mg/dL &rarr;
+                  On Track &rarr;
                 </span>
               </div>
 
@@ -293,12 +293,12 @@ export const CarePage: React.FC = () => {
                   <div className="text-[10px] font-bold text-neutral-600 mt-0.5">Time in Range</div>
                 </div>
                 <div className="bg-neutral-50 p-3 rounded-2xl border border-neutral-200">
-                  <div className="text-xl font-black text-amber-600">5.8%</div>
-                  <div className="text-[10px] font-bold text-neutral-600 mt-0.5">Est. A1C</div>
+                  <div className="text-xl font-black text-amber-600">0 kcal</div>
+                  <div className="text-[10px] font-bold text-neutral-600 mt-0.5">Added Sugar</div>
                 </div>
                 <div className="bg-neutral-50 p-3 rounded-2xl border border-neutral-200">
-                  <div className="text-xl font-black text-neutral-900">112</div>
-                  <div className="text-[10px] font-bold text-neutral-600 mt-0.5">Avg Glucose</div>
+                  <div className="text-xl font-black text-neutral-900">14</div>
+                  <div className="text-[10px] font-bold text-neutral-600 mt-0.5">Day Streak</div>
                 </div>
               </div>
             </div>
@@ -308,7 +308,7 @@ export const CarePage: React.FC = () => {
               <div className="flex justify-between items-center">
                 <h3 className="font-serif font-bold text-base text-neutral-900">Lifestyle Trackers</h3>
                 <span 
-                  onClick={() => openAppStoreModal('Clinical Biomarkers', 'Track and correlate glycemic response with hydration, sleep, stress and meal timing on the Kosmico Mobile App.')}
+                  onClick={() => openAppStoreModal('Lifestyle Wellness Insights', 'Track and correlate daily energy with hydration, sleep, mood and meal timing on the Kosmico Mobile App.')}
                   className="text-xs text-[#16a34a] font-bold cursor-pointer hover:underline"
                 >
                   Why this?
@@ -351,7 +351,7 @@ export const CarePage: React.FC = () => {
                     {['😢', '😐', '🙂', '😌'].map((emoji, idx) => (
                       <button
                         key={idx}
-                        onClick={() => openAppStoreModal('Stress Biomarker Logger', 'Correlate stress cortisol levels with glucose spikes on the Kosmico Mobile App.')}
+                        onClick={() => openAppStoreModal('Daily Mood & Stress Logger', 'Track daily mood and relaxation habits on the Kosmico Mobile App.')}
                         className="p-1.5 rounded-xl transition-all hover:scale-110 cursor-pointer"
                       >
                         {emoji}
@@ -389,11 +389,11 @@ export const CarePage: React.FC = () => {
                   No meals logged for {timeOfDay} • Tap to log
                 </div>
                 <div 
-                  onClick={() => openAppStoreModal('Medication & Insulin Schedule', 'Schedule and track insulin dosage and metformin reminders on the Kosmico Mobile App.')}
+                  onClick={() => openAppStoreModal('Daily Routine & Habits', 'Schedule and track daily wellness and hydration reminders on the Kosmico Mobile App.')}
                   className="p-3 bg-neutral-50 rounded-xl border border-neutral-200 text-xs text-neutral-600 cursor-pointer hover:bg-emerald-50/50"
                 >
-                  <strong className="block text-neutral-800 font-bold mb-0.5">Medication &amp; Insulin</strong>
-                  No medication logged today • Tap to log
+                  <strong className="block text-neutral-800 font-bold mb-0.5">Daily Routine</strong>
+                  No habits logged today • Tap to log
                 </div>
               </div>
 
@@ -425,15 +425,15 @@ export const CarePage: React.FC = () => {
         {activeTab !== 'today' && (
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-neutral-200 shadow-sm text-center max-w-lg mx-auto space-y-4 my-8">
             <div className="w-16 h-16 rounded-3xl bg-emerald-50 border border-emerald-200 text-[#16a34a] flex items-center justify-center mx-auto text-2xl shadow-xs">
-              {activeTab === 'bp-scan' ? '💓' : '📱'}
+              {activeTab === 'bp-scan' ? '⌚' : '📱'}
             </div>
             <h3 className="font-serif font-bold text-xl text-neutral-900">
-              {activeTab === 'bp-scan' ? 'Camera PPG Blood Pressure Scanner' : 'Kosmico Mobile App Exclusive'}
+              {activeTab === 'bp-scan' ? 'Daily Activity & Pulse Sync' : 'Kosmico Mobile App Exclusive'}
             </h3>
             <p className="text-xs text-neutral-600 leading-relaxed max-w-sm mx-auto">
               {activeTab === 'bp-scan'
-                ? 'Instant optical BP vitals estimation requires native smartphone camera sensor & LED flash hardware, available exclusively on the Kosmico Mobile App on Google Play.'
-                : 'This clinical wellness feature requires native mobile hardware integration, exclusively available on the Kosmico Mobile App.'}
+                ? 'Live smartwatch activity and pulse synchronization is available exclusively on the Kosmico Mobile App on Google Play.'
+                : 'This wellness feature requires mobile app integration, exclusively available on the Kosmico Mobile App.'}
             </p>
             <div className="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
               <a

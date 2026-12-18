@@ -28,7 +28,7 @@ const tabs: TabContent[] = [
     title: 'Daily Chai & Filter Coffee',
     subtitle: 'Zero milk splitting, authentic Indian tea flavor',
     icon: Coffee,
-    tagline: 'Enjoy your morning & evening Kadak Chai with family without guilt or blood sugar spikes.',
+    tagline: 'Enjoy your morning & evening Kadak Chai with family without refined sugar guilt.',
     benefits: [
       'Dissolves instantly in boiling hot tea or coffee',
       'Guaranteed zero milk curdling or splitting',
@@ -47,11 +47,11 @@ const tabs: TabContent[] = [
     title: 'Traditional Indian Mithai',
     subtitle: 'High-heat stable for Kheer, Gajar Halwa & Ladoos',
     icon: UtensilsCrossed,
-    tagline: 'Recreate festive sweets for diabetic parents & family members without compromising on taste.',
+    tagline: 'Recreate festive sweets for parents & family members without compromising on taste.',
     benefits: [
       'High-heat stable up to 250°C — perfect for slow-cooked Kheer',
       'Caramelizes and coats like natural cane sugar in Gajar Halwa',
-      'Zero glucose spikes — 100% safe for elders, kids and diabetics',
+      'Zero calories & zero added sugar — great for elders, kids and families',
       'Keeps Mithai fresh without crystalline texture or hard bite'
     ],
     defaultImage: '/assets/dishes/gajar-halwa-lifestyle.jpg',

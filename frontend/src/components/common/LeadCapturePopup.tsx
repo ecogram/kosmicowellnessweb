@@ -249,7 +249,7 @@ export const LeadCapturePopup: React.FC = () => {
             Flat 10% OFF on Your First Order! 🎉
           </h3>
           <p className="text-emerald-100/90 text-xs sm:text-sm mt-1.5 leading-relaxed">
-            100% Natural Zero-Calorie Sweet Monk Drops. Zero Sugar, Zero Glycemic Spike.
+            100% Natural Zero-Calorie Sweet Monk Drops. Zero Sugar, Zero Aftertaste.
           </p>
         </div>
 

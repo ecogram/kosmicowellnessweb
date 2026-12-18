@@ -55,7 +55,7 @@ export function Hero() {
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-neutral-600 mb-8 max-w-xl leading-relaxed">
-              100% natural zero-calorie Sweet Monk liquid sweetener paired with clinical AI biometrics. Replace sugar cup-for-cup with zero blood glucose spikes.
+              100% natural zero-calorie Sweet Monk liquid sweetener paired with smart wellness tracking. Replace sugar cup-for-cup with a clean, plant-based sugar substitute.
             </p>
 
             {/* CTA Action Buttons */}
@@ -86,7 +86,7 @@ export function Hero() {
               </div>
               <div className="flex items-center justify-center lg:justify-start gap-1.5">
                 <Zap className="w-4 h-4 text-amber-500 shrink-0 fill-amber-500" />
-                <span>0 Glucose Spike</span>
+                <span>Zero Calorie</span>
               </div>
               <div className="flex items-center justify-center lg:justify-start gap-1.5">
                 <Leaf className="w-4 h-4 text-emerald-700 shrink-0" />
@@ -256,8 +256,8 @@ export function Hero() {
                 0
               </div>
               <div className="text-left">
-                <div className="text-xs font-black text-neutral-900 leading-none">0 Blood Sugar Spike</div>
-                <div className="text-[10px] text-emerald-700 font-bold mt-0.5">Keto &amp; Diabetic Safe</div>
+                <div className="text-xs font-black text-neutral-900 leading-none">100% Sugar Substitute</div>
+                <div className="text-[10px] text-emerald-700 font-bold mt-0.5">Keto &amp; Plant-Based</div>
               </div>
             </div>
 
@@ -282,7 +282,7 @@ export function Hero() {
         isOpen={isPlayStoreModalOpen}
         onClose={() => setIsPlayStoreModalOpen(false)}
         featureTitle="Kosmico Wellness Mobile App"
-        featureDescription="Experience live GlucoRhythm biometrics, AI food scanning, and order pure Sweet Monk sweeteners directly inside the Kosmico App."
+        featureDescription="Experience daily wellness tracking, AI meal scanning, and order pure Sweet Monk sweeteners directly inside the Kosmico App."
       />
     </section>
   );

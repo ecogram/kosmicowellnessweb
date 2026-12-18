@@ -26,9 +26,9 @@ const DISHES: DishItem[] = [
     dishImage: '/assets/dishes/kheer.jpg',
     productImage: '/assets/products/sweetmonk-lifestyle-drop.png',
     healthBadge: '100% Sugar-Free',
-    glycemicIndex: 'GI 0 (Zero Spike)',
+    glycemicIndex: 'Zero Calorie • Zero Sugar',
     keyFeature: '1:1 Cane Sugar Taste',
-    description: 'Rich, creamy festive Kheer sweetened 100% naturally with Sweet Monk drops. Zero sugar, zero calories, and zero insulin spike.',
+    description: 'Rich, creamy festive Kheer sweetened 100% naturally with Sweet Monk drops. Zero sugar, zero calories, and authentic creamy sweetness.',
     caloriesSaving: 'Save 280 kcal per bowl'
   },
   {
@@ -39,9 +39,9 @@ const DISHES: DishItem[] = [
     dishImage: '/assets/dishes/gajar-halwa.jpg',
     productImage: '/assets/products/sweetmonk-lifestyle-drop.png',
     healthBadge: 'Zero Sugar Added',
-    glycemicIndex: 'GI 0 (Zero Spike)',
+    glycemicIndex: 'Zero Calorie • Zero Sugar',
     keyFeature: 'Zero Chemical Aftertaste',
-    description: 'Slow-cooked carrot halwa prepared in pure desi ghee for diabetic family members without compromising on authentic festive sweetness.',
+    description: 'Slow-cooked carrot halwa prepared in pure desi ghee for the whole family without compromising on authentic festive sweetness.',
     caloriesSaving: 'Save 320 kcal per serving'
   },
   {
@@ -51,9 +51,9 @@ const DISHES: DishItem[] = [
     tagline: 'Absorbs sweet syrup deeply without bitter metallic taste!',
     dishImage: '/assets/dishes/gulab-jamun.jpg',
     productImage: '/assets/products/sweetmonk-lifestyle-drop.png',
-    healthBadge: 'Diabetic & Keto Friendly',
-    glycemicIndex: 'GI 0 (Zero Spike)',
-    keyFeature: '100% Keto & Diabetic Safe',
+    healthBadge: 'Keto & Vegan Friendly',
+    glycemicIndex: 'Zero Calorie • Zero Sugar',
+    keyFeature: '100% Plant-Based Sweetener',
     description: 'Mouth-watering Gulab Jamuns dipped in zero-calorie Sweet Monk syrup for complete guilt-free indulgence.',
     caloriesSaving: 'Save 180 kcal per piece'
   },
@@ -65,7 +65,7 @@ const DISHES: DishItem[] = [
     dishImage: '/assets/dishes/ladoo.jpg',
     productImage: '/assets/products/sweetmonk-lifestyle-drop.png',
     healthBadge: '100% Natural Sweet Monk',
-    glycemicIndex: 'GI 0 (Zero Spike)',
+    glycemicIndex: 'Zero Calorie • Zero Sugar',
     keyFeature: 'Zero Erythritol / Gut-Friendly',
     description: 'Traditional celebration Ladoos prepared with Sweet Monk liquid drops — 100% pure plant-based sweetener.',
     caloriesSaving: 'Save 150 kcal per ladoo'
@@ -78,8 +78,8 @@ const DISHES: DishItem[] = [
     dishImage: '/assets/dishes/rasmalai.jpg',
     productImage: '/assets/products/sweetmonk-lifestyle-drop.png',
     healthBadge: 'Zero Calories',
-    glycemicIndex: 'GI 0 (Zero Spike)',
-    keyFeature: 'Zero Glycemic Index',
+    glycemicIndex: 'Zero Calorie • Zero Sugar',
+    keyFeature: 'Zero Added Sugar',
     description: 'Delicate soft cottage cheese patties in chilled saffron-pistachio rabri milk sweetened with pure Sweet Monk drops.',
     caloriesSaving: 'Save 220 kcal per serving'
   },
@@ -91,7 +91,7 @@ const DISHES: DishItem[] = [
     dishImage: '/assets/products/lifestyle-tea.jpg',
     productImage: '/assets/products/sweetmonk-lifestyle-drop.png',
     healthBadge: 'Zero Sugar & Calories',
-    glycemicIndex: 'GI 0 (Zero Spike)',
+    glycemicIndex: 'Zero Calorie • Zero Sugar',
     keyFeature: '1 Drop = 1 Spoon Sugar',
     description: 'Start your mornings with steaming Kadak Chai using Sweet Monk liquid drops without worrying about daily sugar intake.',
     caloriesSaving: 'Save 40 kcal per cup'
@@ -122,7 +122,7 @@ export function DishesAutoScrollSection() {
           </h2>
 
           <p className="text-neutral-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            From slow-cooked Kheer and Gajar Ka Halwa to Gulab Jamun, Rasmalai, and morning Chai — replace sugar 1:1 with pure Sweet Monk Drops. Zero calories, zero aftertaste, and zero blood sugar spikes.
+            From slow-cooked Kheer and Gajar Ka Halwa to Gulab Jamun, Rasmalai, and morning Chai — replace sugar 1:1 with pure Sweet Monk Drops. Zero calories, zero aftertaste, and 100% natural sweetness.
           </p>
 
           {/* Marquee Play/Pause Control Button */}

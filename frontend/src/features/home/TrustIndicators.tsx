@@ -5,7 +5,7 @@ const trustItems = [
   { icon: Leaf, label: '100% Natural' },
   { icon: Heart, label: 'Keto & Vegan' },
   { icon: ShieldCheck, label: 'Non-GMO' },
-  { icon: Droplet, label: 'Zero Glycemic' },
+  { icon: Droplet, label: 'Zero Calorie' },
 ];
 
 export function TrustIndicators() {

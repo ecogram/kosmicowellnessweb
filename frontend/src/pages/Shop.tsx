@@ -68,8 +68,8 @@ export const Shop = () => {
       ? 'All Products — Sweet Monk Natural Sweetener Drops & Packs | Kosmico Wellness'
       : 'Buy Monk Fruit Sweetener India — Erythritol Free Sweet Monk Drops';
   const shopSeoDescription = isProductsListing
-    ? 'Browse all Kosmico Wellness Sweet Monk products: 100% pure monk fruit sweetener drops and packs with zero calories, zero sugar, and zero glycemic index.'
-    : 'Buy zero calorie natural sweetener India online. Erythritol free monk fruit sweetener & monk fruit drops for diabetes — the best sugar substitute for chai, coffee & sweets.';
+    ? 'Browse all Kosmico Wellness Sweet Monk products: 100% pure monk fruit sweetener drops and packs with zero calories and zero added sugar.'
+    : 'Buy zero calorie natural sweetener India online. Erythritol free monk fruit sweetener & natural sugar substitute for chai, coffee & sweets.';
   const shopSeoCanonical = isProductsListing
     ? 'https://www.kosmicowellness.com/products'
     : 'https://www.kosmicowellness.com/shop';
@@ -79,7 +79,7 @@ export const Shop = () => {
       <SEO
         title={shopSeoTitle}
         description={shopSeoDescription}
-        keywords="monk fruit sweetener india, monk fruit drops for diabetes, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk drops, sweet monk price in india, keto sweetener India, Kosmico store"
+        keywords="monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk drops, sweet monk price in india, keto sweetener India, Kosmico store"
         canonicalUrl={shopSeoCanonical}
         schema={shopSchema}
       />

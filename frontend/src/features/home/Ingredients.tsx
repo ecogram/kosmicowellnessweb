@@ -23,7 +23,7 @@ export function Ingredients() {
                   <h3 className="text-xl font-bold text-primary-dark mb-2">Monk Fruit Extract</h3>
                   <p className="text-text-muted">
                     A small sub-tropical melon extract that provides intense, natural sweetness without any
-                    calories or impact on blood sugar.
+                    calories or added sugar.
                   </p>
                 </div>
               </div>
