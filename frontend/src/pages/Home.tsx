@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { SEO } from '../components/SEO';
 import { Hero } from '../features/home/Hero';
 import { TrustIndicators } from '../features/home/TrustIndicators';
+import { HomeOfferPopup } from '../features/home/HomeOfferPopup';
 
 const DishesAutoScrollSection = lazy(() => import('../features/home/DishesAutoScrollSection').then(m => ({ default: m.DishesAutoScrollSection })));
 const SmartCareSuite = lazy(() => import('../features/home/SmartCareSuite').then(m => ({ default: m.SmartCareSuite })));
@@ -94,6 +95,7 @@ export function Home() {
       />
       <Hero />
       <TrustIndicators />
+      <HomeOfferPopup />
       <Suspense fallback={<div className="min-h-[200px]" />}>
         <DishesAutoScrollSection />
         <SmartCareSuite />
