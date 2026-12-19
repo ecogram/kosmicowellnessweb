@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Container } from '../../components/ui/Container';
-import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Star, Quote, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useGlobalReviews } from '../../hooks/useGlobalReviews';
 
 export function Reviews() {
@@ -238,6 +239,16 @@ export function Reviews() {
                 />
               </button>
             ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              to="/reviews"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-semibold text-sm hover:bg-primary-dark transition-colors shadow-sm"
+            >
+              Read All Customer Reviews
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </Container>

@@ -1,15 +1,73 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../services/api';
 
-export const useReviews = (productId: string, page = 1, limit = 10, sort = 'newest') => {
-  return useQuery({
-    queryKey: ['reviews', productId, page, limit, sort],
+export interface ReviewItem {
+  _id: string;
+  rating: number;
+  title?: string;
+  comment?: string;
+  content?: string;
+  images?: string[];
+  user?: {
+    _id?: string;
+    id?: string;
+    name?: string;
+  };
+  isVerifiedPurchase?: boolean;
+  helpfulCount?: number;
+  helpfulVotes?: string[];
+  createdAt?: string;
+}
+
+export interface ReviewsResponse {
+  reviews: ReviewItem[];
+  meta: {
+    total: number;
+    page: number;
+    pages: number;
+  };
+}
+
+export const useReviews = (
+  productId: string,
+  page = 1,
+  limit = 10,
+  sort = 'newest',
+  rating?: number | null
+) => {
+  return useQuery<ReviewsResponse>({
+    queryKey: ['reviews', productId, page, limit, sort, rating ?? 'all'],
     queryFn: async () => {
       const { data } = await api.get(`/products/${productId}/reviews`, {
-        params: { page, limit, sort },
+        params: {
+          page,
+          limit,
+          sort,
+          ...(rating ? { rating } : {}),
+        },
       });
-      return Array.isArray(data) ? data : (data?.data?.reviews ?? data?.data ?? []);
+
+      const rawList: ReviewItem[] = Array.isArray(data)
+        ? data
+        : (data?.data?.reviews ?? data?.reviews ?? data?.data ?? []);
+
+      // Client-side star filter fallback in case backend ignores ?rating=
+      const filteredList = rating
+        ? rawList.filter((r) => Math.round(Number(r.rating) || 0) === rating)
+        : rawList;
+
+      const meta = data?.data?.meta ?? data?.meta ?? {
+        total: filteredList.length,
+        page,
+        pages: Math.max(1, Math.ceil(filteredList.length / limit)),
+      };
+
+      return {
+        reviews: filteredList,
+        meta,
+      };
     },
+    enabled: !!productId,
   });
 };
 
@@ -57,14 +115,43 @@ export const useCreateReview = (productId: string) => {
   const queryClient = useQueryClient();
   return useMutation({
     // API docs: POST /api/products/{productId}/reviews
-    // Body: { "rating": 4.5, "comment": "Great product!" }
-    mutationFn: async (reviewData: { rating: number; comment: string }) => {
-      const { data } = await api.post(`/products/${productId}/reviews`, reviewData);
-      return data?.data?.review ?? data?.data;
+    // Sends FormData when photos are attached, otherwise JSON { rating, comment, title? }
+    mutationFn: async (reviewData: {
+      rating: number;
+      comment: string;
+      title?: string;
+      images?: File[];
+    }) => {
+      if (reviewData.images && reviewData.images.length > 0) {
+        const formData = new FormData();
+        formData.append('rating', String(reviewData.rating));
+        formData.append('comment', reviewData.comment);
+        if (reviewData.title?.trim()) {
+          formData.append('title', reviewData.title.trim());
+        }
+        reviewData.images.forEach((file) => {
+          formData.append('images', file);
+        });
+        const { data } = await api.post(`/products/${productId}/reviews`, formData, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        });
+        return data?.data?.review ?? data?.data ?? data;
+      }
+
+      const payload: { rating: number; comment: string; title?: string } = {
+        rating: reviewData.rating,
+        comment: reviewData.comment,
+      };
+      if (reviewData.title?.trim()) {
+        payload.title = reviewData.title.trim();
+      }
+      const { data } = await api.post(`/products/${productId}/reviews`, payload);
+      return data?.data?.review ?? data?.data ?? data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', productId] });
       queryClient.invalidateQueries({ queryKey: ['reviews', 'stats', productId] });
+      queryClient.invalidateQueries({ queryKey: ['global-reviews'] });
     },
   });
 };
@@ -75,7 +162,7 @@ export const useToggleHelpful = (productId: string) => {
   return useMutation({
     mutationFn: async (reviewId: string) => {
       const { data } = await api.post(`/products/${productId}/reviews/${reviewId}/helpful`);
-      return data.data.review;
+      return data?.data?.review ?? data?.data ?? data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', productId] });

@@ -73,6 +73,7 @@ const RefundPolicy = lazyWithRetry(() => import('./pages/RefundPolicy').then(m =
 const TermsOfService = lazyWithRetry(() => import('./pages/TermsOfService').then(m => ({ default: m.TermsOfService })));
 const ReturnsRefunds = lazyWithRetry(() => import('./pages/ReturnsRefunds').then(m => ({ default: m.ReturnsRefunds })));
 const BlogListPage = lazyWithRetry(() => import('./pages/BlogListPage').then(m => ({ default: m.BlogListPage })));
+const ReviewsPage = lazyWithRetry(() => import('./pages/ReviewsPage').then(m => ({ default: m.ReviewsPage })));
 const BlogPostPage = lazyWithRetry(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
 const CommunityPage = lazyWithRetry(() => import('./pages/CommunityPage').then(m => ({ default: m.CommunityPage })));
 const VideoGalleryPage = lazyWithRetry(() => import('./pages/VideoGalleryPage').then(m => ({ default: m.VideoGalleryPage })));
@@ -196,6 +197,7 @@ function App() {
 
                     {/* Marketing & Info Pages */}
                     <Route path="/community" element={<CommunityPage />} />
+                    <Route path="/reviews" element={<ReviewsPage />} />
                     <Route path="/videos" element={<VideoGalleryPage />} />
                     <Route path="/videos/:slug" element={<VideoGalleryPage />} />
                     <Route path="/comparisons" element={<ComparisonsPage />} />
