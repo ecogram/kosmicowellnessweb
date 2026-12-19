@@ -24,12 +24,17 @@ export interface CartItem {
   priceSnapshot?: number;
   variant?: string;
   stock?: number;
+  buy2Get1FreeApplied?: boolean;
+  offerSelected?: boolean;
+  freeQty?: number;
+  isOfferEligible?: boolean;
 }
 
 export interface CartData {
   items: CartItem[];
   subtotal: number;
   total: number;
+  offerMessage?: string;
 }
 
 const LOCAL_CART_KEY = 'kosmico_cart_v1';
@@ -104,6 +109,10 @@ export const extractCartData = (payload: any): CartData => {
         priceSnapshot: price,
         variant: it.variant,
         stock: typeof p.stock === 'number' ? p.stock : it.stock,
+        buy2Get1FreeApplied: Boolean(it.buy2Get1FreeApplied || it.offerApplied),
+        offerSelected: Boolean(it.offerSelected ?? it.selected ?? it.buy2Get1FreeApplied),
+        freeQty: typeof it.freeQty === 'number' ? it.freeQty : (it.buy2Get1FreeApplied ? 1 : 0),
+        isOfferEligible: Boolean(it.isOfferEligible ?? p.isBuy2Get1Free ?? p.buy2Get1Free ?? p.hasBuy2Get1Offer),
       } as CartItem;
     })
     .filter((item: CartItem | null): item is CartItem => item !== null);
@@ -219,6 +228,10 @@ export const useAddToCart = () => {
             variant,
           });
           const serverCart = extractCartData(res.data);
+          const notifMsg = res.data?.notification?.message || res.data?.notification || res.data?.offerMessage || res.data?.message;
+          if (typeof notifMsg === 'string' && notifMsg.trim()) {
+            serverCart.offerMessage = notifMsg;
+          }
           saveLocalCart(serverCart);
           return serverCart;
         } catch (apiErr: any) {
@@ -273,7 +286,11 @@ export const useAddToCart = () => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
       if (!variables?.skipDrawer) {
-        toast.success('Added to cart');
+        if (updatedCart?.offerMessage && updatedCart.offerMessage.toLowerCase().includes('free')) {
+          toast.success(updatedCart.offerMessage);
+        } else {
+          toast.success('Added to cart');
+        }
         openDrawer();
       }
     },
@@ -444,6 +461,70 @@ export const useClearCart = () => {
     onSuccess: (emptyCart) => {
       queryClient.setQueryData(['cart'], emptyCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
+    },
+  });
+};
+
+// POST /api/cart/select-offer
+export const useSelectCartOffer = () => {
+  const queryClient = useQueryClient();
+  const { isAuthenticated } = useAuthStore();
+
+  return useMutation({
+    mutationFn: async ({
+      productId,
+      selected = true,
+      autoAddToTwo = true,
+    }: {
+      productId: string;
+      selected?: boolean;
+      autoAddToTwo?: boolean;
+    }) => {
+      if (isAuthenticated) {
+        const res = await api.post('/cart/select-offer', {
+          productId,
+          selected,
+          autoAddToTwo,
+        });
+        const serverCart = extractCartData(res.data);
+        const msg = res.data?.notification?.message || res.data?.message;
+        if (typeof msg === 'string' && msg.trim()) {
+          serverCart.offerMessage = msg;
+        }
+        saveLocalCart(serverCart);
+        return serverCart;
+      }
+
+      // Guest LocalStorage fallback
+      const currentCart = getLocalCart();
+      const updatedItems = currentCart.items.map((item) => {
+        if (item.productId !== productId) return item;
+        const nextQty = selected && autoAddToTwo ? Math.max(2, item.quantity) : item.quantity;
+        return {
+          ...item,
+          quantity: nextQty,
+          offerSelected: selected,
+          buy2Get1FreeApplied: selected && nextQty >= 2,
+          freeQty: selected && nextQty >= 2 ? 1 : 0,
+        };
+      });
+
+      const updatedCart = calculateTotals(updatedItems);
+      updatedCart.offerMessage = selected
+        ? 'Buy 2 Get 1 Free offer applied!'
+        : 'Offer removed from item.';
+      saveLocalCart(updatedCart);
+      return updatedCart;
+    },
+    onSuccess: (updatedCart) => {
+      queryClient.setQueryData(['cart'], updatedCart);
+      queryClient.invalidateQueries({ queryKey: ['cart'] });
+      if (updatedCart?.offerMessage) {
+        toast.success(updatedCart.offerMessage);
+      }
+    },
+    onError: (err: any) => {
+      toast.error(err?.response?.data?.message || err?.message || 'Failed to update offer');
     },
   });
 };

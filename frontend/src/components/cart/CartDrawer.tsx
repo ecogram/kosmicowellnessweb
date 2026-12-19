@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Truck, Lock } from 'lucide-react';
+import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Truck, Lock, Gift, Sparkles } from 'lucide-react';
 import { useCartDrawerStore } from '../../store/useCartDrawerStore';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useBuyNowStore } from '../../store/useBuyNowStore';
-import { useCart, useUpdateCartItem, useRemoveCartItem } from '../../hooks/useCart';
+import { useCart, useUpdateCartItem, useRemoveCartItem, useSelectCartOffer } from '../../hooks/useCart';
+import { useBuy2Get1Products } from '../../hooks/useProducts';
 import { showStockToast } from '../../utils/stockToast';
 
 export function CartDrawer() {
@@ -13,8 +14,10 @@ export function CartDrawer() {
   const accessToken = useAuthStore((state) => state.accessToken);
   const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const { data: cart, isLoading } = useCart();
+  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
   const updateCartItem = useUpdateCartItem();
   const removeCartItem = useRemoveCartItem();
+  const selectCartOffer = useSelectCartOffer();
   const navigate = useNavigate();
 
   // Lock body scroll when cart modal is open
@@ -200,6 +203,53 @@ export function CartDrawer() {
                           {item.variant}
                         </span>
                       )}
+                      {(() => {
+                        const isEligible = Boolean(
+                          item.isOfferEligible ||
+                          buy2Get1Products.some((p: any) => (p._id || p.id) === itemProductId) ||
+                          buy2Get1Products.length === 0
+                        );
+                        const isOfferApplied = Boolean(
+                          item.buy2Get1FreeApplied || (isEligible && item.quantity >= 2)
+                        );
+                        const freeQty =
+                          typeof item.freeQty === 'number' && item.freeQty > 0
+                            ? item.freeQty
+                            : isOfferApplied
+                              ? Math.floor(item.quantity / 2)
+                              : 0;
+
+                        if (isOfferApplied && freeQty > 0) {
+                          return (
+                            <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[10px] font-extrabold border border-emerald-200">
+                              <Gift className="w-3 h-3 text-emerald-700" />
+                              <span>Buy 2 Get 1 Free (+{freeQty} FREE)</span>
+                            </div>
+                          );
+                        }
+
+                        if (isEligible && item.quantity === 1) {
+                          return (
+                            <button
+                              type="button"
+                              disabled={selectCartOffer.isPending}
+                              onClick={() =>
+                                selectCartOffer.mutate({
+                                  productId: itemProductId,
+                                  selected: true,
+                                  autoAddToTwo: true,
+                                })
+                              }
+                              className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold border border-amber-200 transition-colors cursor-pointer"
+                            >
+                              <Sparkles className="w-3 h-3 text-amber-600" />
+                              <span>Apply Buy 2 Get 1 Free (Auto-add to 2)</span>
+                            </button>
+                          );
+                        }
+
+                        return null;
+                      })()}
                     </div>
 
                     <div className="flex justify-between items-center mt-2">

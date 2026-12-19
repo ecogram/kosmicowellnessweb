@@ -1,10 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useCart, useUpdateCartItem, useRemoveCartItem, useClearCart } from '../hooks/useCart';
+import { useCart, useUpdateCartItem, useRemoveCartItem, useClearCart, useSelectCartOffer } from '../hooks/useCart';
+import { useBuy2Get1Products } from '../hooks/useProducts';
 import { useAuthStore } from '../store/useAuthStore';
 import { useBuyNowStore } from '../store/useBuyNowStore';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
-import { Trash2, ArrowRight } from 'lucide-react';
+import { Trash2, ArrowRight, Gift, Sparkles } from 'lucide-react';
 import { formatINR } from '../utils/currency';
 import { showStockToast } from '../utils/stockToast';
 import { SEO } from '../components/SEO';
@@ -13,11 +14,13 @@ import { CartSkeleton } from '../components/skeletons/CartSkeleton';
 export const Cart = () => {
   const navigate = useNavigate();
   const { data: cart, isLoading } = useCart();
+  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
   const accessToken = useAuthStore((state) => state.accessToken);
   const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const updateMutation = useUpdateCartItem();
   const removeMutation = useRemoveCartItem();
   const clearMutation = useClearCart();
+  const selectCartOffer = useSelectCartOffer();
 
   if (isLoading) {
     return <CartSkeleton />;
@@ -81,6 +84,53 @@ export const Cart = () => {
                           </Link>
                           {item.variant && <div className="text-xs sm:text-sm text-text-main mt-0.5 sm:mt-1">Size: {item.variant}</div>}
                           <div className="text-xs sm:text-sm text-text-muted mt-0.5 sm:mt-1 font-semibold">{formatINR(item.priceSnapshot)}</div>
+                          {(() => {
+                            const isEligible = Boolean(
+                              item.isOfferEligible ||
+                              buy2Get1Products.some((p: any) => (p._id || p.id) === productId) ||
+                              buy2Get1Products.length === 0
+                            );
+                            const isOfferApplied = Boolean(
+                              item.buy2Get1FreeApplied || (isEligible && item.quantity >= 2)
+                            );
+                            const freeQty =
+                              typeof item.freeQty === 'number' && item.freeQty > 0
+                                ? item.freeQty
+                                : isOfferApplied
+                                  ? Math.floor(item.quantity / 2)
+                                  : 0;
+
+                            if (isOfferApplied && freeQty > 0) {
+                              return (
+                                <div className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold border border-emerald-200">
+                                  <Gift className="w-3.5 h-3.5 text-emerald-700" />
+                                  <span>Buy 2 Get 1 Free (+{freeQty} FREE)</span>
+                                </div>
+                              );
+                            }
+
+                            if (isEligible && item.quantity === 1) {
+                              return (
+                                <button
+                                  type="button"
+                                  disabled={selectCartOffer.isPending}
+                                  onClick={() =>
+                                    selectCartOffer.mutate({
+                                      productId,
+                                      selected: true,
+                                      autoAddToTwo: true,
+                                    })
+                                  }
+                                  className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold border border-amber-200 transition-colors cursor-pointer"
+                                >
+                                  <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                                  <span>Apply Buy 2 Get 1 Free (Add 1 more)</span>
+                                </button>
+                              );
+                            }
+
+                            return null;
+                          })()}
                         </div>
                       </div>
                       

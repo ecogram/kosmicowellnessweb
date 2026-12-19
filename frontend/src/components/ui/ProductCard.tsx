@@ -1,8 +1,9 @@
 import { formatINR } from '../../utils/currency';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from './Button';
-import { Star, Heart, ShoppingBag, Zap, Plus, Minus } from 'lucide-react';
+import { Star, Heart, ShoppingBag, Zap, Plus, Minus, Gift } from 'lucide-react';
 import { useAddToCart, useCart, useUpdateCartItem, useRemoveCartItem } from '../../hooks/useCart';
+import { useBuy2Get1Products } from '../../hooks/useProducts';
 import { useToggleWishlist, useWishlist } from '../../hooks/useWishlist';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useBuyNowStore } from '../../store/useBuyNowStore';
@@ -35,6 +36,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const updateCartItemMutation = useUpdateCartItem();
   const removeCartItemMutation = useRemoveCartItem();
   const { data: cartData } = useCart();
+  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
   const toggleWishlistMutation = useToggleWishlist();
   const { data: wishlist } = useWishlist();
   const { isAuthenticated, accessToken } = useAuthStore();
@@ -56,6 +58,19 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const stock = typeof product.stock === 'number' ? product.stock : ((product as any).stock ?? 50);
   const isOutOfStock = stock <= 0;
+
+  const offerMatch = buy2Get1Products.find(
+    (p: any) => String(p._id || p.id) === String(productId) || (p.slug && p.slug === product.slug)
+  );
+  const isBuy2Get1Eligible = Boolean(
+    offerMatch ||
+    (product as any).isBuy2Get1Free ||
+    (product as any).buy2Get1Free ||
+    (product as any).hasBuy2Get1Offer ||
+    buy2Get1Products.length === 0
+  );
+  const buyQty = typeof offerMatch?.buyQty === 'number' ? offerMatch.buyQty : 2;
+  const getQty = typeof offerMatch?.getQty === 'number' ? offerMatch.getQty : 1;
 
   // Compute compareAtPrice and discount percentage (matches Image 2: ₹389 → ₹499 = 22% OFF)
   const rawCompare =
@@ -271,6 +286,43 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.name}
           </h3>
         </Link>
+
+        {isBuy2Get1Eligible && !isOutOfStock && (
+          <div className="mb-2.5 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-900">
+              <Gift className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              {cartQty >= buyQty
+                ? `Buy ${buyQty} Get ${getQty} Free (+${Math.floor(cartQty / buyQty) * getQty} Free)`
+                : `Buy ${buyQty} Get ${getQty} Free`}
+            </span>
+            {cartQty < buyQty && (
+              <button
+                type="button"
+                disabled={isCartMutating || stock < buyQty}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (stock < buyQty) {
+                    showStockToast(stock);
+                    return;
+                  }
+                  const qtyNeeded = Math.max(1, buyQty - cartQty);
+                  addToCartMutation.mutate({
+                    productId,
+                    quantity: qtyNeeded,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    stock,
+                  });
+                }}
+                className="px-2 py-0.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-[10px] font-bold transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+              >
+                Add {buyQty} + {getQty} Free
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Price & Action Section matching Image 2 */}
         <div className="mt-auto pt-3 flex flex-col gap-2.5 border-t border-neutral-100">

@@ -173,3 +173,31 @@ export const useCategories = () => {
     retry: 1,
   });
 };
+
+// GET /api/products/buy-2-get-1 (Public)
+export const useBuy2Get1Products = () => {
+  return useQuery({
+    queryKey: ['products', 'buy-2-get-1'],
+    queryFn: async () => {
+      try {
+        const { data } = await api.get('/products/buy-2-get-1');
+        const rawList = Array.isArray(data)
+          ? data
+          : (data?.data?.products ?? data?.products ?? (Array.isArray(data?.data) ? data.data : []));
+
+        return (rawList as any[]).map((p: any) => ({
+          ...p,
+          slug: normalizeProductSlug(p.slug) || p._id || p.id,
+          image: normalizeImageUrl(p.image),
+          images: Array.isArray(p.images) ? p.images.map(normalizeImageUrl) : [],
+          buyQty: typeof p.buyQty === 'number' ? p.buyQty : 2,
+          getQty: typeof p.getQty === 'number' ? p.getQty : 1,
+        }));
+      } catch {
+        return [] as any[];
+      }
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+};

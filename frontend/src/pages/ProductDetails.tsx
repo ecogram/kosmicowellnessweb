@@ -2,8 +2,8 @@ import { formatINR } from '../utils/currency';
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
-import { Star, ShieldCheck, ArrowLeft, Heart, Zap, ShieldAlert, Sparkles, CheckCircle2 } from 'lucide-react';
-import { useProduct } from '../hooks/useProducts';
+import { Star, ShieldCheck, ArrowLeft, Heart, Zap, ShieldAlert, Sparkles, CheckCircle2, Gift } from 'lucide-react';
+import { useProduct, useBuy2Get1Products } from '../hooks/useProducts';
 import { useAddToCart } from '../hooks/useCart';
 import { useToggleWishlist, useWishlist } from '../hooks/useWishlist';
 import { useAuthStore } from '../store/useAuthStore';
@@ -11,7 +11,7 @@ import { useBuyNowStore } from '../store/useBuyNowStore';
 import { ProductReviews } from '../components/reviews/ProductReviews';
 import type { BundleOption } from '../components/product/VisualBundles';
 // import { VisualBundles } from '../components/product/VisualBundles';
-import { PincodeEstimator } from '../components/product/PincodeEstimator';
+// import { PincodeEstimator } from '../components/product/PincodeEstimator';
 import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
 import { SEO } from '../components/SEO';
@@ -27,6 +27,7 @@ export function ProductDetails() {
   const { isAuthenticated, accessToken } = useAuthStore();
   const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const { data: product, isLoading, isError } = useProduct(slug as string);
+  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
   const addToCartMutation = useAddToCart();
   const toggleWishlistMutation = useToggleWishlist();
   const { data: wishlist } = useWishlist();
@@ -382,7 +383,69 @@ export function ProductDetails() {
             /> */}
 
             {/* Delivery Pincode Checker Component */}
-            <PincodeEstimator />
+            {/* <PincodeEstimator /> */}
+
+            {(() => {
+              const currentPid = product._id || product.id;
+              const offerMatch = buy2Get1Products.find(
+                (p: any) => (p._id || p.id) === currentPid || (p.slug && p.slug === product.slug)
+              );
+              const isEligible = Boolean(
+                offerMatch ||
+                product.isBuy2Get1Free ||
+                product.buy2Get1Free ||
+                product.hasBuy2Get1Offer ||
+                buy2Get1Products.length === 0
+              );
+              if (!isEligible) return null;
+
+              const buyQty = typeof offerMatch?.buyQty === 'number' ? offerMatch.buyQty : 2;
+              const getQty = typeof offerMatch?.getQty === 'number' ? offerMatch.getQty : 1;
+              const unlockedFree = Math.floor(quantity / buyQty) * getQty;
+
+              return (
+                <div className="my-4 p-4 rounded-2xl border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50/60 shadow-xs">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-800 text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <Gift className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+                            Buy {buyQty} Get {getQty} Free
+                          </span>
+                          <span className="text-[11px] font-bold bg-emerald-200/80 text-emerald-950 px-2 py-0.5 rounded-full">
+                            Save {formatINR(singlePrice * getQty)}
+                          </span>
+                        </div>
+                        <p className="text-xs text-emerald-800 mt-1">
+                          {unlockedFree > 0
+                            ? `Offer unlocked! You get ${unlockedFree} extra pack${unlockedFree > 1 ? 's' : ''} FREE with this order.`
+                            : `Buy ${buyQty} packs and get ${getQty} pack absolutely FREE!`}
+                        </p>
+                      </div>
+                    </div>
+
+                    {quantity < buyQty && !isOutOfStock && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (buyQty > stock) {
+                            showStockToast(stock);
+                            return;
+                          }
+                          setQuantity(buyQty);
+                        }}
+                        className="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition-colors cursor-pointer"
+                      >
+                        Select {buyQty}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="bg-surface rounded-2xl p-5 border border-border my-4 shadow-sm">
               <div className="flex items-center justify-between mb-4">
