@@ -8,6 +8,7 @@ import {
   Tag,
   ChevronRight,
   Plus,
+  Minus,
   Check,
   X,
   ShoppingBag,
@@ -17,11 +18,15 @@ import {
   MapPin,
   Map,
   Home as HomeIcon,
-  AlertCircle
+  AlertCircle,
+  Lock,
+  Trophy,
+  Star,
+  Heart
 } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
-import { useCart } from '../hooks/useCart';
+import { useCart, useUpdateCartItem, useRemoveCartItem } from '../hooks/useCart';
 import { useProducts, useBuy2Get1Products } from '../hooks/useProducts';
 import { useVerifyPayment, useCreateRazorpayOrder, useSavedPaymentMethods, type SavedPaymentMethod } from '../hooks/usePayments';
 import { PaymentMethodsModal } from '../components/PaymentMethodsModal';
@@ -52,6 +57,8 @@ interface SavedAddress {
 export const Checkout: React.FC = () => {
   const navigate = useNavigate();
   const { data: cart, isLoading: isCartLoading } = useCart();
+  const updateCartItem = useUpdateCartItem();
+  const removeCartItem = useRemoveCartItem();
   const { data: productsData } = useProducts({ page: 1, limit: 10 });
   const { data: buy2Get1Products = [] } = useBuy2Get1Products();
   const liveProduct = productsData?.products?.find((p: any) => {
@@ -271,6 +278,47 @@ export const Checkout: React.FC = () => {
   const gst = paymentMode === 'ONLINE' ? 0 : Number(deliveryEstimate.gstCharge ?? 0);
   const discount = appliedCoupon ? appliedCoupon.discount : 0;
   const total = Math.max(0, subtotal - discount + deliveryFee + gst);
+
+  // Dynamic Buy X Get Y Free progress state
+  const primaryOfferProd: any = buy2Get1Products[0];
+  const activeBuyQty = primaryOfferProd?.buyQty || 2;
+  const activeGetQty = primaryOfferProd?.getQty || 1;
+
+  const offerProgress = itemsToCalculate.reduce(
+    (acc: { eligibleQty: number; totalFreeQty: number; giftProductName: string; giftUnitPrice: number }, item: any) => {
+      const prod = typeof item.product === 'object' && item.product !== null ? item.product : {};
+      const matchedApiProd = productsData?.products?.find((p: any) =>
+        p._id === item.productId || p.id === item.productId || p.slug === item.productId
+      ) || liveProduct;
+      const matchedOfferProd = buy2Get1Products.find(
+        (p: any) => p._id === item.productId || p.id === item.productId || p.slug === item.productId || p._id === prod?._id
+      );
+      const isOfferEligible = buy2Get1Products.length === 0 || Boolean(matchedOfferProd);
+      const offerBuyQty = matchedOfferProd?.buyQty || activeBuyQty;
+      const offerGetQty = matchedOfferProd?.getQty || activeGetQty;
+      const qty = Number(item.quantity) || 1;
+      const itemFreeQty =
+        (item.buy2Get1FreeApplied || (isOfferEligible && qty >= offerBuyQty))
+          ? offerGetQty
+          : (item.freeQty && item.freeQty > 0 ? Math.min(item.freeQty, offerGetQty) : 0);
+
+      if (isOfferEligible) {
+        acc.eligibleQty += qty;
+      }
+      if (itemFreeQty > 0) {
+        acc.totalFreeQty = Math.min(activeGetQty, acc.totalFreeQty + itemFreeQty);
+        if (!acc.giftProductName) {
+          acc.giftProductName = matchedApiProd?.name || prod.name || item.name || 'Sweet Monk (Monk Fruit Sweetener 10ml)';
+          acc.giftUnitPrice = Number(item.priceSnapshot || item.price || matchedApiProd?.price || prod.price || 499);
+        }
+      }
+      return acc;
+    },
+    { eligibleQty: 0, totalFreeQty: 0, giftProductName: '', giftUnitPrice: 499 }
+  );
+
+  const isOfferActivated = offerProgress.totalFreeQty > 0;
+  const remainingToUnlock = Math.max(0, activeBuyQty - offerProgress.eligibleQty);
 
   useEffect(() => {
     fetchAddresses();
@@ -1376,6 +1424,88 @@ export const Checkout: React.FC = () => {
         <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 mb-6 shadow-sm">
           <h2 className="font-bold text-base text-neutral-900 mb-4">Order Summary</h2>
 
+          {/* Buy X Get Y Free Progress Banner */}
+          {!createdOrder && itemsToCalculate.length > 0 && (
+            <div className="rounded-xl bg-gradient-to-r from-[#a3e635]/35 via-[#bef264]/45 to-[#a3e635]/35 border border-emerald-300/70 p-3.5 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#064e3b]">
+                    <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
+                    Buy {activeBuyQty} Get {activeGetQty} FREE
+                  </span>
+                  {isOfferActivated ? (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#065f46] text-white text-[11px] font-bold italic tracking-wide shadow-2xs">
+                      activated
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded bg-white/80 text-[#065f46] border border-emerald-300 text-[11px] font-bold">
+                      Add {remainingToUnlock} more to unlock
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* 3-Step Offer Progress Bar: ITEM 1 -> ITEM 2 -> FREE GIFT */}
+              <div className="relative flex items-center justify-between px-3 pt-1">
+                <div className="absolute left-9 right-9 top-[18px] h-0.5 bg-emerald-900/20 -z-0" />
+                <div
+                  className="absolute left-9 top-[18px] h-0.5 bg-[#065f46] transition-all duration-300 -z-0"
+                  style={{
+                    width: isOfferActivated
+                      ? 'calc(100% - 4.5rem)'
+                      : offerProgress.eligibleQty >= 1
+                        ? 'calc(50% - 2.25rem)'
+                        : '0%',
+                  }}
+                />
+
+                {/* Step 1: ITEM 1 */}
+                <div className="relative z-10 flex flex-col items-center gap-1">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-colors ${
+                      offerProgress.eligibleQty >= 1
+                        ? 'bg-[#065f46] border-[#065f46] text-amber-300'
+                        : 'bg-white border-emerald-300 text-emerald-700'
+                    }`}
+                  >
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                  </div>
+                  <span className="text-[10px] font-extrabold tracking-wide text-[#064e3b]">ITEM 1</span>
+                </div>
+
+                {/* Step 2: ITEM X */}
+                <div className="relative z-10 flex flex-col items-center gap-1">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-colors ${
+                      offerProgress.eligibleQty >= activeBuyQty
+                        ? 'bg-[#065f46] border-[#065f46] text-white'
+                        : 'bg-white border-emerald-300 text-emerald-700'
+                    }`}
+                  >
+                    <Heart className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-[10px] font-extrabold tracking-wide text-[#064e3b]">
+                    ITEM {activeBuyQty}
+                  </span>
+                </div>
+
+                {/* Step 3: FREE GIFT */}
+                <div className="relative z-10 flex flex-col items-center gap-1">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-colors ${
+                      isOfferActivated
+                        ? 'bg-[#065f46] border-[#065f46] text-amber-300'
+                        : 'bg-white border-emerald-300 text-emerald-700'
+                    }`}
+                  >
+                    <Trophy className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-[10px] font-extrabold tracking-wide text-[#064e3b]">FREE GIFT</span>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Items */}
           <div className="space-y-3 mb-4">
             {(cart?.items || createdOrder?.items || []).map((item: any, idx: number) => {
@@ -1395,48 +1525,147 @@ export const Checkout: React.FC = () => {
               const offerBuyQty = matchedOfferProd?.buyQty || 2;
               const offerGetQty = matchedOfferProd?.getQty || 1;
               const freeQty =
-                item.freeQty && item.freeQty > 0
-                  ? item.freeQty
-                  : (item.buy2Get1FreeApplied || (isOfferEligible && item.quantity >= offerBuyQty))
-                    ? Math.floor(item.quantity / offerBuyQty) * offerGetQty
-                    : 0;
+                (item.buy2Get1FreeApplied || (isOfferEligible && item.quantity >= offerBuyQty))
+                  ? offerGetQty
+                  : (item.freeQty && item.freeQty > 0 ? Math.min(item.freeQty, offerGetQty) : 0);
 
               return (
-                <div key={idx} className="flex items-center gap-3.5 p-3 rounded-xl bg-neutral-50 border border-neutral-200/70">
-                  <div className="w-14 h-14 rounded-lg bg-white border border-neutral-200/80 p-1 flex items-center justify-center overflow-hidden flex-shrink-0">
-                    <img
-                      src={productImage}
-                      alt={productName}
-                      className="w-full h-full object-contain mix-blend-multiply"
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-bold text-sm text-neutral-900 leading-snug line-clamp-1">
-                      {productName}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-2 mt-1">
-                      <span className="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
-                        {variantName}
-                      </span>
-                      <span className="text-xs text-neutral-500 font-medium">
-                        Qty: {item.quantity}{freeQty > 0 ? ` + ${freeQty} Free` : ''}
-                      </span>
-                      {freeQty > 0 && (
-                        <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                          🎁 Buy {offerBuyQty} Get {offerGetQty} Free
+                <React.Fragment key={idx}>
+                  <div className="flex items-center gap-3.5 p-3 rounded-xl bg-neutral-50 border border-neutral-200/70">
+                    <div className="w-14 h-14 rounded-lg bg-white border border-neutral-200/80 p-1 flex items-center justify-center overflow-hidden flex-shrink-0">
+                      <img
+                        src={productImage}
+                        alt={productName}
+                        className="w-full h-full object-contain mix-blend-multiply"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-bold text-sm text-neutral-900 leading-snug line-clamp-1">
+                        {productName}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-2 mt-1">
+                        <span className="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
+                          {variantName}
                         </span>
+                        <span className="text-xs text-neutral-500 font-medium">
+                          Qty: {item.quantity}
+                        </span>
+                        {freeQty > 0 && (
+                          <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                            🎁 Buy {offerBuyQty} Get {offerGetQty}
+                          </span>
+                        )}
+                      </div>
+                      {!createdOrder && (item.productId || prod?._id) && (
+                        <div className="flex items-center gap-2.5 mt-2.5">
+                          <div className="inline-flex items-center rounded-full border border-neutral-300 bg-white h-8 px-1.5 shadow-2xs">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const targetId = String(item.productId || prod?._id);
+                                if (item.quantity > 1) {
+                                  updateCartItem.mutate({
+                                    productId: targetId,
+                                    quantity: item.quantity - 1,
+                                    variant: item.variant,
+                                  });
+                                }
+                              }}
+                              disabled={item.quantity <= 1 || updateCartItem.isPending || removeCartItem.isPending}
+                              className="w-7 h-7 flex items-center justify-center rounded-full text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer"
+                              aria-label="Decrease quantity"
+                            >
+                              <Minus className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="w-7 text-center text-xs font-bold text-neutral-900 select-none">
+                              {item.quantity}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const targetId = String(item.productId || prod?._id);
+                                updateCartItem.mutate({
+                                  productId: targetId,
+                                  quantity: item.quantity + 1,
+                                  variant: item.variant,
+                                });
+                              }}
+                              disabled={
+                                updateCartItem.isPending ||
+                                removeCartItem.isPending ||
+                                (typeof (item.stock ?? matchedApiProd?.stock) === 'number' &&
+                                  item.quantity >= (item.stock ?? matchedApiProd?.stock))
+                              }
+                              className="w-7 h-7 flex items-center justify-center rounded-full text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer"
+                              aria-label="Increase quantity"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const targetId = String(item.productId || prod?._id);
+                              removeCartItem.mutate({
+                                productId: targetId,
+                                variant: item.variant,
+                              });
+                            }}
+                            disabled={updateCartItem.isPending || removeCartItem.isPending}
+                            className="p-1.5 rounded-lg text-neutral-500 hover:text-red-600 hover:bg-red-50 disabled:opacity-40 transition-colors cursor-pointer"
+                            aria-label="Remove item"
+                            title="Remove item"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       )}
                     </div>
+                    <div className="text-right flex-shrink-0">
+                      <span className="font-bold text-sm text-neutral-900">
+                        {formatINR(itemPrice * item.quantity)}
+                      </span>
+                      <p className="text-[11px] text-neutral-400">
+                        {formatINR(itemPrice)} each
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-right flex-shrink-0">
-                    <span className="font-bold text-sm text-neutral-900">
-                      {formatINR(itemPrice * item.quantity)}
-                    </span>
-                    <p className="text-[11px] text-neutral-400">
-                      {formatINR(itemPrice)} each
-                    </p>
-                  </div>
-                </div>
+
+                  {/* Separate Free Gift Row at ₹0.00 when offer is unlocked */}
+                  {freeQty > 0 && (
+                    <div className="flex items-center gap-3.5 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
+                      <div className="w-14 h-14 rounded-lg bg-white border border-emerald-200/80 p-1 flex items-center justify-center overflow-hidden flex-shrink-0">
+                        <img
+                          src={productImage}
+                          alt={`${productName} (Free Gift)`}
+                          className="w-full h-full object-contain mix-blend-multiply"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-bold text-sm text-neutral-900 leading-snug line-clamp-1">
+                          {productName}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-2 mt-1">
+                          <span className="inline-flex items-center text-[10px] font-extrabold text-emerald-900 bg-[#bef264] px-2 py-0.5 rounded uppercase tracking-wider">
+                            FREE
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-full border border-neutral-300 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-neutral-600">
+                            <Lock className="w-3 h-3 text-neutral-400" />
+                            Quantity {freeQty}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-right flex-shrink-0">
+                        <p className="text-[11px] text-neutral-400 line-through">
+                          {formatINR(itemPrice * freeQty)}
+                        </p>
+                        <span className="font-extrabold text-sm text-[#065f46]">
+                          ₹0.00
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </div>
