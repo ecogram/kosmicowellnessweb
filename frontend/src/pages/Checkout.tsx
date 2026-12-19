@@ -22,7 +22,7 @@ import {
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 import { useCart } from '../hooks/useCart';
-import { useProducts } from '../hooks/useProducts';
+import { useProducts, useBuy2Get1Products } from '../hooks/useProducts';
 import { useVerifyPayment, useCreateRazorpayOrder, useSavedPaymentMethods, type SavedPaymentMethod } from '../hooks/usePayments';
 import { PaymentMethodsModal } from '../components/PaymentMethodsModal';
 import { useAuthStore } from '../store/useAuthStore';
@@ -53,6 +53,7 @@ export const Checkout: React.FC = () => {
   const navigate = useNavigate();
   const { data: cart, isLoading: isCartLoading } = useCart();
   const { data: productsData } = useProducts({ page: 1, limit: 10 });
+  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
   const liveProduct = productsData?.products?.find((p: any) => {
     const str = (p.name || p.title || p.slug || '').toLowerCase();
     return str.includes('monk') || str.includes('sweetener');
@@ -794,15 +795,24 @@ export const Checkout: React.FC = () => {
       const finalName = matchedApiProd?.name || it.product?.name || it.name || 'Sweet Monk (Monk Fruit Sweetener 10ml)';
       const finalImage = (matchedApiProd?.images && matchedApiProd.images[0]) || matchedApiProd?.image || it.image || it.product?.image || '';
 
+      const matchedOffer = buy2Get1Products.find(
+        (p: any) => p._id === finalProductId || p.id === finalProductId || p.slug === finalProductId
+      );
+      const isOfferItem = buy2Get1Products.length === 0 || Boolean(matchedOffer);
+      const offerBuyQty = matchedOffer?.buyQty || 2;
+      const qtyNum = Number(it.quantity) || 1;
+      const buy2Get1FreeApplied = Boolean(it.buy2Get1FreeApplied || (isOfferItem && qtyNum >= offerBuyQty));
+
       return {
         productId: finalProductId,
         product: finalProductId,
-        quantity: Number(it.quantity) || 1,
-        qty: Number(it.quantity) || 1,
+        quantity: qtyNum,
+        qty: qtyNum,
         price: finalPrice,
         variant: it.variant || 'Single Pack (10ml Bottle)',
         name: finalName,
         image: finalImage,
+        ...(buy2Get1FreeApplied ? { buy2Get1FreeApplied: true } : {}),
       };
     }).filter((it) => it.productId && it.productId.length > 0 && it.productId !== 'undefined');
 
@@ -1378,6 +1388,18 @@ export const Checkout: React.FC = () => {
               const productImage = (matchedApiProd?.images && matchedApiProd.images[0]) || matchedApiProd?.image || item.image || prod.image || '/assets/products/product-box.jpg';
               const variantName = item.variant || 'Single Pack (10ml Bottle)';
               const itemPrice = item.priceSnapshot || item.price || matchedApiProd?.price || prod.price || 499;
+              const matchedOfferProd = buy2Get1Products.find(
+                (p: any) => p._id === item.productId || p.id === item.productId || p.slug === item.productId || p._id === prod?._id
+              );
+              const isOfferEligible = buy2Get1Products.length === 0 || Boolean(matchedOfferProd);
+              const offerBuyQty = matchedOfferProd?.buyQty || 2;
+              const offerGetQty = matchedOfferProd?.getQty || 1;
+              const freeQty =
+                item.freeQty && item.freeQty > 0
+                  ? item.freeQty
+                  : (item.buy2Get1FreeApplied || (isOfferEligible && item.quantity >= offerBuyQty))
+                    ? Math.floor(item.quantity / offerBuyQty) * offerGetQty
+                    : 0;
 
               return (
                 <div key={idx} className="flex items-center gap-3.5 p-3 rounded-xl bg-neutral-50 border border-neutral-200/70">
@@ -1392,13 +1414,18 @@ export const Checkout: React.FC = () => {
                     <h3 className="font-bold text-sm text-neutral-900 leading-snug line-clamp-1">
                       {productName}
                     </h3>
-                    <div className="flex items-center gap-2 mt-1">
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
                       <span className="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
                         {variantName}
                       </span>
                       <span className="text-xs text-neutral-500 font-medium">
-                        Qty: {item.quantity}
+                        Qty: {item.quantity}{freeQty > 0 ? ` + ${freeQty} Free` : ''}
                       </span>
+                      {freeQty > 0 && (
+                        <span className="inline-flex items-center text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                          🎁 Buy {offerBuyQty} Get {offerGetQty} Free
+                        </span>
+                      )}
                     </div>
                   </div>
                   <div className="text-right flex-shrink-0">
