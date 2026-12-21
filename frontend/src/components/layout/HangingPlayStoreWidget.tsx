@@ -1,12 +1,28 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { PlayStoreModal } from '../ui/PlayStoreModal';
 import { Sparkles, X } from 'lucide-react';
+
+const HIDDEN_ROUTE_PREFIXES = [
+  '/shop',
+  '/products',
+  '/product',
+  '/cart',
+  '/checkout',
+  '/orders',
+  '/order-success',
+];
 
 export function HangingPlayStoreWidget() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+  const { pathname } = useLocation();
 
-  if (isDismissed) return null;
+  const isShopOrCheckoutRoute = HIDDEN_ROUTE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+
+  if (isDismissed || isShopOrCheckoutRoute) return null;
 
   const handleDismiss = (e: React.MouseEvent) => {
     e.stopPropagation();

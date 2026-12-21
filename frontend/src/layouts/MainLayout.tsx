@@ -12,6 +12,7 @@ import { BuyNowOtpModal } from '../components/auth/BuyNowOtpModal';
 
 export function MainLayout() {
   const { pathname } = useLocation();
+  const isCheckoutPage = pathname === '/checkout' || pathname.startsWith('/checkout/');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -33,17 +34,19 @@ export function MainLayout() {
         <main className="flex-grow">
           <Outlet />
         </main>
-        <Footer />
-        <div
-          className="relative z-10 flex flex-col items-end gap-4 px-4 py-6 sm:contents"
-          style={{
-            paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))',
-            paddingRight: 'max(1rem, env(safe-area-inset-right))',
-          }}
-        >
-          {/* <AiConsultantButton /> */}
-          <WhatsAppButton />
-        </div>
+        {!isCheckoutPage && <Footer />}
+        {!isCheckoutPage && (
+          <div
+            className="relative z-10 flex flex-col items-end gap-4 px-4 py-6 sm:contents"
+            style={{
+              paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))',
+              paddingRight: 'max(1rem, env(safe-area-inset-right))',
+            }}
+          >
+            {/* <AiConsultantButton /> */}
+            <WhatsAppButton />
+          </div>
+        )}
         <CartDrawer />
         <BuyNowOtpModal />
         {/* <LeadCapturePopup /> */}

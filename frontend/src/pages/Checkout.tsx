@@ -74,6 +74,7 @@ export const Checkout: React.FC = () => {
 
   // Selected payment mode: 'ONLINE' or 'COD'
   const [paymentMode, setPaymentMode] = useState<'ONLINE' | 'COD'>('ONLINE');
+  const [isAddressExpanded, setIsAddressExpanded] = useState(false);
   const [isPaymentProcessing, setIsPaymentProcessing] = useState(false);
   const [isCalculatingShipping, setIsCalculatingShipping] = useState(false);
   const [createdOrder, setCreatedOrder] = useState<any>(null);
@@ -1179,13 +1180,37 @@ export const Checkout: React.FC = () => {
                   </span>
                 )}
               </div>
-              <p className="text-neutral-600 text-xs leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
-                {selectedAddress.flatBuilding ? `${selectedAddress.flatBuilding}` : ''}
-                {selectedAddress.flatBuilding && selectedAddress.streetAddress ? ', ' : ''}
-                {selectedAddress.streetAddress ? `${selectedAddress.streetAddress}` : ''}
-                {(selectedAddress.flatBuilding || selectedAddress.streetAddress) ? ', ' : ''}
-                {selectedAddress.city}{selectedAddress.state ? `, ${selectedAddress.state}` : ''} - {selectedAddress.pincode}
-              </p>
+              {(() => {
+                const fullAddressText = [
+                  selectedAddress.flatBuilding,
+                  selectedAddress.streetAddress,
+                  `${selectedAddress.city}${selectedAddress.state ? `, ${selectedAddress.state}` : ''} - ${selectedAddress.pincode}`,
+                ]
+                  .filter(Boolean)
+                  .join(', ');
+                const canTruncate = fullAddressText.length > 42;
+
+                return (
+                  <div className="flex items-start justify-between gap-2">
+                    <p
+                      className={`text-neutral-600 text-xs leading-snug sm:leading-relaxed ${
+                        isAddressExpanded ? '' : 'line-clamp-1 sm:line-clamp-none'
+                      }`}
+                    >
+                      {fullAddressText}
+                    </p>
+                    {canTruncate && (
+                      <button
+                        type="button"
+                        onClick={() => setIsAddressExpanded((prev) => !prev)}
+                        className="sm:hidden text-[11px] font-bold text-[#0a7a40] hover:underline shrink-0 cursor-pointer"
+                      >
+                        {isAddressExpanded ? 'Less' : 'Read more'}
+                      </button>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* Incomplete Address Warning */}
               {(() => {
@@ -1251,21 +1276,21 @@ export const Checkout: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. Payment Mode Selector (Compact on Mobile, Full on Desktop) */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-3.5 sm:p-5 shadow-sm">
-          <h2 className="font-bold text-sm sm:text-base text-neutral-900 mb-2.5 sm:mb-3">Payment Mode</h2>
+        {/* 2. Payment Mode Selector (Ultra-Compact UPI/COD on Mobile, Full on Desktop) */}
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-2.5 sm:p-5 shadow-sm">
+          <h2 className="hidden sm:block font-bold text-base text-neutral-900 mb-3">Payment Mode</h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-1 gap-2 sm:gap-3">
-            {/* 1. Online Payment Card (Solid Emerald Green) */}
+            {/* 1. Online Payment / UPI Card (Solid Emerald Green) */}
             <div
               onClick={() => setPaymentMode('ONLINE')}
-              className={`relative p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-0 ${
+              className={`relative px-2.5 py-2 sm:p-4 rounded-xl sm:rounded-2xl transition-all cursor-pointer flex items-center justify-between gap-1.5 sm:gap-0 ${
                 paymentMode === 'ONLINE'
                   ? 'bg-[#0e7440] text-white shadow-md border-2 border-[#0e7440]'
                   : 'border-2 border-neutral-200 bg-white text-neutral-800 hover:border-neutral-300'
               }`}
             >
-              <div className="flex items-start sm:items-center gap-2 sm:gap-3.5">
+              <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
                 <div
                   className={`w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 ${
                     paymentMode === 'ONLINE' ? 'text-white bg-white/15 sm:bg-transparent' : 'bg-neutral-100 text-neutral-700'
@@ -1275,19 +1300,19 @@ export const Checkout: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <h3
-                    className={`font-bold text-xs sm:text-base leading-tight ${
+                    className={`font-extrabold text-sm sm:font-bold sm:text-base leading-tight tracking-wide sm:tracking-normal ${
                       paymentMode === 'ONLINE' ? 'text-white' : 'text-neutral-900'
                     }`}
                   >
-                    Online Payment
+                    <span className="sm:hidden">UPI</span>
+                    <span className="hidden sm:inline">Online Payment (UPI)</span>
                   </h3>
                   <p
-                    className={`text-[10px] sm:text-xs mt-0.5 leading-tight ${
+                    className={`hidden sm:block text-xs mt-0.5 leading-tight truncate ${
                       paymentMode === 'ONLINE' ? 'text-white/90' : 'text-neutral-500'
                     }`}
                   >
-                    <span className="sm:hidden">UPI, Cards, NetBanking</span>
-                    <span className="hidden sm:inline">Pay full amount securely via UPI, Cards, NetBanking</span>
+                    Pay full amount securely via UPI
                   </p>
                 </div>
               </div>
@@ -1301,22 +1326,22 @@ export const Checkout: React.FC = () => {
             </div>
 
             {/* 2. Cash on Delivery Card (Terracotta / Warm Brown) */}
-            <div className="relative pt-1 sm:pt-1.5">
-              {/* Floating Top-Right Green Badge */}
-              <div className="absolute -top-1.5 right-2 sm:right-4 z-10 bg-[#00a86b] text-white text-[9px] sm:text-[11px] font-bold px-2 sm:px-3 py-0.5 rounded-full shadow-sm whitespace-nowrap">
-                Pay ₹{deliveryFee + gst} now<span className="hidden sm:inline">. Rest on delivery</span>
+            <div className="relative pt-0 sm:pt-1.5">
+              {/* Floating Top-Right Green Badge (Desktop only; mobile shows advance inline on button) */}
+              <div className="hidden sm:block absolute -top-1.5 right-4 z-10 bg-[#00a86b] text-white text-[11px] font-bold px-3 py-0.5 rounded-full shadow-sm whitespace-nowrap">
+                Pay ₹{deliveryFee + gst} now. Rest on delivery
               </div>
 
               <div
                 onClick={() => setPaymentMode('COD')}
-                className={`relative h-full p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all cursor-pointer overflow-hidden flex flex-col justify-center ${
+                className={`relative h-full px-2.5 py-2 sm:p-4 rounded-xl sm:rounded-2xl transition-all cursor-pointer overflow-hidden flex flex-col justify-center ${
                   paymentMode === 'COD'
                     ? 'bg-[#965726] text-white shadow-md border-2 border-[#965726]'
                     : 'border-2 border-neutral-200 bg-white text-neutral-800 hover:border-neutral-300'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1.5">
-                  <div className="flex items-start sm:items-center gap-2 sm:gap-3.5 min-w-0">
+                  <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
                     <div
                       className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 ${
                         paymentMode === 'COD' ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-700'
@@ -1330,14 +1355,15 @@ export const Checkout: React.FC = () => {
                           paymentMode === 'COD' ? 'text-white' : 'text-neutral-900'
                         }`}
                       >
-                        Cash on Delivery
+                        <span className="sm:hidden">COD</span>
+                        <span className="hidden sm:inline">Cash on Delivery</span>
                       </h3>
                       <p
-                        className={`text-[10px] sm:text-xs mt-0.5 leading-tight ${
-                          paymentMode === 'COD' ? 'text-[#f3e8df]' : 'text-neutral-500'
+                        className={`text-[10px] sm:text-xs mt-0.5 leading-tight truncate ${
+                          paymentMode === 'COD' ? 'text-[#f3e8df] font-semibold sm:font-normal' : 'text-neutral-600 sm:text-neutral-500 font-semibold sm:font-normal'
                         }`}
                       >
-                        <span className="sm:hidden">₹{deliveryFee + gst} pay now</span>
+                        <span className="sm:hidden">Pay ₹{deliveryFee + gst} now</span>
                         <span className="hidden sm:inline">Delivery + GST amount non-refundable</span>
                       </p>
                     </div>
