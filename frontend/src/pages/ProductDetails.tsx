@@ -11,7 +11,6 @@ import { useBuyNowStore } from '../store/useBuyNowStore';
 import { ProductReviews } from '../components/reviews/ProductReviews';
 import type { BundleOption } from '../components/product/VisualBundles';
 // import { VisualBundles } from '../components/product/VisualBundles';
-import { PincodeEstimator } from '../components/product/PincodeEstimator';
 import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
 import { SEO } from '../components/SEO';
@@ -383,9 +382,6 @@ export function ProductDetails() {
                 setSelectedBundle(bundle);
               }}
             /> */}
-
-            {/* Delivery Pincode Checker Component */}
-            <PincodeEstimator />
 
             {(() => {
               const currentPid = product._id || product.id;
