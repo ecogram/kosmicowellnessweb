@@ -24,6 +24,8 @@ export interface Product {
   reviewsCount: number;
   badge?: string;
   stock?: number;
+  buy2Get1Free?: boolean;
+  offerBadge?: string | null;
 }
 
 interface ProductCardProps {
@@ -65,8 +67,8 @@ export function ProductCard({ product }: ProductCardProps) {
     (p: any) => String(p._id || p.id) === String(productId) || (p.slug && p.slug === product.slug)
   );
   const isBuy2Get1Eligible =
-    (product as any).buy2Get1Free === true ||
-    ((product as any).buy2Get1Free === undefined && offerVisible && Boolean(offerMatch));
+    product.buy2Get1Free === true ||
+    (product.buy2Get1Free === undefined && offerVisible && Boolean(offerMatch));
   const buyQty = typeof offerMatch?.buyQty === 'number' ? offerMatch.buyQty : 2;
   const getQty = typeof offerMatch?.getQty === 'number' ? offerMatch.getQty : 1;
 

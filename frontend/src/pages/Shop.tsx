@@ -7,6 +7,7 @@ import { Button } from '../components/ui/Button';
 import { X } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { SweetenerComparisonChart } from '../components/product/SweetenerComparisonChart';
+import { Buy2Get1Section } from '../components/product/Buy2Get1Section';
 
 const shopSchema = {
   '@type': 'CollectionPage',
@@ -84,6 +85,9 @@ export const Shop = () => {
         schema={shopSchema}
       />
       <Container>
+        <div className="mb-10">
+          <Buy2Get1Section />
+        </div>
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
           <h1 className="font-serif text-4xl font-bold text-primary">All Products</h1>
 
@@ -180,6 +184,9 @@ export const Shop = () => {
                     image: product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.jpg'),
                     rating: product.rating || 5,
                     reviewsCount: product.numReviews || product.reviewsCount || 128,
+                    stock: product.stock,
+                    buy2Get1Free: product.buy2Get1Free,
+                    offerBadge: product.offerBadge,
                   }}
                 />
               ))}

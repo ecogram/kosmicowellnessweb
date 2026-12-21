@@ -176,6 +176,8 @@ export const useCategories = () => {
 
 export interface Buy2Get1Response {
   offerVisible: boolean;
+  sectionTitle: string;
+  badgeText: string;
   products: any[];
 }
 
@@ -201,9 +203,11 @@ export const useBuy2Get1Products = () => {
         }));
 
         const offerVisible = Boolean(payload?.offerVisible ?? data?.offerVisible) && products.length > 0;
-        return { offerVisible, products };
+        const sectionTitle = payload?.sectionTitle ?? data?.sectionTitle ?? 'Buy 2 Get 1 Free';
+        const badgeText = payload?.badgeText ?? data?.badgeText ?? '2 Pe 1 Free';
+        return { offerVisible, sectionTitle, badgeText, products };
       } catch {
-        return { offerVisible: false, products: [] };
+        return { offerVisible: false, sectionTitle: 'Buy 2 Get 1 Free', badgeText: '2 Pe 1 Free', products: [] };
       }
     },
     staleTime: 5 * 60 * 1000,

@@ -42,6 +42,9 @@ export function ProductShowcase() {
                   image: product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.jpg'),
                   rating: product.rating || 5,
                   reviewsCount: product.numReviews || product.reviewsCount || 120,
+                  stock: product.stock,
+                  buy2Get1Free: product.buy2Get1Free,
+                  offerBadge: product.offerBadge,
                 }} 
               />
             ))}

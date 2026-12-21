@@ -4,6 +4,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import { api } from '../services/api';
 import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
+import { showOfferNotificationPopup } from '../utils/offerNotificationToast';
 
 export interface CartItem {
   _id: string;
@@ -27,6 +28,7 @@ export interface CartItem {
   buy2Get1FreeApplied?: boolean;
   offerSelected?: boolean;
   freeQty?: number;
+  freeQuantity?: number;
   isOfferEligible?: boolean;
   offerStatus?: string;
 }
@@ -36,7 +38,16 @@ export interface OfferNotification {
   title?: string;
   message?: string;
   badge?: string;
+  productId?: string;
   [key: string]: any;
+}
+
+export interface CartSummary {
+  totalPaidItems: number;
+  totalFreeItems: number;
+  totalDeliverableItems: number;
+  subtotal: number;
+  estimatedSavings: number;
 }
 
 export interface CartData {
@@ -46,6 +57,7 @@ export interface CartData {
   offerMessage?: string;
   offerVisible?: boolean;
   offerNotification?: OfferNotification | null;
+  summary?: CartSummary;
 }
 
 const LOCAL_CART_KEY = 'kosmico_cart_v1';
@@ -71,7 +83,24 @@ export const saveLocalCart = (cart: CartData) => {
 
 export const calculateTotals = (items: CartItem[]): CartData => {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  return { items, subtotal, total: subtotal };
+  const totalPaidItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const totalFreeItems = items.reduce((sum, item) => sum + (item.freeQuantity ?? item.freeQty ?? 0), 0);
+  const estimatedSavings = items.reduce(
+    (sum, item) => sum + item.price * (item.freeQuantity ?? item.freeQty ?? 0),
+    0
+  );
+  return {
+    items,
+    subtotal,
+    total: subtotal,
+    summary: {
+      totalPaidItems,
+      totalFreeItems,
+      totalDeliverableItems: totalPaidItems + totalFreeItems,
+      subtotal,
+      estimatedSavings,
+    },
+  };
 };
 
 // Normalize raw server cart payload into standard CartData structure
@@ -122,7 +151,12 @@ export const extractCartData = (payload: any): CartData => {
         stock: typeof p.stock === 'number' ? p.stock : it.stock,
         buy2Get1FreeApplied: Boolean(it.buy2Get1FreeApplied || it.offerApplied || it.offerStatus === 'APPLIED'),
         offerSelected: Boolean(it.offerSelected ?? it.selected ?? it.buy2Get1FreeApplied),
-        freeQty: typeof it.freeQty === 'number' ? it.freeQty : (it.buy2Get1FreeApplied ? 1 : 0),
+        freeQty: typeof it.freeQuantity === 'number'
+          ? it.freeQuantity
+          : (typeof it.freeQty === 'number' ? it.freeQty : (it.buy2Get1FreeApplied || it.offerStatus === 'APPLIED' ? 1 : 0)),
+        freeQuantity: typeof it.freeQuantity === 'number'
+          ? it.freeQuantity
+          : (typeof it.freeQty === 'number' ? it.freeQty : (it.buy2Get1FreeApplied || it.offerStatus === 'APPLIED' ? 1 : 0)),
         isOfferEligible: Boolean(it.isOfferEligible ?? p.isBuy2Get1Free ?? p.buy2Get1Free ?? p.hasBuy2Get1Offer),
         offerStatus: it.offerStatus,
       } as CartItem;
@@ -131,9 +165,23 @@ export const extractCartData = (payload: any): CartData => {
 
   const offerVisible = Boolean(rawCart?.offerVisible ?? payload?.offerVisible ?? payload?.data?.offerVisible);
   const offerNotification = rawCart?.offerNotification ?? payload?.offerNotification ?? payload?.data?.offerNotification ?? null;
+  const rawSummary = rawCart?.summary ?? payload?.summary ?? payload?.data?.summary;
+  const computed = calculateTotals(items);
+  const summary: CartSummary = rawSummary
+    ? {
+        totalPaidItems: typeof rawSummary.totalPaidItems === 'number' ? rawSummary.totalPaidItems : (computed.summary?.totalPaidItems ?? 0),
+        totalFreeItems: typeof rawSummary.totalFreeItems === 'number' ? rawSummary.totalFreeItems : (computed.summary?.totalFreeItems ?? 0),
+        totalDeliverableItems: typeof rawSummary.totalDeliverableItems === 'number' ? rawSummary.totalDeliverableItems : (computed.summary?.totalDeliverableItems ?? 0),
+        subtotal: typeof rawSummary.subtotal === 'number' ? rawSummary.subtotal : computed.subtotal,
+        estimatedSavings: typeof rawSummary.estimatedSavings === 'number' ? rawSummary.estimatedSavings : (computed.summary?.estimatedSavings ?? 0),
+      }
+    : computed.summary!;
 
   return {
-    ...calculateTotals(items),
+    ...computed,
+    subtotal: summary.subtotal,
+    total: summary.subtotal,
+    summary,
     offerVisible,
     offerNotification,
   };
@@ -304,19 +352,27 @@ export const useAddToCart = () => {
     onSuccess: (updatedCart, variables) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
+      if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
+        const targetProductId = updatedCart.offerNotification.productId || variables.productId;
+        showOfferNotificationPopup(updatedCart.offerNotification, async () => {
+          try {
+            const res = await api.post('/cart/select-offer', {
+              productId: targetProductId,
+              selected: true,
+            });
+            const nextCart = extractCartData(res.data);
+            saveLocalCart(nextCart);
+            queryClient.setQueryData(['cart'], nextCart);
+            queryClient.invalidateQueries({ queryKey: ['cart'] });
+            toast.success('2 Pe 1 Free applied!');
+          } catch (err: any) {
+            toast.error(err?.response?.data?.message || 'Failed to apply offer');
+          }
+        });
+      } else if (!variables?.skipDrawer) {
+        toast.success('Added to cart');
+      }
       if (!variables?.skipDrawer) {
-        if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
-          const notifText =
-            updatedCart.offerNotification.message ||
-            updatedCart.offerNotification.title ||
-            updatedCart.offerMessage ||
-            '2 Pe 1 Free Offer Unlocked!';
-          toast.success(notifText);
-        } else if (updatedCart?.offerVisible && updatedCart?.offerMessage && updatedCart.offerMessage.toLowerCase().includes('free')) {
-          toast.success(updatedCart.offerMessage);
-        } else {
-          toast.success('Added to cart');
-        }
         openDrawer();
       }
     },
@@ -405,9 +461,27 @@ export const useUpdateCartItem = () => {
       saveLocalCart(updatedCart);
       return updatedCart;
     },
-    onSuccess: (updatedCart) => {
+    onSuccess: (updatedCart, variables) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
+      if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
+        const targetProductId = updatedCart.offerNotification.productId || variables.productId;
+        showOfferNotificationPopup(updatedCart.offerNotification, async () => {
+          try {
+            const res = await api.post('/cart/select-offer', {
+              productId: targetProductId,
+              selected: true,
+            });
+            const nextCart = extractCartData(res.data);
+            saveLocalCart(nextCart);
+            queryClient.setQueryData(['cart'], nextCart);
+            queryClient.invalidateQueries({ queryKey: ['cart'] });
+            toast.success('2 Pe 1 Free applied!');
+          } catch (err: any) {
+            toast.error(err?.response?.data?.message || 'Failed to apply offer');
+          }
+        });
+      }
     },
     onError: (err: any) => {
       const msg = err?.response?.data?.message || err?.message || 'Could not update quantity';
@@ -456,9 +530,27 @@ export const useRemoveCartItem = () => {
       saveLocalCart(updatedCart);
       return updatedCart;
     },
-    onSuccess: (updatedCart) => {
+    onSuccess: (updatedCart, variables) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
+      if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
+        const targetProductId = updatedCart.offerNotification.productId || variables.productId;
+        showOfferNotificationPopup(updatedCart.offerNotification, async () => {
+          try {
+            const res = await api.post('/cart/select-offer', {
+              productId: targetProductId,
+              selected: true,
+            });
+            const nextCart = extractCartData(res.data);
+            saveLocalCart(nextCart);
+            queryClient.setQueryData(['cart'], nextCart);
+            queryClient.invalidateQueries({ queryKey: ['cart'] });
+            toast.success('2 Pe 1 Free applied!');
+          } catch (err: any) {
+            toast.error(err?.response?.data?.message || 'Failed to apply offer');
+          }
+        });
+      }
     },
   });
 };
@@ -500,17 +592,26 @@ export const useSelectCartOffer = () => {
     mutationFn: async ({
       productId,
       selected = true,
-      autoAddToTwo = true,
+      autoAddToTwo = false,
+      productMeta,
     }: {
       productId: string;
       selected?: boolean;
       autoAddToTwo?: boolean;
+      productMeta?: {
+        name?: string;
+        price?: number;
+        image?: string;
+        images?: string[];
+        slug?: string;
+        stock?: number;
+      };
     }) => {
       if (isAuthenticated) {
         const res = await api.post('/cart/select-offer', {
           productId,
           selected,
-          autoAddToTwo,
+          ...(autoAddToTwo ? { autoAddToTwo: true } : {}),
         });
         const serverCart = extractCartData(res.data);
         const msg = res.data?.notification?.message || res.data?.message;
@@ -523,17 +624,53 @@ export const useSelectCartOffer = () => {
 
       // Guest LocalStorage fallback
       const currentCart = getLocalCart();
-      const updatedItems = currentCart.items.map((item) => {
+      const exists = currentCart.items.some((item) => item.productId === productId);
+      let updatedItems = currentCart.items.map((item) => {
         if (item.productId !== productId) return item;
         const nextQty = selected && autoAddToTwo ? Math.max(2, item.quantity) : item.quantity;
+        const isApplied = selected && nextQty >= 2;
         return {
           ...item,
           quantity: nextQty,
           offerSelected: selected,
-          buy2Get1FreeApplied: selected && nextQty >= 2,
-          freeQty: selected && nextQty >= 2 ? 1 : 0,
+          buy2Get1FreeApplied: isApplied,
+          freeQty: isApplied ? 1 : 0,
+          freeQuantity: isApplied ? 1 : 0,
+          offerStatus: isApplied ? 'APPLIED' : (nextQty >= 2 ? 'ELIGIBLE_NOT_SELECTED' : 'ADD_ONE_MORE'),
         };
       });
+
+      if (!exists && selected && autoAddToTwo && productMeta) {
+        const price = productMeta.price ?? 0;
+        updatedItems = [
+          {
+            _id: `cart-item-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
+            productId,
+            product: {
+              _id: productId,
+              id: productId,
+              name: productMeta.name || 'Kosmico Wellness Product',
+              title: productMeta.name || 'Kosmico Wellness Product',
+              price,
+              image: productMeta.image ?? productMeta.images?.[0],
+              images: productMeta.images ?? (productMeta.image ? [productMeta.image] : []),
+              slug: productMeta.slug || productId,
+              stock: productMeta.stock,
+            },
+            quantity: 2,
+            price,
+            priceSnapshot: price,
+            stock: productMeta.stock,
+            offerSelected: true,
+            buy2Get1FreeApplied: true,
+            freeQty: 1,
+            freeQuantity: 1,
+            isOfferEligible: true,
+            offerStatus: 'APPLIED',
+          },
+          ...updatedItems,
+        ];
+      }
 
       const updatedCart = calculateTotals(updatedItems);
       updatedCart.offerMessage = selected

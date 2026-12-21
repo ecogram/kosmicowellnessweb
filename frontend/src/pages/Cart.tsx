@@ -39,7 +39,11 @@ export const Cart = () => {
     );
   }
 
-  const subtotal = cart.items.reduce((acc: number, item: any) => acc + (item.priceSnapshot * item.quantity), 0);
+  const subtotal = cart.summary?.subtotal ?? cart.items.reduce((acc: number, item: any) => acc + (item.priceSnapshot * item.quantity), 0);
+  const totalPaidItems = cart.summary?.totalPaidItems ?? cart.items.reduce((acc: number, item: any) => acc + item.quantity, 0);
+  const totalFreeItems = cart.summary?.totalFreeItems ?? cart.items.reduce((acc: number, item: any) => acc + (item.freeQuantity ?? item.freeQty ?? 0), 0);
+  const totalDeliverableItems = cart.summary?.totalDeliverableItems ?? (totalPaidItems + totalFreeItems);
+  const estimatedSavings = cart.summary?.estimatedSavings ?? 0;
 
   return (
     <div className="bg-background min-h-screen py-12">
@@ -102,21 +106,46 @@ export const Cart = () => {
                               item.isOfferEligible ||
                               buy2Get1Products.some((p: any) => (p._id || p.id) === productId)
                             );
-                            const isOfferApplied = Boolean(
-                              item.buy2Get1FreeApplied || item.offerStatus === 'APPLIED' || (isEligible && item.quantity >= 2)
-                            );
                             const freeQty =
-                              typeof item.freeQty === 'number' && item.freeQty > 0
-                                ? item.freeQty
-                                : isOfferApplied
-                                  ? Math.floor(item.quantity / 2)
-                                  : 0;
+                              typeof item.freeQuantity === 'number'
+                                ? item.freeQuantity
+                                : (typeof item.freeQty === 'number' ? item.freeQty : 0);
+                            const isOfferApplied =
+                              item.offerStatus === 'APPLIED' ||
+                              Boolean(item.buy2Get1FreeApplied) ||
+                              (!item.offerStatus && isEligible && item.quantity >= 2);
 
-                            if (isOfferApplied && freeQty > 0) {
+                            if (item.offerStatus === 'ADD_ONE_MORE') {
                               return (
-                                <div className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold border border-emerald-200">
-                                  <Gift className="w-3.5 h-3.5 text-emerald-700" />
-                                  <span>2 Pe 1 Free (+{freeQty} FREE)</span>
+                                <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-semibold border border-amber-200">
+                                  <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                                  <span>Add 1 more to unlock Buy 2 Get 1 Free!</span>
+                                </div>
+                              );
+                            }
+
+                            if (isOfferApplied) {
+                              const displayFreeQty = freeQty > 0 ? freeQty : Math.floor(item.quantity / 2);
+                              return (
+                                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold border border-emerald-200">
+                                    <Gift className="w-3.5 h-3.5 text-emerald-700" />
+                                    <span>+{displayFreeQty} FREE</span>
+                                  </span>
+                                  <button
+                                    type="button"
+                                    disabled={selectCartOffer.isPending}
+                                    onClick={() =>
+                                      selectCartOffer.mutate({
+                                        productId,
+                                        selected: false,
+                                        autoAddToTwo: false,
+                                      })
+                                    }
+                                    className="text-xs font-semibold text-neutral-500 hover:text-red-600 underline transition-colors cursor-pointer"
+                                  >
+                                    Remove Offer
+                                  </button>
                                 </div>
                               );
                             }
@@ -133,7 +162,7 @@ export const Cart = () => {
                                     selectCartOffer.mutate({
                                       productId,
                                       selected: true,
-                                      autoAddToTwo: true,
+                                      autoAddToTwo: item.quantity < 2,
                                     })
                                   }
                                   className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold border border-amber-200 transition-colors cursor-pointer"
@@ -237,11 +266,31 @@ export const Cart = () => {
             <div className="bg-surface rounded-2xl border border-border p-8 sticky top-24 shadow-sm">
               <h2 className="font-serif text-2xl font-bold mb-6">Order Summary</h2>
               
-              <div className="space-y-4 mb-6 text-text-main">
+              <div className="space-y-3 mb-6 text-text-main text-sm">
                 <div className="flex justify-between">
+                  <span>Paid Items</span>
+                  <span className="font-medium">{totalPaidItems}</span>
+                </div>
+                {totalFreeItems > 0 && (
+                  <div className="flex justify-between text-emerald-700 font-semibold">
+                    <span>Free Items (2 Pe 1 Free)</span>
+                    <span>+{totalFreeItems} FREE</span>
+                  </div>
+                )}
+                <div className="flex justify-between">
+                  <span>Total Deliverable Items</span>
+                  <span className="font-medium">{totalDeliverableItems}</span>
+                </div>
+                <div className="flex justify-between pt-2 border-t border-border/60">
                   <span>Subtotal</span>
                   <span className="font-medium">{formatINR(subtotal)}</span>
                 </div>
+                {estimatedSavings > 0 && (
+                  <div className="flex justify-between text-emerald-700 font-bold">
+                    <span>Estimated Savings</span>
+                    <span>-{formatINR(estimatedSavings)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span>Shipping</span>
                   <span className="text-sm text-text-muted">Calculated at checkout</span>

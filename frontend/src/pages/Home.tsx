@@ -8,6 +8,7 @@ const DishesAutoScrollSection = lazy(() => import('../features/home/DishesAutoSc
 const SmartCareSuite = lazy(() => import('../features/home/SmartCareSuite').then(m => ({ default: m.SmartCareSuite })));
 const AppDownloadSection = lazy(() => import('../features/home/AppDownloadSection').then(m => ({ default: m.AppDownloadSection })));
 const ProductShowcase = lazy(() => import('../features/home/ProductShowcase').then(m => ({ default: m.ProductShowcase })));
+const Buy2Get1Section = lazy(() => import('../components/product/Buy2Get1Section').then(m => ({ default: m.Buy2Get1Section })));
 const MithaiSection = lazy(() => import('../features/home/MithaiSection').then(m => ({ default: m.MithaiSection })));
 const Benefits = lazy(() => import('../features/home/Benefits').then(m => ({ default: m.Benefits })));
 const BrandStory = lazy(() => import('../features/home/BrandStory').then(m => ({ default: m.BrandStory })));
@@ -99,6 +100,7 @@ export function Home() {
       <Suspense fallback={<div className="min-h-[200px]" />}>
         <DishesAutoScrollSection />
         <SmartCareSuite />
+        <Buy2Get1Section />
         <ProductShowcase />
         <MithaiSection />
         <AppDownloadSection />

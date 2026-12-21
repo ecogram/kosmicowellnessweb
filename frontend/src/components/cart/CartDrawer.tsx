@@ -221,21 +221,46 @@ export function CartDrawer() {
                           item.isOfferEligible ||
                           buy2Get1Products.some((p: any) => (p._id || p.id) === itemProductId)
                         );
-                        const isOfferApplied = Boolean(
-                          item.buy2Get1FreeApplied || item.offerStatus === 'APPLIED' || (isEligible && item.quantity >= 2)
-                        );
                         const freeQty =
-                          typeof item.freeQty === 'number' && item.freeQty > 0
-                            ? item.freeQty
-                            : isOfferApplied
-                              ? Math.floor(item.quantity / 2)
-                              : 0;
+                          typeof item.freeQuantity === 'number'
+                            ? item.freeQuantity
+                            : (typeof item.freeQty === 'number' ? item.freeQty : 0);
+                        const isOfferApplied =
+                          item.offerStatus === 'APPLIED' ||
+                          Boolean(item.buy2Get1FreeApplied) ||
+                          (!item.offerStatus && isEligible && item.quantity >= 2);
 
-                        if (isOfferApplied && freeQty > 0) {
+                        if (item.offerStatus === 'ADD_ONE_MORE') {
                           return (
-                            <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[10px] font-extrabold border border-emerald-200">
-                              <Gift className="w-3 h-3 text-emerald-700" />
-                              <span>2 Pe 1 Free (+{freeQty} FREE)</span>
+                            <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 text-[10px] font-semibold border border-amber-200">
+                              <Sparkles className="w-3 h-3 text-amber-600 shrink-0" />
+                              <span>Add 1 more to unlock Buy 2 Get 1 Free!</span>
+                            </div>
+                          );
+                        }
+
+                        if (isOfferApplied) {
+                          const displayFreeQty = freeQty > 0 ? freeQty : Math.floor(item.quantity / 2);
+                          return (
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[10px] font-extrabold border border-emerald-200">
+                                <Gift className="w-3 h-3 text-emerald-700" />
+                                <span>+{displayFreeQty} FREE</span>
+                              </span>
+                              <button
+                                type="button"
+                                disabled={selectCartOffer.isPending}
+                                onClick={() =>
+                                  selectCartOffer.mutate({
+                                    productId: itemProductId,
+                                    selected: false,
+                                    autoAddToTwo: false,
+                                  })
+                                }
+                                className="text-[10px] font-semibold text-neutral-500 hover:text-red-600 underline transition-colors cursor-pointer"
+                              >
+                                Remove Offer
+                              </button>
                             </div>
                           );
                         }
@@ -252,7 +277,7 @@ export function CartDrawer() {
                                 selectCartOffer.mutate({
                                   productId: itemProductId,
                                   selected: true,
-                                  autoAddToTwo: true,
+                                  autoAddToTwo: item.quantity < 2,
                                 })
                               }
                               className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold border border-amber-200 transition-colors cursor-pointer"
