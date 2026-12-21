@@ -288,39 +288,17 @@ export function ProductCard({ product }: ProductCardProps) {
         </Link>
 
         {isBuy2Get1Eligible && !isOutOfStock && (
-          <div className="mb-2.5 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
-            <span className="bogo-badge inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-900">
-              <Gift className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-              {cartQty >= buyQty
-                ? `${(product as any).offerBadge || '2 Pe 1 Free'} (+${Math.floor(cartQty / buyQty) * getQty} Free)`
-                : ((product as any).offerBadge || '2 Pe 1 Free')}
+          <div className="mb-2.5 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300">
+            <span className="bogo-badge inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-900 whitespace-nowrap">
+              <Gift className="w-3.5 h-3.5 text-emerald-800 shrink-0" />
+              {(() => {
+                const rawBadge = (product as any).offerBadge;
+                const badgeText = !rawBadge || rawBadge === '2 Pe 1 Free' ? 'Buy 2 Get 1 Free' : rawBadge;
+                return cartQty >= buyQty
+                  ? `${badgeText} (+${Math.floor(cartQty / buyQty) * getQty} Free)`
+                  : badgeText;
+              })()}
             </span>
-            {cartQty < buyQty && (
-              <button
-                type="button"
-                disabled={isCartMutating || stock < buyQty}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  if (stock < buyQty) {
-                    showStockToast(stock);
-                    return;
-                  }
-                  const qtyNeeded = Math.max(1, buyQty - cartQty);
-                  addToCartMutation.mutate({
-                    productId,
-                    quantity: qtyNeeded,
-                    name: product.name,
-                    price: product.price,
-                    image: product.image,
-                    stock,
-                  });
-                }}
-                className="px-2 py-0.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-[10px] font-bold transition-colors cursor-pointer shrink-0 disabled:opacity-50"
-              >
-                Add {buyQty} + {getQty} Free
-              </button>
-            )}
           </div>
         )}
 

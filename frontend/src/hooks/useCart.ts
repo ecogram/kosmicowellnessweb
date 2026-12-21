@@ -4,7 +4,6 @@ import { useAuthStore } from '../store/useAuthStore';
 import { api } from '../services/api';
 import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
-import { showOfferNotificationPopup } from '../utils/offerNotificationToast';
 
 export interface CartItem {
   _id: string;
@@ -352,27 +351,8 @@ export const useAddToCart = () => {
     onSuccess: (updatedCart, variables) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
-      if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
-        const targetProductId = updatedCart.offerNotification.productId || variables.productId;
-        showOfferNotificationPopup(updatedCart.offerNotification, async () => {
-          try {
-            const res = await api.post('/cart/select-offer', {
-              productId: targetProductId,
-              selected: true,
-            });
-            const nextCart = extractCartData(res.data);
-            saveLocalCart(nextCart);
-            queryClient.setQueryData(['cart'], nextCart);
-            queryClient.invalidateQueries({ queryKey: ['cart'] });
-            toast.success('2 Pe 1 Free applied!');
-          } catch (err: any) {
-            toast.error(err?.response?.data?.message || 'Failed to apply offer');
-          }
-        });
-      } else if (!variables?.skipDrawer) {
-        toast.success('Added to cart');
-      }
       if (!variables?.skipDrawer) {
+        toast.success('Added to cart');
         openDrawer();
       }
     },
@@ -461,27 +441,9 @@ export const useUpdateCartItem = () => {
       saveLocalCart(updatedCart);
       return updatedCart;
     },
-    onSuccess: (updatedCart, variables) => {
+    onSuccess: (updatedCart) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
-      if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
-        const targetProductId = updatedCart.offerNotification.productId || variables.productId;
-        showOfferNotificationPopup(updatedCart.offerNotification, async () => {
-          try {
-            const res = await api.post('/cart/select-offer', {
-              productId: targetProductId,
-              selected: true,
-            });
-            const nextCart = extractCartData(res.data);
-            saveLocalCart(nextCart);
-            queryClient.setQueryData(['cart'], nextCart);
-            queryClient.invalidateQueries({ queryKey: ['cart'] });
-            toast.success('2 Pe 1 Free applied!');
-          } catch (err: any) {
-            toast.error(err?.response?.data?.message || 'Failed to apply offer');
-          }
-        });
-      }
     },
     onError: (err: any) => {
       const msg = err?.response?.data?.message || err?.message || 'Could not update quantity';
@@ -530,27 +492,9 @@ export const useRemoveCartItem = () => {
       saveLocalCart(updatedCart);
       return updatedCart;
     },
-    onSuccess: (updatedCart, variables) => {
+    onSuccess: (updatedCart) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
-      if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
-        const targetProductId = updatedCart.offerNotification.productId || variables.productId;
-        showOfferNotificationPopup(updatedCart.offerNotification, async () => {
-          try {
-            const res = await api.post('/cart/select-offer', {
-              productId: targetProductId,
-              selected: true,
-            });
-            const nextCart = extractCartData(res.data);
-            saveLocalCart(nextCart);
-            queryClient.setQueryData(['cart'], nextCart);
-            queryClient.invalidateQueries({ queryKey: ['cart'] });
-            toast.success('2 Pe 1 Free applied!');
-          } catch (err: any) {
-            toast.error(err?.response?.data?.message || 'Failed to apply offer');
-          }
-        });
-      }
     },
   });
 };
