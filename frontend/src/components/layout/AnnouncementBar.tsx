@@ -2,8 +2,11 @@ import { Link } from 'react-router-dom';
 import { useBuy2Get1Products } from '../../hooks/useProducts';
 
 export function AnnouncementBar() {
-  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
+  const { data: bogoData } = useBuy2Get1Products();
 
+  const offerVisible = Boolean(bogoData?.offerVisible);
+  const buy2Get1Products = bogoData?.products ?? [];
+  const showBogoOffer = offerVisible && buy2Get1Products.length > 0;
   const firstOfferProduct = buy2Get1Products[0];
   const buyQty = firstOfferProduct?.buyQty || 2;
   const getQty = firstOfferProduct?.getQty || 1;
@@ -16,13 +19,17 @@ export function AnnouncementBar() {
             🌱 100% Natural Zero-Calorie Sweet Monk Sweetener
           </span>
           <span className="text-emerald-400/70 select-none">•</span>
-          <Link
-            to="/shop"
-            className="text-amber-300 hover:text-amber-200 font-bold px-6 whitespace-nowrap transition-colors"
-          >
-            🎁 Special Offer: Buy {buyQty} Get {getQty} Free — Shop Now →
-          </Link>
-          <span className="text-emerald-400/70 select-none">•</span>
+          {showBogoOffer && (
+            <>
+              <Link
+                to="/shop"
+                className="text-amber-300 hover:text-amber-200 font-bold px-6 whitespace-nowrap transition-colors"
+              >
+                🎁 Special Offer: Buy {buyQty} Get {getQty} Free — Shop Now →
+              </Link>
+              <span className="text-emerald-400/70 select-none">•</span>
+            </>
+          )}
         </div>
       ))}
     </div>

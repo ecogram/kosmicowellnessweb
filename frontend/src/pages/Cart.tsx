@@ -14,7 +14,9 @@ import { CartSkeleton } from '../components/skeletons/CartSkeleton';
 export const Cart = () => {
   const navigate = useNavigate();
   const { data: cart, isLoading } = useCart();
-  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
+  const { data: bogoData } = useBuy2Get1Products();
+  const cartOfferVisible = Boolean(cart?.offerVisible);
+  const buy2Get1Products = bogoData?.products ?? [];
   const accessToken = useAuthStore((state) => state.accessToken);
   const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const updateMutation = useUpdateCartItem();
@@ -47,6 +49,15 @@ export const Cart = () => {
       />
       <Container>
         <h1 className="font-serif text-4xl font-bold text-primary mb-8">Your Cart</h1>
+
+        {cartOfferVisible && cart?.offerNotification?.show && (
+          <div className="mb-6 flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 shadow-xs">
+            <Gift className="w-5 h-5 text-emerald-700 shrink-0" />
+            <div className="text-sm font-semibold">
+              {cart.offerNotification.message || cart.offerNotification.title || '2 Pe 1 Free Offer Unlocked!'}
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-col lg:flex-row gap-12">
           <div className="w-full lg:w-2/3">
@@ -85,13 +96,14 @@ export const Cart = () => {
                           {item.variant && <div className="text-xs sm:text-sm text-text-main mt-0.5 sm:mt-1">Size: {item.variant}</div>}
                           <div className="text-xs sm:text-sm text-text-muted mt-0.5 sm:mt-1 font-semibold">{formatINR(item.priceSnapshot)}</div>
                           {(() => {
+                            if (!cartOfferVisible) return null;
+
                             const isEligible = Boolean(
                               item.isOfferEligible ||
-                              buy2Get1Products.some((p: any) => (p._id || p.id) === productId) ||
-                              buy2Get1Products.length === 0
+                              buy2Get1Products.some((p: any) => (p._id || p.id) === productId)
                             );
                             const isOfferApplied = Boolean(
-                              item.buy2Get1FreeApplied || (isEligible && item.quantity >= 2)
+                              item.buy2Get1FreeApplied || item.offerStatus === 'APPLIED' || (isEligible && item.quantity >= 2)
                             );
                             const freeQty =
                               typeof item.freeQty === 'number' && item.freeQty > 0
@@ -104,12 +116,15 @@ export const Cart = () => {
                               return (
                                 <div className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold border border-emerald-200">
                                   <Gift className="w-3.5 h-3.5 text-emerald-700" />
-                                  <span>Buy 2 Get 1 Free (+{freeQty} FREE)</span>
+                                  <span>2 Pe 1 Free (+{freeQty} FREE)</span>
                                 </div>
                               );
                             }
 
-                            if (isEligible && item.quantity === 1) {
+                            if (
+                              item.offerStatus === 'ELIGIBLE_NOT_SELECTED' ||
+                              (!item.offerStatus && isEligible && item.quantity === 1)
+                            ) {
                               return (
                                 <button
                                   type="button"
@@ -124,7 +139,7 @@ export const Cart = () => {
                                   className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold border border-amber-200 transition-colors cursor-pointer"
                                 >
                                   <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                                  <span>Apply Buy 2 Get 1 Free (Add 1 more)</span>
+                                  <span>Apply 2 Pe 1 Free</span>
                                 </button>
                               );
                             }

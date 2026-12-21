@@ -60,7 +60,9 @@ export const Checkout: React.FC = () => {
   const updateCartItem = useUpdateCartItem();
   const removeCartItem = useRemoveCartItem();
   const { data: productsData } = useProducts({ page: 1, limit: 10 });
-  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
+  const { data: bogoData } = useBuy2Get1Products();
+  const offerVisible = Boolean(bogoData?.offerVisible);
+  const buy2Get1Products = bogoData?.products ?? [];
   const liveProduct = productsData?.products?.find((p: any) => {
     const str = (p.name || p.title || p.slug || '').toLowerCase();
     return str.includes('monk') || str.includes('sweetener');
@@ -293,7 +295,7 @@ export const Checkout: React.FC = () => {
       const matchedOfferProd = buy2Get1Products.find(
         (p: any) => p._id === item.productId || p.id === item.productId || p.slug === item.productId || p._id === prod?._id
       );
-      const isOfferEligible = buy2Get1Products.length === 0 || Boolean(matchedOfferProd);
+      const isOfferEligible = offerVisible && buy2Get1Products.length > 0 && Boolean(matchedOfferProd);
       const offerBuyQty = matchedOfferProd?.buyQty || activeBuyQty;
       const offerGetQty = matchedOfferProd?.getQty || activeGetQty;
       const qty = Number(item.quantity) || 1;
@@ -846,7 +848,7 @@ export const Checkout: React.FC = () => {
       const matchedOffer = buy2Get1Products.find(
         (p: any) => p._id === finalProductId || p.id === finalProductId || p.slug === finalProductId
       );
-      const isOfferItem = buy2Get1Products.length === 0 || Boolean(matchedOffer);
+      const isOfferItem = offerVisible && buy2Get1Products.length > 0 && Boolean(matchedOffer);
       const offerBuyQty = matchedOffer?.buyQty || 2;
       const qtyNum = Number(it.quantity) || 1;
       const buy2Get1FreeApplied = Boolean(it.buy2Get1FreeApplied || (isOfferItem && qtyNum >= offerBuyQty));
@@ -1121,26 +1123,30 @@ export const Checkout: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#f6f9f6] min-h-screen pb-32 pt-4 md:py-8 font-sans">
+    <div className="bg-[#f6f9f6] min-h-screen pb-28 lg:pb-12 pt-4 md:py-8 font-sans">
       <SEO
         title="Secure Checkout | Kosmico Wellness"
         noindex={true}
       />
-      <Container className="max-w-xl mx-auto px-4">
+      <Container className="max-w-xl lg:max-w-5xl mx-auto px-4">
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-4 lg:mb-6">
           <button
             onClick={() => navigate(-1)}
             className="w-10 h-10 rounded-full flex items-center justify-center text-neutral-700 hover:bg-neutral-200 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="font-serif font-bold text-xl text-neutral-900">Checkout</h1>
+          <h1 className="font-serif font-bold text-xl lg:text-2xl text-neutral-900">Checkout</h1>
           <div className="w-10" />
         </div>
 
+        {/* Single-Page 2-Column Checkout Grid (1-col on Mobile, 2-col on Desktop) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+          {/* Left Column: Shipping, Payment Mode & Coupon */}
+          <div className="lg:col-span-7 space-y-4">
         {/* 1. Shipping Address Card */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 mb-4 shadow-sm">
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-bold text-base text-neutral-900">Shipping Address</h2>
             <button
@@ -1236,9 +1242,8 @@ export const Checkout: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. Payment Mode Selector (Exact App Design) */}
         {/* 2. Payment Mode Selector (Exact Screenshot Design) */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 mb-4 shadow-sm">
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-sm">
           <h2 className="font-bold text-base text-neutral-900 mb-3">Payment Mode</h2>
 
           <div className="space-y-3">
@@ -1389,7 +1394,7 @@ export const Checkout: React.FC = () => {
         </div> */}
 
         {/* 4. Apply Coupon Card */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 mb-4 shadow-sm">
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-bold text-base text-neutral-900">Apply Coupon</h2>
             <button
@@ -1420,8 +1425,12 @@ export const Checkout: React.FC = () => {
           </div>
         </div>
 
+          </div>
+
+          {/* Right Column (Sticky on Desktop): Order Summary & Place Order CTA */}
+          <div className="lg:col-span-5 lg:sticky lg:top-6">
         {/* 5. Order Summary Card */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 mb-6 shadow-sm">
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-sm">
           <h2 className="font-bold text-base text-neutral-900 mb-4">Order Summary</h2>
 
           {/* Buy X Get Y Free Progress Banner */}
@@ -1521,7 +1530,7 @@ export const Checkout: React.FC = () => {
               const matchedOfferProd = buy2Get1Products.find(
                 (p: any) => p._id === item.productId || p.id === item.productId || p.slug === item.productId || p._id === prod?._id
               );
-              const isOfferEligible = buy2Get1Products.length === 0 || Boolean(matchedOfferProd);
+              const isOfferEligible = offerVisible && buy2Get1Products.length > 0 && Boolean(matchedOfferProd);
               const offerBuyQty = matchedOfferProd?.buyQty || 2;
               const offerGetQty = matchedOfferProd?.getQty || 1;
               const freeQty =
@@ -1746,12 +1755,34 @@ export const Checkout: React.FC = () => {
               </div>
             </div>
           )}
+
+          {/* Desktop Place Order CTA (inside sticky Order Summary column) */}
+          <button
+            onClick={handlePlaceOrder}
+            disabled={isPaymentProcessing || createRazorpayOrderMutation.isPending}
+            className="hidden lg:flex mt-5 w-full py-4 bg-[#0a7a40] hover:bg-[#086333] active:scale-[0.99] text-white font-bold text-base rounded-full shadow-lg shadow-emerald-900/20 items-center justify-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
+          >
+            {isPaymentProcessing || createRazorpayOrderMutation.isPending ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>Processing...</span>
+              </>
+            ) : (
+              <>
+                {paymentMode === 'COD'
+                  ? `Pay ₹${deliveryFee + gst} Online & Place Order`
+                  : `Pay ${formatINR(total)} Online & Place Order`}
+              </>
+            )}
+          </button>
+        </div>
+          </div>
         </div>
 
-        {/* 6. Sticky Bottom Button */}
+        {/* 6. Mobile Sticky Bottom Button */}
         <div
-          className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md px-4 pt-4 z-40"
-          style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
+          className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-neutral-200/70 px-4 pt-3.5 z-40 lg:hidden"
+          style={{ paddingBottom: 'calc(0.875rem + env(safe-area-inset-bottom))' }}
         >
           <div className="max-w-xl mx-auto">
             <button

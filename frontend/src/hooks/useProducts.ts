@@ -174,18 +174,24 @@ export const useCategories = () => {
   });
 };
 
+export interface Buy2Get1Response {
+  offerVisible: boolean;
+  products: any[];
+}
+
 // GET /api/products/buy-2-get-1 (Public)
 export const useBuy2Get1Products = () => {
-  return useQuery({
+  return useQuery<Buy2Get1Response>({
     queryKey: ['products', 'buy-2-get-1'],
     queryFn: async () => {
       try {
         const { data } = await api.get('/products/buy-2-get-1');
+        const payload = data?.data && !Array.isArray(data.data) ? data.data : data;
         const rawList = Array.isArray(data)
           ? data
-          : (data?.data?.products ?? data?.products ?? (Array.isArray(data?.data) ? data.data : []));
+          : (payload?.products ?? data?.products ?? (Array.isArray(data?.data) ? data.data : []));
 
-        return (rawList as any[]).map((p: any) => ({
+        const products = (rawList as any[]).map((p: any) => ({
           ...p,
           slug: normalizeProductSlug(p.slug) || p._id || p.id,
           image: normalizeImageUrl(p.image),
@@ -193,8 +199,11 @@ export const useBuy2Get1Products = () => {
           buyQty: typeof p.buyQty === 'number' ? p.buyQty : 2,
           getQty: typeof p.getQty === 'number' ? p.getQty : 1,
         }));
+
+        const offerVisible = Boolean(payload?.offerVisible ?? data?.offerVisible) && products.length > 0;
+        return { offerVisible, products };
       } catch {
-        return [] as any[];
+        return { offerVisible: false, products: [] };
       }
     },
     staleTime: 5 * 60 * 1000,

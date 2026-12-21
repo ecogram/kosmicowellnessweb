@@ -36,7 +36,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const updateCartItemMutation = useUpdateCartItem();
   const removeCartItemMutation = useRemoveCartItem();
   const { data: cartData } = useCart();
-  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
+  const { data: bogoData } = useBuy2Get1Products();
+  const offerVisible = Boolean(bogoData?.offerVisible);
+  const buy2Get1Products = bogoData?.products ?? [];
   const toggleWishlistMutation = useToggleWishlist();
   const { data: wishlist } = useWishlist();
   const { isAuthenticated, accessToken } = useAuthStore();
@@ -62,13 +64,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const offerMatch = buy2Get1Products.find(
     (p: any) => String(p._id || p.id) === String(productId) || (p.slug && p.slug === product.slug)
   );
-  const isBuy2Get1Eligible = Boolean(
-    offerMatch ||
-    (product as any).isBuy2Get1Free ||
-    (product as any).buy2Get1Free ||
-    (product as any).hasBuy2Get1Offer ||
-    buy2Get1Products.length === 0
-  );
+  const isBuy2Get1Eligible =
+    (product as any).buy2Get1Free === true ||
+    ((product as any).buy2Get1Free === undefined && offerVisible && Boolean(offerMatch));
   const buyQty = typeof offerMatch?.buyQty === 'number' ? offerMatch.buyQty : 2;
   const getQty = typeof offerMatch?.getQty === 'number' ? offerMatch.getQty : 1;
 
@@ -289,11 +287,11 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {isBuy2Get1Eligible && !isOutOfStock && (
           <div className="mb-2.5 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-900">
+            <span className="bogo-badge inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-900">
               <Gift className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
               {cartQty >= buyQty
-                ? `Buy ${buyQty} Get ${getQty} Free (+${Math.floor(cartQty / buyQty) * getQty} Free)`
-                : `Buy ${buyQty} Get ${getQty} Free`}
+                ? `${(product as any).offerBadge || '2 Pe 1 Free'} (+${Math.floor(cartQty / buyQty) * getQty} Free)`
+                : ((product as any).offerBadge || '2 Pe 1 Free')}
             </span>
             {cartQty < buyQty && (
               <button

@@ -14,7 +14,9 @@ export function CartDrawer() {
   const accessToken = useAuthStore((state) => state.accessToken);
   const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const { data: cart, isLoading } = useCart();
-  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
+  const { data: bogoData } = useBuy2Get1Products();
+  const cartOfferVisible = Boolean(cart?.offerVisible);
+  const buy2Get1Products = bogoData?.products ?? [];
   const updateCartItem = useUpdateCartItem();
   const removeCartItem = useRemoveCartItem();
   const selectCartOffer = useSelectCartOffer();
@@ -165,7 +167,16 @@ export function CartDrawer() {
               </button>
             </div>
           ) : (
-            items.map((item: any) => {
+            <>
+              {cartOfferVisible && cart?.offerNotification?.show && (
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs font-semibold shadow-xs">
+                  <Gift className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>
+                    {cart.offerNotification.message || cart.offerNotification.title || '2 Pe 1 Free Offer Unlocked!'}
+                  </span>
+                </div>
+              )}
+              {items.map((item: any) => {
               const prod = item.product || {};
               const itemProductId = item.productId || prod._id || (typeof item.product === 'string' ? item.product : (prod.id || ''));
               const imageSrc = (Array.isArray(prod.images) && prod.images.length > 0 ? prod.images[0] : null) || prod.image || item.image || '/assets/products/product-box.jpg';
@@ -204,13 +215,14 @@ export function CartDrawer() {
                         </span>
                       )}
                       {(() => {
+                        if (!cartOfferVisible) return null;
+
                         const isEligible = Boolean(
                           item.isOfferEligible ||
-                          buy2Get1Products.some((p: any) => (p._id || p.id) === itemProductId) ||
-                          buy2Get1Products.length === 0
+                          buy2Get1Products.some((p: any) => (p._id || p.id) === itemProductId)
                         );
                         const isOfferApplied = Boolean(
-                          item.buy2Get1FreeApplied || (isEligible && item.quantity >= 2)
+                          item.buy2Get1FreeApplied || item.offerStatus === 'APPLIED' || (isEligible && item.quantity >= 2)
                         );
                         const freeQty =
                           typeof item.freeQty === 'number' && item.freeQty > 0
@@ -223,12 +235,15 @@ export function CartDrawer() {
                           return (
                             <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[10px] font-extrabold border border-emerald-200">
                               <Gift className="w-3 h-3 text-emerald-700" />
-                              <span>Buy 2 Get 1 Free (+{freeQty} FREE)</span>
+                              <span>2 Pe 1 Free (+{freeQty} FREE)</span>
                             </div>
                           );
                         }
 
-                        if (isEligible && item.quantity === 1) {
+                        if (
+                          item.offerStatus === 'ELIGIBLE_NOT_SELECTED' ||
+                          (!item.offerStatus && isEligible && item.quantity === 1)
+                        ) {
                           return (
                             <button
                               type="button"
@@ -243,7 +258,7 @@ export function CartDrawer() {
                               className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold border border-amber-200 transition-colors cursor-pointer"
                             >
                               <Sparkles className="w-3 h-3 text-amber-600" />
-                              <span>Apply Buy 2 Get 1 Free (Auto-add to 2)</span>
+                              <span>Apply 2 Pe 1 Free</span>
                             </button>
                           );
                         }
@@ -288,7 +303,8 @@ export function CartDrawer() {
                   </div>
                 </div>
               );
-            })
+            })}
+            </>
           )}
         </div>
 

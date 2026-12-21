@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X, Gift, Sparkles, CheckCircle2, ArrowRight, Loader2 } from 'lucide-react';
-import { useBuy2Get1Products, useProducts } from '../../hooks/useProducts';
+import { useBuy2Get1Products } from '../../hooks/useProducts';
 import { useAddToCart } from '../../hooks/useCart';
 
 export function HomeOfferPopup() {
   const navigate = useNavigate();
-  const { data: offerProducts = [], isLoading: isOfferLoading } = useBuy2Get1Products();
-  const { data: fallbackData } = useProducts({ limit: 1 });
+  const { data: bogoData, isLoading: isOfferLoading } = useBuy2Get1Products();
   const addToCart = useAddToCart();
 
   const [isOpen, setIsOpen] = useState(false);
   const hasTriggeredRef = useRef(false);
 
-  const featuredProduct = offerProducts[0] || fallbackData?.products?.[0];
+  const offerVisible = Boolean(bogoData?.offerVisible);
+  const offerProducts = bogoData?.products ?? [];
+  const featuredProduct = offerVisible && offerProducts.length > 0 ? offerProducts[0] : null;
   const buyQty = featuredProduct?.buyQty ?? 2;
   const getQty = featuredProduct?.getQty ?? 1;
 
   useEffect(() => {
     if (isOfferLoading || hasTriggeredRef.current) return;
-    if (!featuredProduct) return;
+    if (!offerVisible || offerProducts.length === 0 || !featuredProduct) return;
 
     const timer = window.setTimeout(() => {
       hasTriggeredRef.current = true;
@@ -27,7 +28,7 @@ export function HomeOfferPopup() {
     }, 800);
 
     return () => window.clearTimeout(timer);
-  }, [isOfferLoading, featuredProduct]);
+  }, [isOfferLoading, offerVisible, offerProducts.length, featuredProduct]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -38,7 +39,7 @@ export function HomeOfferPopup() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  if (!isOpen || !featuredProduct) return null;
+  if (!isOpen || !offerVisible || offerProducts.length === 0 || !featuredProduct) return null;
 
   const featuredPrice = Number(featuredProduct.price || 499);
   const productId = featuredProduct._id || featuredProduct.id;

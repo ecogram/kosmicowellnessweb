@@ -28,6 +28,15 @@ export interface CartItem {
   offerSelected?: boolean;
   freeQty?: number;
   isOfferEligible?: boolean;
+  offerStatus?: string;
+}
+
+export interface OfferNotification {
+  show?: boolean;
+  title?: string;
+  message?: string;
+  badge?: string;
+  [key: string]: any;
 }
 
 export interface CartData {
@@ -35,6 +44,8 @@ export interface CartData {
   subtotal: number;
   total: number;
   offerMessage?: string;
+  offerVisible?: boolean;
+  offerNotification?: OfferNotification | null;
 }
 
 const LOCAL_CART_KEY = 'kosmico_cart_v1';
@@ -109,15 +120,23 @@ export const extractCartData = (payload: any): CartData => {
         priceSnapshot: price,
         variant: it.variant,
         stock: typeof p.stock === 'number' ? p.stock : it.stock,
-        buy2Get1FreeApplied: Boolean(it.buy2Get1FreeApplied || it.offerApplied),
+        buy2Get1FreeApplied: Boolean(it.buy2Get1FreeApplied || it.offerApplied || it.offerStatus === 'APPLIED'),
         offerSelected: Boolean(it.offerSelected ?? it.selected ?? it.buy2Get1FreeApplied),
         freeQty: typeof it.freeQty === 'number' ? it.freeQty : (it.buy2Get1FreeApplied ? 1 : 0),
         isOfferEligible: Boolean(it.isOfferEligible ?? p.isBuy2Get1Free ?? p.buy2Get1Free ?? p.hasBuy2Get1Offer),
+        offerStatus: it.offerStatus,
       } as CartItem;
     })
     .filter((item: CartItem | null): item is CartItem => item !== null);
 
-  return calculateTotals(items);
+  const offerVisible = Boolean(rawCart?.offerVisible ?? payload?.offerVisible ?? payload?.data?.offerVisible);
+  const offerNotification = rawCart?.offerNotification ?? payload?.offerNotification ?? payload?.data?.offerNotification ?? null;
+
+  return {
+    ...calculateTotals(items),
+    offerVisible,
+    offerNotification,
+  };
 };
 
 // GET /api/cart
@@ -286,7 +305,14 @@ export const useAddToCart = () => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
       if (!variables?.skipDrawer) {
-        if (updatedCart?.offerMessage && updatedCart.offerMessage.toLowerCase().includes('free')) {
+        if (updatedCart?.offerVisible && updatedCart?.offerNotification?.show) {
+          const notifText =
+            updatedCart.offerNotification.message ||
+            updatedCart.offerNotification.title ||
+            updatedCart.offerMessage ||
+            '2 Pe 1 Free Offer Unlocked!';
+          toast.success(notifText);
+        } else if (updatedCart?.offerVisible && updatedCart?.offerMessage && updatedCart.offerMessage.toLowerCase().includes('free')) {
           toast.success(updatedCart.offerMessage);
         } else {
           toast.success('Added to cart');

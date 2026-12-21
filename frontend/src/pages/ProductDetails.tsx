@@ -27,7 +27,9 @@ export function ProductDetails() {
   const { isAuthenticated, accessToken } = useAuthStore();
   const openBuyNowModal = useBuyNowStore((state) => state.openModal);
   const { data: product, isLoading, isError } = useProduct(slug as string);
-  const { data: buy2Get1Products = [] } = useBuy2Get1Products();
+  const { data: bogoData } = useBuy2Get1Products();
+  const offerVisible = Boolean(bogoData?.offerVisible);
+  const buy2Get1Products = bogoData?.products ?? [];
   const addToCartMutation = useAddToCart();
   const toggleWishlistMutation = useToggleWishlist();
   const { data: wishlist } = useWishlist();
@@ -391,11 +393,12 @@ export function ProductDetails() {
                 (p: any) => (p._id || p.id) === currentPid || (p.slug && p.slug === product.slug)
               );
               const isEligible = Boolean(
-                offerMatch ||
-                product.isBuy2Get1Free ||
-                product.buy2Get1Free ||
-                product.hasBuy2Get1Offer ||
-                buy2Get1Products.length === 0
+                product.buy2Get1Free === true ||
+                (product.buy2Get1Free === undefined && offerVisible && buy2Get1Products.length > 0 && (
+                  offerMatch ||
+                  product.isBuy2Get1Free ||
+                  product.hasBuy2Get1Offer
+                ))
               );
               if (!isEligible) return null;
 
