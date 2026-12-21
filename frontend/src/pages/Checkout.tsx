@@ -16,7 +16,6 @@ import {
   Pencil,
   Trash2,
   MapPin,
-  Map,
   Home as HomeIcon,
   AlertCircle,
   Lock,
@@ -86,6 +85,8 @@ export const Checkout: React.FC = () => {
   const [isAddAddressFormOpen, setIsAddAddressFormOpen] = useState(false);
   const [isPincodeLoading, setIsPincodeLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
+  const [locationDetectedHint, setLocationDetectedHint] = useState(false);
+  const flatBuildingInputRef = useRef<HTMLInputElement>(null);
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
   const [originalAddrLabel, setOriginalAddrLabel] = useState('');
   const [isCustomAddrLabel, setIsCustomAddrLabel] = useState(false);
@@ -122,18 +123,20 @@ export const Checkout: React.FC = () => {
             const detectedPincode = addr.postcode ? addr.postcode.replace(/\D/g, '').slice(0, 6) : '';
             const detectedCity = addr.city || addr.town || addr.village || addr.county || addr.district || '';
             const detectedState = addr.state || '';
-            const detectedFlatOrRoad = [addr.house_number, addr.building, addr.road].filter(Boolean).join(', ');
-            const detectedArea = [addr.suburb, addr.neighbourhood].filter(Boolean).join(', ');
+            const detectedFlat = [addr.house_number, addr.building].filter(Boolean).join(', ');
+            const detectedArea = [addr.road, addr.suburb, addr.neighbourhood].filter(Boolean).join(', ');
 
             setNewAddress((prev) => ({
               ...prev,
               pincode: detectedPincode || prev.pincode,
               city: detectedCity || prev.city,
               state: detectedState || prev.state,
-              flatBuilding: detectedFlatOrRoad || prev.flatBuilding,
+              flatBuilding: prev.flatBuilding || detectedFlat,
               streetAddress: detectedArea || prev.streetAddress,
             }));
-            toast.success('Location detected successfully!');
+            setLocationDetectedHint(true);
+            toast.success('Location fetched! Enter Flat / House No. & Landmark.');
+            setTimeout(() => flatBuildingInputRef.current?.focus(), 80);
           }
         } catch (err) {
           console.warn('Geolocation error:', err);
@@ -1146,54 +1149,50 @@ export const Checkout: React.FC = () => {
           {/* Left Column: Shipping, Payment Mode & Coupon */}
           <div className="lg:col-span-7 space-y-4">
         {/* 1. Shipping Address Card */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="font-bold text-base text-neutral-900">Shipping Address</h2>
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-3.5 sm:p-5 shadow-sm">
+          <div className="flex items-center justify-between mb-1.5 sm:mb-3">
+            <h2 className="font-bold text-sm sm:text-base text-neutral-900">Shipping Address</h2>
             <button
               onClick={() => {
                 setIsAddAddressFormOpen(false);
+                setLocationDetectedHint(false);
                 setIsAddressModalOpen(true);
               }}
-              className="text-[#0a7a40] font-bold text-sm hover:underline cursor-pointer"
+              className="text-[#0a7a40] font-bold text-xs sm:text-sm hover:underline cursor-pointer"
             >
               {selectedAddress ? 'Change' : '+ Add Address'}
             </button>
           </div>
 
           {selectedAddress ? (
-            <div className="space-y-1.5 text-neutral-700 text-sm">
-              <div className="flex items-center gap-2">
-                <span className="bg-[#0e7440] text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">
+            <div className="space-y-1 sm:space-y-1.5 text-neutral-700 text-sm">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <p className="font-bold text-neutral-900 text-sm sm:text-base">
+                  {selectedAddress.fullName || user?.name || ''}
+                </p>
+                <span className="bg-[#0e7440] text-white text-[9px] sm:text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">
                   {selectedAddress.addressLabel || (selectedAddress as any).type || 'HOME'}
                 </span>
                 {selectedAddress.isDefault && (
-                  <span className="bg-neutral-100 text-neutral-700 text-[10px] font-bold uppercase px-2 py-0.5 rounded">
+                  <span className="bg-neutral-100 text-neutral-700 text-[9px] sm:text-[10px] font-bold uppercase px-1.5 sm:px-2 py-0.5 rounded">
                     Default
                   </span>
                 )}
               </div>
-              <p className="font-bold text-neutral-900 text-base">
-                {selectedAddress.fullName || user?.name || ''}
-              </p>
-              <p className="text-neutral-600 text-xs leading-relaxed">
+              <p className="text-neutral-600 text-xs leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {selectedAddress.flatBuilding ? `${selectedAddress.flatBuilding}` : ''}
                 {selectedAddress.flatBuilding && selectedAddress.streetAddress ? ', ' : ''}
                 {selectedAddress.streetAddress ? `${selectedAddress.streetAddress}` : ''}
                 {(selectedAddress.flatBuilding || selectedAddress.streetAddress) ? ', ' : ''}
                 {selectedAddress.city}{selectedAddress.state ? `, ${selectedAddress.state}` : ''} - {selectedAddress.pincode}
               </p>
-              {selectedAddress.phoneNumber && (
-                <p className="text-neutral-700 font-medium text-xs">
-                  📞 {selectedAddress.phoneNumber}
-                </p>
-              )}
 
               {/* Incomplete Address Warning */}
               {(() => {
                 const check = validateAddress(selectedAddress);
                 if (!check.isValid) {
                   return (
-                    <div className="mt-2.5 p-2.5 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-between gap-2 text-xs text-amber-900">
+                    <div className="mt-2 p-2 sm:p-2.5 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-between gap-2 text-xs text-amber-900">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                         <span className="truncate"><strong>Incomplete Address:</strong> Missing {check.missingField}</span>
@@ -1215,12 +1214,13 @@ export const Checkout: React.FC = () => {
               })()}
             </div>
           ) : (
-            <div className="p-4 bg-amber-50/70 border border-amber-200/80 rounded-xl text-center space-y-2.5">
+            <div className="p-3 sm:p-4 bg-amber-50/70 border border-amber-200/80 rounded-xl text-center space-y-2">
               <p className="text-xs text-amber-900 font-medium">No saved delivery address found in your account.</p>
               <button
                 type="button"
                 onClick={() => {
                   setIsAddAddressFormOpen(true);
+                  setLocationDetectedHint(false);
                   setIsAddressModalOpen(true);
                 }}
                 className="px-4 py-2 bg-[#0a7a40] hover:bg-[#086333] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer inline-flex items-center gap-1.5"
@@ -1231,58 +1231,68 @@ export const Checkout: React.FC = () => {
             </div>
           )}
 
-          {/* Expected Delivery Date Banner */}
-          <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center gap-2 text-xs font-semibold text-[#0a7a40]">
-            <Truck className="w-4 h-4 text-[#0a7a40] flex-shrink-0 animate-pulse" />
-            <span>
-              {isCalculatingShipping
-                ? 'Calculating delivery date...'
-                : `Expected: ${deliveryEstimate.expectedDate}`}
-            </span>
+          {/* Phone & Expected Delivery Date Compact Footer */}
+          <div className="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] sm:text-xs">
+            {selectedAddress?.phoneNumber ? (
+              <span className="text-neutral-700 font-medium">
+                📞 {selectedAddress.phoneNumber}
+              </span>
+            ) : (
+              <span />
+            )}
+            <div className="flex items-center gap-1.5 font-semibold text-[#0a7a40]">
+              <Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0a7a40] flex-shrink-0 animate-pulse" />
+              <span>
+                {isCalculatingShipping
+                  ? 'Calculating delivery...'
+                  : `Expected: ${deliveryEstimate.expectedDate}`}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* 2. Payment Mode Selector (Exact Screenshot Design) */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-sm">
-          <h2 className="font-bold text-base text-neutral-900 mb-3">Payment Mode</h2>
+        {/* 2. Payment Mode Selector (Compact on Mobile, Full on Desktop) */}
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-3.5 sm:p-5 shadow-sm">
+          <h2 className="font-bold text-sm sm:text-base text-neutral-900 mb-2.5 sm:mb-3">Payment Mode</h2>
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-1 gap-2 sm:gap-3">
             {/* 1. Online Payment Card (Solid Emerald Green) */}
             <div
               onClick={() => setPaymentMode('ONLINE')}
-              className={`relative p-4 rounded-2xl transition-all cursor-pointer flex items-center justify-between ${
+              className={`relative p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-0 ${
                 paymentMode === 'ONLINE'
                   ? 'bg-[#0e7440] text-white shadow-md border-2 border-[#0e7440]'
                   : 'border-2 border-neutral-200 bg-white text-neutral-800 hover:border-neutral-300'
               }`}
             >
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-start sm:items-center gap-2 sm:gap-3.5">
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                    paymentMode === 'ONLINE' ? 'text-white' : 'bg-neutral-100 text-neutral-700'
+                  className={`w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 ${
+                    paymentMode === 'ONLINE' ? 'text-white bg-white/15 sm:bg-transparent' : 'bg-neutral-100 text-neutral-700'
                   }`}
                 >
-                  <CreditCard className="w-6 h-6 stroke-[1.75]" />
+                  <CreditCard className="w-4 h-4 sm:w-6 sm:h-6 stroke-[1.75]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3
-                    className={`font-bold text-sm md:text-base ${
+                    className={`font-bold text-xs sm:text-base leading-tight ${
                       paymentMode === 'ONLINE' ? 'text-white' : 'text-neutral-900'
                     }`}
                   >
                     Online Payment
                   </h3>
                   <p
-                    className={`text-xs mt-0.5 ${
+                    className={`text-[10px] sm:text-xs mt-0.5 leading-tight ${
                       paymentMode === 'ONLINE' ? 'text-white/90' : 'text-neutral-500'
                     }`}
                   >
-                    Pay full amount securely via UPI, Cards, NetBanking
+                    <span className="sm:hidden">UPI, Cards, NetBanking</span>
+                    <span className="hidden sm:inline">Pay full amount securely via UPI, Cards, NetBanking</span>
                   </p>
                 </div>
               </div>
               <div
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                className={`hidden sm:flex w-5 h-5 rounded-full border-2 items-center justify-center shrink-0 ${
                   paymentMode === 'ONLINE' ? 'border-white' : 'border-neutral-300'
                 }`}
               >
@@ -1291,48 +1301,49 @@ export const Checkout: React.FC = () => {
             </div>
 
             {/* 2. Cash on Delivery Card (Terracotta / Warm Brown) */}
-            <div className="relative pt-1.5">
+            <div className="relative pt-1 sm:pt-1.5">
               {/* Floating Top-Right Green Badge */}
-              <div className="absolute -top-1.5 right-4 z-10 bg-[#00a86b] text-white text-[11px] font-bold px-3 py-0.5 rounded-full shadow-sm">
-                Pay ₹{deliveryFee + gst} now. Rest on delivery
+              <div className="absolute -top-1.5 right-2 sm:right-4 z-10 bg-[#00a86b] text-white text-[9px] sm:text-[11px] font-bold px-2 sm:px-3 py-0.5 rounded-full shadow-sm whitespace-nowrap">
+                Pay ₹{deliveryFee + gst} now<span className="hidden sm:inline">. Rest on delivery</span>
               </div>
 
               <div
                 onClick={() => setPaymentMode('COD')}
-                className={`relative p-4 rounded-2xl transition-all cursor-pointer overflow-hidden ${
+                className={`relative h-full p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all cursor-pointer overflow-hidden flex flex-col justify-center ${
                   paymentMode === 'COD'
                     ? 'bg-[#965726] text-white shadow-md border-2 border-[#965726]'
                     : 'border-2 border-neutral-200 bg-white text-neutral-800 hover:border-neutral-300'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3.5">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="flex items-start sm:items-center gap-2 sm:gap-3.5 min-w-0">
                     <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+                      className={`w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 ${
                         paymentMode === 'COD' ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-700'
                       }`}
                     >
-                      <Truck className="w-5 h-5" />
+                      <Truck className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3
-                        className={`font-bold text-sm ${
+                        className={`font-bold text-xs sm:text-sm leading-tight ${
                           paymentMode === 'COD' ? 'text-white' : 'text-neutral-900'
                         }`}
                       >
                         Cash on Delivery
                       </h3>
                       <p
-                        className={`text-xs mt-0.5 ${
+                        className={`text-[10px] sm:text-xs mt-0.5 leading-tight ${
                           paymentMode === 'COD' ? 'text-[#f3e8df]' : 'text-neutral-500'
                         }`}
                       >
-                        Delivery + GST amount non-refundable
+                        <span className="sm:hidden">₹{deliveryFee + gst} pay now</span>
+                        <span className="hidden sm:inline">Delivery + GST amount non-refundable</span>
                       </p>
                     </div>
                   </div>
 
-                  <div className="text-right pl-2 shrink-0">
+                  <div className="hidden sm:block text-right pl-2 shrink-0">
                     <div
                       className={`text-lg font-black tracking-tight font-sans ${
                         paymentMode === 'COD' ? 'text-white' : 'text-neutral-900'
@@ -1393,13 +1404,13 @@ export const Checkout: React.FC = () => {
           </div>
         </div> */}
 
-        {/* 4. Apply Coupon Card */}
-        <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
+        {/* 4. Apply Coupon Card (Single compact row on mobile, full card on desktop) */}
+        <div className="bg-white rounded-2xl border border-neutral-200/80 p-2.5 sm:p-5 shadow-sm">
+          <div className="hidden sm:flex items-center justify-between mb-3">
             <h2 className="font-bold text-base text-neutral-900">Apply Coupon</h2>
             <button
               onClick={() => setIsCouponModalOpen(true)}
-              className="text-[#0a7a40] font-bold text-sm hover:underline"
+              className="text-[#0a7a40] font-bold text-sm hover:underline cursor-pointer"
             >
               {appliedCoupon ? 'Remove' : 'Change'}
             </button>
@@ -1407,21 +1418,29 @@ export const Checkout: React.FC = () => {
 
           <div
             onClick={() => setIsCouponModalOpen(true)}
-            className="flex items-center justify-between p-3.5 bg-neutral-50 rounded-xl border border-neutral-200 cursor-pointer hover:bg-neutral-100 transition-colors"
+            className="flex items-center justify-between px-3 py-2.5 sm:p-3.5 bg-neutral-50 rounded-xl border border-neutral-200 cursor-pointer hover:bg-neutral-100 transition-colors"
           >
-            <div className="flex items-center gap-3">
-              <Tag className="w-5 h-5 text-[#0a7a40]" />
-              <div>
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <Tag className="w-4 h-4 sm:w-5 sm:h-5 text-[#0a7a40] shrink-0" />
+              <div className="min-w-0">
                 {appliedCoupon ? (
-                  <p className="text-sm font-bold text-[#0a7a40]">
+                  <p className="text-xs sm:text-sm font-bold text-[#0a7a40] truncate">
                     {appliedCoupon.code} applied (-{formatINR(appliedCoupon.discount)})
                   </p>
                 ) : (
-                  <p className="text-sm text-neutral-700 font-medium">Select a coupon code</p>
+                  <p className="text-xs sm:text-sm text-neutral-700 font-semibold sm:font-medium truncate">
+                    <span className="sm:hidden">Apply Coupon / Select code</span>
+                    <span className="hidden sm:inline">Select a coupon code</span>
+                  </p>
                 )}
               </div>
             </div>
-            <ChevronRight className="w-5 h-5 text-neutral-400" />
+            <div className="flex items-center gap-1 shrink-0">
+              <span className="sm:hidden text-[11px] font-bold text-[#0a7a40]">
+                {appliedCoupon ? 'Remove' : 'View'}
+              </span>
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-400" />
+            </div>
           </div>
         </div>
 
@@ -1982,25 +2001,35 @@ export const Checkout: React.FC = () => {
               ) : (
                 /* Add / Edit Address Form Container matching Screenshot */
                 <div className="bg-white rounded-2xl p-5 shadow-xs border border-neutral-200/70">
-                  {/* Form Subheader with Locate on Map */}
-                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-100">
-                    <h3 className="font-bold text-base text-neutral-900">
-                      {editingAddressId ? 'Edit Address' : 'Add New Address'}
-                    </h3>
+                  {/* Form Subheader + Prominent Live Location Fetch Button */}
+                  <div className="pb-3 mb-3 border-b border-neutral-100 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-bold text-base text-neutral-900">
+                        {editingAddressId ? 'Edit Address' : 'Add New Address'}
+                      </h3>
+                    </div>
+
                     <button
                       type="button"
                       onClick={handleLocateOnMap}
                       disabled={isLocating}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0a7a40] hover:text-[#086333] cursor-pointer disabled:opacity-50 transition-colors"
-                      title="Use GPS location"
+                      className="w-full py-2.5 px-3.5 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 rounded-xl flex items-center justify-center gap-2 text-xs font-bold text-[#0a7a40] cursor-pointer disabled:opacity-60 transition-colors"
+                      title="Auto-fill area, city, state & pincode using GPS"
                     >
                       {isLocating ? (
                         <Loader2 className="w-4 h-4 animate-spin text-[#0a7a40]" />
                       ) : (
-                        <Map className="w-4 h-4 text-[#0a7a40]" />
+                        <MapPin className="w-4 h-4 text-[#0a7a40]" />
                       )}
-                      <span>{isLocating ? 'Locating...' : 'Locate on Map'}</span>
+                      <span>{isLocating ? 'Fetching live location...' : 'Use Current Location (Auto-fill Area & Pincode)'}</span>
                     </button>
+
+                    {locationDetectedHint && (
+                      <div className="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl text-[11px] text-[#065f46] font-medium flex items-start gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-[#0a7a40] shrink-0 mt-0.5" />
+                        <span>Location fetched! Please fill your <strong>Flat / House No.</strong> &amp; <strong>Landmark</strong> manually below.</span>
+                      </div>
+                    )}
                   </div>
 
                   <form onSubmit={handleSaveNewAddress} className="space-y-3.5">
@@ -2062,6 +2091,7 @@ export const Checkout: React.FC = () => {
                         Flat, House no., Building, Company, Apartment <span className="text-red-500">*</span>
                       </label>
                       <input
+                        ref={flatBuildingInputRef}
                         type="text"
                         value={newAddress.flatBuilding || ''}
                         onChange={(e) => setNewAddress({ ...newAddress, flatBuilding: e.target.value })}
