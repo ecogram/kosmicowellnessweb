@@ -100,6 +100,7 @@ const subscriptionRoutes = require('./routes/subscriptionRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
 const leadRoutes = require('./routes/leadRoutes');
 const partnerRoutes = require('./routes/partnerRoutes');
+const checkoutFeedbackRoutes = require('./routes/checkoutFeedbackRoutes');
 
 // Helper to register routers on both /api and /api/v1 prefixes
 const registerRoutes = (prefix) => {
@@ -165,6 +166,9 @@ const registerRoutes = (prefix) => {
   // 10. Partner Inquiry (/api/partner/*, /api/partners/*)
   app.use(`${prefix}/partner`, partnerRoutes);
   app.use(`${prefix}/partners`, partnerRoutes);
+
+  // 11. Checkout Exit Feedback (/api/checkout-feedback/*)
+  app.use(`${prefix}/checkout-feedback`, checkoutFeedbackRoutes);
 };
 
 // Mount both for App and Web clients

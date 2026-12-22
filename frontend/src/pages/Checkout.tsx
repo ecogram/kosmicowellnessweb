@@ -165,6 +165,33 @@ export const Checkout: React.FC = () => {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<SavedPaymentMethod | null>(null);
   const [isPaymentMethodsModalOpen, setIsPaymentMethodsModalOpen] = useState(false);
 
+  // Checkout Exit Feedback State
+  const [showExitPopup, setShowExitPopup] = useState(false);
+  const [exitEventType, setExitEventType] = useState<'CHECKOUT_EXIT' | 'PAYMENT_CANCELLED' | 'ORDER_CANCELLED'>('CHECKOUT_EXIT');
+  const [selectedReasons, setSelectedReasons] = useState<string[]>([]);
+  const [otherReason, setOtherReason] = useState('');
+  const [cancelledRazorpayOrderId, setCancelledRazorpayOrderId] = useState('');
+  const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
+  const [reasonsList, setReasonsList] = useState<string[]>([
+    'I prefer not to provide my mobile number',
+    'I need to add or modify items in my cart',
+    'Found a better deal elsewhere',
+    'I changed my mind',
+    'Technical issues with the website',
+    'Others',
+  ]);
+
+  useEffect(() => {
+    api
+      .get('/checkout-feedback/reasons')
+      .then((res) => {
+        if (Array.isArray(res.data?.reasons) && res.data.reasons.length > 0) {
+          setReasonsList(res.data.reasons);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   // Auto-select default payment method if available
   useEffect(() => {
     if (savedPaymentMethods && savedPaymentMethods.length > 0 && !selectedPaymentMethod) {
@@ -511,6 +538,9 @@ export const Checkout: React.FC = () => {
               razorpay_order_id: rzpOrderId,
             }).catch(() => {});
           }
+          setCancelledRazorpayOrderId(rzpOrderId || '');
+          setExitEventType('PAYMENT_CANCELLED');
+          setShowExitPopup(true);
         },
       },
       handler: async function (response: any) {
@@ -704,6 +734,9 @@ export const Checkout: React.FC = () => {
               } catch (_) {}
             }
             toast.error('Advance payment cancelled. Your COD order was not placed.');
+            setCancelledRazorpayOrderId(rzpOrderId || '');
+            setExitEventType('PAYMENT_CANCELLED');
+            setShowExitPopup(true);
           },
         },
         handler: async function (response: any) {
@@ -1126,6 +1159,46 @@ export const Checkout: React.FC = () => {
     }
   };
 
+  const handleCheckoutBack = () => {
+    setCancelledRazorpayOrderId('');
+    setExitEventType('CHECKOUT_EXIT');
+    setShowExitPopup(true);
+  };
+
+  const submitExitFeedback = async () => {
+    if (isSubmittingFeedback) return;
+    setIsSubmittingFeedback(true);
+    try {
+      const feedbackItems = itemsToCalculate.map((i: any) => {
+        const prod = typeof i.product === 'object' && i.product !== null ? i.product : {};
+        return {
+          product: prod._id || i.productId || (typeof i.product === 'string' ? i.product : undefined),
+          name: prod.name || i.name || 'Product',
+          qty: Number(i.quantity) || 1,
+          price: Number(i.priceSnapshot || i.price || prod.price || 0),
+        };
+      });
+
+      await api.post('/checkout-feedback', {
+        eventType: exitEventType,
+        reasons: selectedReasons,
+        otherReason,
+        orderId: createdOrder?._id || null,
+        razorpayOrderId: cancelledRazorpayOrderId || '',
+        cartAmount: total,
+        items: feedbackItems,
+        skipped: selectedReasons.length === 0 && !otherReason.trim(),
+        source: 'website',
+      });
+    } catch (err) {
+      console.error('Feedback error:', err);
+    } finally {
+      setIsSubmittingFeedback(false);
+      setShowExitPopup(false);
+      navigate(-1);
+    }
+  };
+
   return (
     <div className="bg-[#f6f9f6] min-h-screen pb-28 lg:pb-12 pt-4 md:py-8 font-sans">
       <SEO
@@ -1136,7 +1209,7 @@ export const Checkout: React.FC = () => {
         {/* Top Header Bar */}
         <div className="flex items-center justify-between mb-4 lg:mb-6">
           <button
-            onClick={() => navigate(-1)}
+            onClick={handleCheckoutBack}
             className="w-10 h-10 rounded-full flex items-center justify-center text-neutral-700 hover:bg-neutral-200 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -2360,6 +2433,67 @@ export const Checkout: React.FC = () => {
           onSelectMethod={(method) => setSelectedPaymentMethod(method)}
           isSelectionMode={true}
         />
+
+        {/* Checkout Exit Feedback Modal */}
+        {showExitPopup && (
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[1px]">
+            <div className="relative w-full max-w-md rounded-t-2xl sm:rounded-2xl bg-white p-5 shadow-2xl">
+              <button
+                type="button"
+                onClick={() => setShowExitPopup(false)}
+                aria-label="Close"
+                className="absolute -top-11 left-1/2 -translate-x-1/2 sm:static sm:translate-x-0 sm:float-right w-9 h-9 rounded-full bg-neutral-900/80 sm:bg-neutral-100 text-white sm:text-neutral-600 flex items-center justify-center hover:bg-neutral-800 sm:hover:bg-neutral-200 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-lg font-bold text-neutral-900">Sorry To See You Go..</h3>
+              </div>
+              <div className="mb-3 rounded-lg bg-green-100 px-3 py-2 text-center text-xs font-medium text-green-800">
+                ⏳ Products in huge demand might run Out of Stock
+              </div>
+              <p className="mb-3 text-sm font-semibold text-neutral-800">
+                What stopped you from completing your purchase?
+              </p>
+              <div className="space-y-2.5 mb-3">
+                {reasonsList.map((reason) => (
+                  <label key={reason} className="flex items-center gap-2.5 text-sm text-neutral-700 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={selectedReasons.includes(reason)}
+                      onChange={(e) => {
+                        setSelectedReasons((prev) =>
+                          e.target.checked ? [...prev, reason] : prev.filter((r) => r !== reason)
+                        );
+                      }}
+                      className="w-4 h-4 rounded border-neutral-300 text-[#0a7a40] focus:ring-[#0a7a40]"
+                    />
+                    <span>{reason}</span>
+                  </label>
+                ))}
+              </div>
+              <textarea
+                placeholder="Others (please specify)"
+                value={otherReason}
+                onChange={(e) => setOtherReason(e.target.value)}
+                className="w-full rounded-xl border border-neutral-300 p-3 text-sm text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:border-[#0a7a40] focus:ring-1 focus:ring-[#0a7a40] mb-4"
+                rows={3}
+              />
+              <button
+                type="button"
+                disabled={isSubmittingFeedback}
+                onClick={submitExitFeedback}
+                className="w-full rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-60 py-3 text-sm font-semibold text-white transition-colors cursor-pointer"
+              >
+                {isSubmittingFeedback
+                  ? 'Submitting...'
+                  : selectedReasons.length > 0 || otherReason.trim()
+                  ? 'Submit & exit'
+                  : 'Skip and exit'}
+              </button>
+            </div>
+          </div>
+        )}
 
       </Container>
     </div>

@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const orderActionController = require('../controllers/orderActionController');
 const paymentController = require('../controllers/paymentController');
-const { protect } = require('../middleware/authMiddleware');
+const checkoutFeedbackController = require('../controllers/checkoutFeedbackController');
+const { protect, optionalProtect } = require('../middleware/authMiddleware');
 
 // 1. Razorpay Order Placement: POST /api/order/place/razorpay
 router.post('/place/razorpay', protect, paymentController.createRazorpayOrder);
@@ -24,6 +25,9 @@ router.post('/cancel-pending', protect, paymentController.cancelPendingRazorpayO
 router.get('/track/:orderId', protect, orderActionController.trackOrder);
 router.post('/cancel/:orderId', protect, orderActionController.cancelOrder);
 router.post('/return/:orderId', protect, orderActionController.returnOrder);
+
+// 6. Alias for Checkout Exit Feedback: POST /api/order/exit-feedback
+router.post('/exit-feedback', optionalProtect, checkoutFeedbackController.submitExitFeedback);
 
 module.exports = router;
 
