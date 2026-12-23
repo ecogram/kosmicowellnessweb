@@ -102,9 +102,7 @@ interface VideoItem {
 
 export const DEFAULT_PRODUCT: ProductInfo = {
   name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-  price: 389,
-  originalPrice: 499,
-  discount: '22% OFF',
+  price: 499,
   image: '/assets/products/sweetmonk-bottle-box.png',
 };
 
@@ -366,37 +364,29 @@ export function VideoGallery() {
     return null;
   }, [productsData]);
 
-  // Compute live display product info matching Shop / ProductCard pricing logic
+  // Compute display product info with video gallery price (₹499)
   const getDisplayProduct = (fallback: ProductInfo): ProductInfo => {
-    if (!liveProduct || typeof liveProduct.price !== 'number') {
-      return fallback;
-    }
-
-    const price = liveProduct.price;
+    const price = fallback.price;
     const rawCompare =
-      liveProduct.compareAtPrice ||
-      liveProduct.originalPrice ||
-      liveProduct.mrp ||
-      liveProduct.marketPrice;
+      liveProduct?.compareAtPrice ||
+      liveProduct?.originalPrice ||
+      liveProduct?.mrp ||
+      liveProduct?.marketPrice;
 
     const comparePrice =
-      rawCompare && rawCompare > price
-        ? rawCompare
-        : price === 389
-          ? 499
-          : Math.round(price * 1.28);
+      typeof rawCompare === 'number' && rawCompare > price ? rawCompare : undefined;
 
     const discountPercent =
-      comparePrice > price
+      comparePrice && comparePrice > price
         ? Math.round(((comparePrice - price) / comparePrice) * 100)
         : 0;
 
     return {
-      name: liveProduct.name || fallback.name,
+      name: liveProduct?.name || fallback.name,
       price,
-      originalPrice: comparePrice > price ? comparePrice : undefined,
+      originalPrice: comparePrice,
       discount: discountPercent > 0 ? `${discountPercent}% OFF` : undefined,
-      image: liveProduct.image || fallback.image,
+      image: liveProduct?.image || fallback.image,
     };
   };
 
@@ -491,13 +481,14 @@ export function VideoGallery() {
       return;
     }
 
+    const displayProduct = getDisplayProduct(item.product);
     addToCartMutation.mutate(
       {
         productId: prodId,
         quantity: 1,
-        name: liveProduct?.name || item.product.name,
-        price: liveProduct?.price || item.product.price,
-        image: liveProduct?.image || item.product.image,
+        name: displayProduct.name,
+        price: displayProduct.price,
+        image: displayProduct.image,
         stock: liveProduct?.stock ?? 100,
       },
       {

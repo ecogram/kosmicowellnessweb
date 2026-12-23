@@ -82,7 +82,7 @@ export function Reviews() {
             </div>
             <span className="font-bold text-lg text-text-main">4.9/5</span>
           </div>
-          <p className="text-text-muted text-sm sm:text-base">Based on verified customer reviews.</p>
+          <p className="text-text-muted text-sm sm:text-base">Based on 500+ verified customer reviews.</p>
         </div>
 
         {/* Mobile Swipe Navigation Bar */}

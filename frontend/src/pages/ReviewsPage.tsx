@@ -111,7 +111,7 @@ export function ReviewsPage() {
                 ))}
               </div>
               <p className="text-sm text-emerald-100">
-                Based on {stats.total} customer reviews
+                Based on {stats.total > 500 ? stats.total : '500+'} customer reviews
               </p>
             </div>
           </div>

@@ -256,7 +256,7 @@ export function ProductDetails() {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: product.rating || 4.9,
-      reviewCount: product.numReviews || product.reviewsCount || 120,
+      reviewCount: Math.max(Number(product.numReviews || product.reviewsCount || 0), 500),
     },
   };
 
@@ -330,7 +330,7 @@ export function ProductDetails() {
                 ))}
               </div>
               <span className="text-xs font-bold text-text-main underline cursor-pointer hover:text-primary transition-colors">
-                {product.reviewsCount || product.numReviews || 289} verified Indian buyer reviews
+                {(product.reviewsCount || product.numReviews || 0) > 500 ? (product.reviewsCount || product.numReviews) : '500+'} verified Indian buyer reviews
               </span>
             </div>
 

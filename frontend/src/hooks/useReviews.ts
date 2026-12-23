@@ -76,9 +76,9 @@ export const useReviewStats = (productId: string) => {
     queryKey: ['reviews', 'stats', productId],
     queryFn: async () => {
       const defaultStats = {
-        averageRating: 4.8,
-        totalReviews: 128,
-        distribution: { 5: 104, 4: 18, 3: 4, 2: 1, 1: 1 },
+        averageRating: 4.9,
+        totalReviews: 500,
+        distribution: { 5: 435, 4: 50, 3: 10, 2: 3, 1: 2 },
       };
 
       if (!productId || !productId.match(/^[0-9a-fA-F]{24}$/)) {

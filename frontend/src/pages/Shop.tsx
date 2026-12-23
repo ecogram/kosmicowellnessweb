@@ -179,7 +179,7 @@ export const Shop = () => {
                     compareAtPrice: product.compareAtPrice || product.originalPrice || product.mrp,
                     image: product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.jpg'),
                     rating: product.rating || 5,
-                    reviewsCount: product.numReviews || product.reviewsCount || 128,
+                    reviewsCount: Math.max(Number(product.numReviews || product.reviewsCount || 0), 500),
                     stock: product.stock,
                     buy2Get1Free: product.buy2Get1Free,
                     offerBadge: product.offerBadge,

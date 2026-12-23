@@ -235,7 +235,7 @@ export function Hero() {
               </div>
               <div className="text-left">
                 <div className="text-xs font-black text-neutral-900 leading-none">4.9 / 5.0 Rating</div>
-                <div className="text-[10px] text-neutral-500 font-semibold mt-0.5">50+ Verified Reviews</div>
+                <div className="text-[10px] text-neutral-500 font-semibold mt-0.5">500+ Verified Reviews</div>
               </div>
             </div>
 

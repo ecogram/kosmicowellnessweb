@@ -274,7 +274,9 @@ export function ProductCard({ product }: ProductCardProps) {
               className={`w-3.5 h-3.5 ${i < Math.floor(product.rating) ? 'text-amber-400 fill-amber-400' : 'text-neutral-200 fill-neutral-200'}`}
             />
           ))}
-          <span className="text-xs text-neutral-500 font-medium ml-1">({product.reviewsCount})</span>
+          <span className="text-xs text-neutral-500 font-medium ml-1">
+            ({product.reviewsCount >= 500 ? '500+' : product.reviewsCount})
+          </span>
         </div>
 
         {/* Product Title */}

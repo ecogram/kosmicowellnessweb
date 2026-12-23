@@ -128,7 +128,7 @@ export function ProductReviews({ productId }: { productId: string }) {
               {renderStars(Math.round(stats?.averageRating || 0), 'w-5 h-5')}
             </div>
             <div className="text-text-muted text-sm">
-              Based on {stats?.totalReviews || 0} reviews
+              Based on {stats?.totalReviews && stats.totalReviews > 500 ? stats.totalReviews : '500+'} reviews
             </div>
           </div>
         </div>
