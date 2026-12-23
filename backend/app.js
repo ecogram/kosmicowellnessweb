@@ -101,6 +101,7 @@ const settingsRoutes = require('./routes/settingsRoutes');
 const leadRoutes = require('./routes/leadRoutes');
 const partnerRoutes = require('./routes/partnerRoutes');
 const checkoutFeedbackRoutes = require('./routes/checkoutFeedbackRoutes');
+const metaRoutes = require('./routes/metaRoutes');
 
 // Helper to register routers on both /api and /api/v1 prefixes
 const registerRoutes = (prefix) => {
@@ -169,6 +170,9 @@ const registerRoutes = (prefix) => {
 
   // 11. Checkout Exit Feedback (/api/checkout-feedback/*)
   app.use(`${prefix}/checkout-feedback`, checkoutFeedbackRoutes);
+
+  // 12. Meta Conversions API Relay (/api/meta/*)
+  app.use(`${prefix}/meta`, metaRoutes);
 };
 
 // Mount both for App and Web clients

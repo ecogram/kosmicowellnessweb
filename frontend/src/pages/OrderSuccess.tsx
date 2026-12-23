@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { formatINR } from '../utils/currency';
 import { Link, useParams } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 import { CheckCircle2, Package, ShieldCheck, Loader2 } from 'lucide-react';
 import { useOrder } from '../hooks/useOrders';
+import { trackMetaPurchasePixel } from '../utils/metaPixel';
 
 export const OrderSuccess: React.FC = () => {
   const { orderNumber } = useParams();
@@ -13,6 +14,12 @@ export const OrderSuccess: React.FC = () => {
       ? orderNumber
       : (localStorage.getItem('kosmico_last_order_id') || orderNumber);
   const { data: order, isLoading } = useOrder(effectiveOrderId as string);
+
+  useEffect(() => {
+    if (order?._id) {
+      trackMetaPurchasePixel({ order });
+    }
+  }, [order?._id]);
 
   if (isLoading && !order) {
     return (

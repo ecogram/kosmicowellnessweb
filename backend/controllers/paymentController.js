@@ -7,6 +7,7 @@ const Product = require('../models/Product');
 const Address = require('../models/Address');
 const { sendOrderConfirmationEmail } = require('../utils/email');
 const shiprocketService = require('../services/shiprocketService');
+const metaCapiService = require('../services/metaCapiService');
 
 // Helper to generate readable order number
 const generateOrderNumber = () => {
@@ -232,6 +233,13 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
     orderStatus: 'PENDING',
     paymentStatus: 'PENDING',
     paymentMethod: paymentMethod,
+    metaContext: {
+      fbp: req.body.fbp || req.cookies?._fbp,
+      fbc: req.body.fbc || req.cookies?._fbc,
+      eventSourceUrl: req.body.eventSourceUrl || req.headers.referer,
+      clientIp: metaCapiService.extractClientIp(req),
+      userAgent: req.headers['user-agent'],
+    },
   });
 
   const paymentData = await paymentService.createPayment(order._id, req.user._id, payableNow);
@@ -317,14 +325,20 @@ const verifyPayment = asyncHandler(async (req, res) => {
     }
   }
 
+  const verifiedOrder = order || payment.order;
+  const metaEventId = verifiedOrder
+    ? await metaCapiService.sendPurchaseEvent({ order: verifiedOrder, user: req.user, req })
+    : null;
+
   res.status(200).json(
     new ApiResponse(
       200,
       {
         payment,
-        order: order || payment.order,
+        order: verifiedOrder,
         orderId: order?._id || orderId,
         orderNumber: order?.orderNumber,
+        metaEventId,
         status: 'PAID',
         success: true,
       },
@@ -715,6 +729,13 @@ const createCodUpfrontOrder = asyncHandler(async (req, res) => {
       shippingAddress: addressData,
       deliveryAddress: addressData,
       billingAddress: addressData,
+      metaContext: {
+        fbp: req.body.fbp || req.cookies?._fbp,
+        fbc: req.body.fbc || req.cookies?._fbc,
+        eventSourceUrl: req.body.eventSourceUrl || req.headers.referer,
+        clientIp: metaCapiService.extractClientIp(req),
+        userAgent: req.headers['user-agent'],
+      },
     },
     status: 'PENDING',
   });
@@ -812,6 +833,7 @@ const verifyCodUpfrontPayment = asyncHandler(async (req, res) => {
       paymentMethod: 'COD_UPFRONT',
       paymentReference: razorpay_payment_id,
       trackingNumber: 'TRK-' + Math.floor(10000000 + Math.random() * 90000000),
+      metaContext: payload.metaContext,
     });
 
     draft.status = 'COMPLETED';
@@ -882,7 +904,11 @@ const verifyCodUpfrontPayment = asyncHandler(async (req, res) => {
     balanceAmount: Math.max(0, Number(createdOrUpdatedOrder.total || createdOrUpdatedOrder.amount || 0) - Number(createdOrUpdatedOrder.upfrontAmount || 104)),
   } : null;
 
-  res.status(200).json(new ApiResponse(200, { payment: paymentRecord, order: resOrder }, 'COD Upfront payment verified successfully'));
+  const metaEventId = createdOrUpdatedOrder
+    ? await metaCapiService.sendPurchaseEvent({ order: createdOrUpdatedOrder, user: req.user, req })
+    : null;
+
+  res.status(200).json(new ApiResponse(200, { payment: paymentRecord, order: resOrder, metaEventId }, 'COD Upfront payment verified successfully'));
 });
 
 // 7. Cancel Pending Razorpay Order (POST /api/payment/razorpay/cancel-pending)

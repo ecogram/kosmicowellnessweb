@@ -279,6 +279,9 @@ export const useCreateRazorpayOrder = () => {
       discountAmount?: number;
       deliveryFee?: number;
       gstCharge?: number;
+      fbp?: string;
+      fbc?: string;
+      eventSourceUrl?: string;
     }) => {
       const formattedItems = (payload.items || []).map((it: any) => ({
         product: it.productId || it.product || it._id,
@@ -296,6 +299,9 @@ export const useCreateRazorpayOrder = () => {
         discountAmount: payload.discountAmount,
         deliveryFee: payload.deliveryFee,
         gstCharge: payload.gstCharge,
+        fbp: payload.fbp,
+        fbc: payload.fbc,
+        eventSourceUrl: payload.eventSourceUrl,
       };
 
       let resData: any;
@@ -370,6 +376,9 @@ export const useCreateCodUpfront = () => {
       discountAmount?: number;
       deliveryFee?: number;
       gstCharge?: number;
+      fbp?: string;
+      fbc?: string;
+      eventSourceUrl?: string;
     }) => {
       const { data } = await api.post('/payment/cod-upfront/create', payload);
       return data?.data ?? data;

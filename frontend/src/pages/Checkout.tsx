@@ -34,6 +34,11 @@ import { formatINR } from '../utils/currency';
 import { SEO } from '../components/SEO';
 
 import { api } from '../services/api';
+import {
+  getMetaBrowserContext,
+  trackMetaFunnelEvent,
+  trackMetaPurchasePixel,
+} from '../utils/metaPixel';
 
 import { useCoupons } from '../hooks/useCoupons';
 import toast from 'react-hot-toast';
@@ -312,6 +317,31 @@ export const Checkout: React.FC = () => {
   const discount = appliedCoupon ? appliedCoupon.discount : 0;
   const total = Math.max(0, subtotal - discount + deliveryFee + gst);
 
+  const hasTrackedInitiateCheckout = useRef(false);
+  useEffect(() => {
+    if (hasTrackedInitiateCheckout.current || itemsToCalculate.length === 0) return;
+    hasTrackedInitiateCheckout.current = true;
+    const contentIds = itemsToCalculate
+      .map((item: any) =>
+        typeof item.product === 'object'
+          ? item.product?._id || item.product?.id
+          : item.product || item.productId || item._id
+      )
+      .filter(Boolean)
+      .map(String);
+    const totalQty = itemsToCalculate.reduce(
+      (sum: number, item: any) => sum + Number(item.quantity || item.qty || 1),
+      0
+    );
+    trackMetaFunnelEvent('InitiateCheckout', {
+      currency: 'INR',
+      value: total,
+      content_ids: contentIds,
+      content_type: 'product',
+      num_items: totalQty || 1,
+    });
+  }, [itemsToCalculate.length, total]);
+
   // Dynamic Buy X Get Y Free progress state
   const primaryOfferProd: any = buy2Get1Products[0];
   const activeBuyQty = primaryOfferProd?.buyQty || 2;
@@ -578,6 +608,8 @@ export const Checkout: React.FC = () => {
             razorpay_signature: signature,
           });
 
+          trackMetaPurchasePixel(verifyRes);
+
           const finalOrder = verifyRes?.order || verifyRes?.data?.order || order?.order || order;
           const finalOrderNum =
             finalOrder?._id ||
@@ -784,6 +816,7 @@ export const Checkout: React.FC = () => {
             }
 
             const placedOrder = verifyRes?.order || verifyRes?.data?.order || upfrontData?.order || null;
+            trackMetaPurchasePixel(verifyRes);
             const finalNum =
               placedOrder?._id ||
               placedOrder?.id ||
@@ -961,6 +994,7 @@ export const Checkout: React.FC = () => {
         gstCharge: gst,
         paymentMethod: paymentMode === 'COD' ? 'COD_UPFRONT' : 'ONLINE',
         isCOD: paymentMode === 'COD',
+        ...getMetaBrowserContext(),
       };
 
       if (paymentMode === 'COD') {

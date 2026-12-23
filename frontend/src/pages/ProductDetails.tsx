@@ -1,5 +1,5 @@
 import { formatINR } from '../utils/currency';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { Star, ShieldCheck, ArrowLeft, Heart, Zap, ShieldAlert, Sparkles, CheckCircle2, Gift } from 'lucide-react';
@@ -19,6 +19,7 @@ import { normalizeProductSlug } from '../utils/slug';
 import { ProductImageGallery } from '../components/product/ProductImageGallery';
 import { SweetenerComparisonChart } from '../components/product/SweetenerComparisonChart';
 import { ProductDetailSkeleton } from '../components/skeletons/ProductDetailSkeleton';
+import { trackMetaFunnelEvent } from '../utils/metaPixel';
 
 export function ProductDetails() {
   const { slug } = useParams();
@@ -40,9 +41,23 @@ export function ProductDetails() {
   // const [selectedBundle, setSelectedBundle] = useState<BundleOption | null>(null);
   const [selectedBundle] = useState<BundleOption | null>(null);
 
+  const lastTrackedProductId = useRef<string | null>(null);
+
   useEffect(() => {
     if (product?.images?.length) {
       setActiveImage(product.images[0]);
+    }
+    const prodId = product?._id || product?.id;
+    if (prodId && lastTrackedProductId.current !== String(prodId)) {
+      lastTrackedProductId.current = String(prodId);
+      trackMetaFunnelEvent('ViewContent', {
+        currency: 'INR',
+        value: Number(product.price || 0),
+        content_ids: [String(prodId)],
+        content_type: 'product',
+        num_items: 1,
+        content_name: product.name,
+      });
     }
   }, [product]);
 

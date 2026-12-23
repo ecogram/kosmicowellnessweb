@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCartDrawerStore } from '../store/useCartDrawerStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { api } from '../services/api';
+import { trackMetaFunnelEvent } from '../utils/metaPixel';
 import toast from 'react-hot-toast';
 import { showStockToast } from '../utils/stockToast';
 
@@ -351,6 +352,17 @@ export const useAddToCart = () => {
     onSuccess: (updatedCart, variables) => {
       queryClient.setQueryData(['cart'], updatedCart);
       queryClient.invalidateQueries({ queryKey: ['cart'] });
+      if (variables?.productId) {
+        const qty = Number(variables.quantity || 1);
+        trackMetaFunnelEvent('AddToCart', {
+          currency: 'INR',
+          value: Number(variables.price || 0) * qty,
+          content_ids: [String(variables.productId)],
+          content_type: 'product',
+          num_items: qty,
+          content_name: variables.name,
+        });
+      }
       if (!variables?.skipDrawer) {
         toast.success('Added to cart');
         openDrawer();
