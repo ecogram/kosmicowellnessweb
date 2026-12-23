@@ -269,8 +269,8 @@ export function AiConsultantButton() {
 
     setTimeout(() => {
       let replyText = language === 'english'
-        ? 'Thank you for asking! Kosmico Wellness products are 100% natural with zero glycemic index. For specific medical advice, please consult your physician.'
-        : 'Poochhne ke liye dhanyawad! Kosmico Wellness products 100% natural hain zero glycemic index ke saath. Specific medical advice ke liye physician se consult karein.';
+        ? 'Thank you for asking! Kosmico Wellness products are 100% natural with zero calories. For specific medical advice, please consult your physician.'
+        : 'Poochhne ke liye dhanyawad! Kosmico Wellness products 100% natural hain aur zero calories ke saath aate hain. Specific medical advice ke liye physician se consult karein.';
       
       const lower = text.toLowerCase();
       if (lower.includes('hair')) {

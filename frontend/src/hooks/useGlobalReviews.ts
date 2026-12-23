@@ -41,7 +41,7 @@ const DEFAULT_REVIEWS = [
   {
     _id: 'rev-default-4',
     rating: 5,
-    title: 'Diabetic-friendly and super convenient bottle',
+    title: 'Zero-calorie and super convenient bottle',
     content: 'Ordered for my parents and now the whole family uses it. Easy to carry in a pocket or purse when travelling.',
     user: { name: 'Ananya Gupta' },
     productName: 'Sweet Monk (Monk Fruit Sweetener 10ml)',

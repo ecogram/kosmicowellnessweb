@@ -9,7 +9,7 @@ import toast from 'react-hot-toast';
 const blogListSchema = {
   '@type': 'Blog',
   name: 'Kosmico Wellness Blog & Health Guides',
-  description: 'Evidence-based articles on diabetes care, monk fruit sweeteners, zero-calorie living, and ketogenic nutrition.',
+  description: 'Evidence-based articles on monk fruit sweeteners, zero-calorie living, and everyday clean nutrition.',
   url: 'https://www.kosmicowellness.com/blog',
   publisher: {
     '@type': 'Organization',
@@ -71,9 +71,9 @@ export function BlogListPage() {
   return (
     <div className="bg-[#f7faf8] min-h-screen py-12 md:py-16 font-sans">
       <SEO
-        title="Wellness Blog & Diabetes Care Guides | Kosmico Wellness"
-        description="Explore evidence-based wellness articles, clinical sweetener comparisons, and doctor-backed daily habits to manage blood glucose and HbA1c naturally."
-        keywords="diabetes wellness blog, monk fruit guides, zero calorie sweetener articles, blood sugar tips, keto diet blog India"
+        title="Wellness Blog & Natural Sweetener Guides | Kosmico Wellness"
+        description="Explore evidence-based wellness articles, sweetener comparisons, and daily habits for zero-calorie, 100% natural living."
+        keywords="wellness blog, monk fruit guides, zero calorie sweetener articles, 100% natural sweetener, keto diet blog India"
         canonicalUrl="https://www.kosmicowellness.com/blog"
         schema={blogListSchema}
       />
@@ -93,8 +93,8 @@ export function BlogListPage() {
 
           <p className="text-neutral-600 text-base md:text-lg leading-relaxed">
             {isHinglish
-              ? 'Monk fruit, zero-sugar living, diabetes control aur clean nutrition par authentic clinical research—ab aasan Hinglish mein bhi!'
-              : 'Clinical insights on monk fruit, zero-sugar living, diabetic glycemic control, and clean nutrition without compromising taste.'}
+              ? 'Monk fruit, zero-calorie living, aur clean nutrition par authentic guides—ab aasan Hinglish mein bhi!'
+              : 'Insights on 100% natural monk fruit, zero-calorie living, and clean nutrition without compromising taste.'}
           </p>
 
           {/* Language Toggle Pill in Banner */}
@@ -140,14 +140,14 @@ export function BlogListPage() {
           <div className="max-w-md mx-auto pt-2 space-y-2">
             <input
               type="text"
-              placeholder={isHinglish ? "Topics search karein (jaise Chai, Stevia, Blood Sugar)..." : "Search topics (e.g. Stevia, Blood Sugar, Keto)..."}
+              placeholder={isHinglish ? "Topics search karein (jaise Chai, Stevia, Zero Calorie)..." : "Search topics (e.g. Stevia, Zero Calorie, Keto)..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full px-5 py-3 rounded-2xl bg-white border border-border shadow-xs text-sm focus:outline-none focus:ring-2 focus:ring-[#0a7a40]/30 focus:border-[#0a7a40] transition-all"
             />
             <div className="flex items-center justify-center gap-1.5 flex-wrap text-xs text-neutral-500">
               <span className="font-semibold text-neutral-400 text-[11px]">{isHinglish ? 'Popular Topics:' : 'Popular Searches:'}</span>
-              {['Masala Chai', 'HbA1c', 'Keto Sweetener', 'Stevia'].map((term) => (
+              {['Masala Chai', 'Zero Calorie', 'Keto Sweetener', 'Stevia'].map((term) => (
                 <button
                   key={term}
                   type="button"
@@ -339,7 +339,7 @@ export function BlogListPage() {
               <span>Ask Personal Health Questions</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">
-              {isHinglish ? 'Apni Diet ya Blood Sugar par koi sawal hai?' : 'Have Specific Questions About Your Diet or Blood Sugar?'}
+              {isHinglish ? 'Apni Diet ya Daily Nutrition par koi sawal hai?' : 'Have Specific Questions About Your Diet or Daily Nutrition?'}
             </h3>
             <p className="text-emerald-100/80 text-sm max-w-xl">
               {isHinglish

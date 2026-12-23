@@ -5,10 +5,10 @@ import { Container } from '../../components/ui/Container';
 const healthCards = [
   {
     icon: Activity,
-    badge: 'Zero Glycemic Index',
-    title: 'Diabetic & Pre-Diabetic Friendly',
-    description: 'Causes 0 blood sugar spikes and 0 insulin surges. Fully safe for daily consumption by Type-1 and Type-2 diabetics.',
-    highlights: ['0 Blood Glucose Impact', 'HbA1c Safe', 'Doctor Recommended'],
+    badge: 'Zero Calories',
+    title: '100% Natural Daily Sweetener',
+    description: 'Zero calories and 100% natural monk fruit extract drops. 1 drop = 1 teaspoon of sugar for everyday beverages and recipes.',
+    highlights: ['Zero Calories', '100% Natural', '1 Drop = 1 Teaspoon'],
     theme: {
       gradient: 'from-emerald-500/15 via-teal-50/70 to-emerald-100/50',
       border: 'border-emerald-400/80',
@@ -24,10 +24,10 @@ const healthCards = [
   },
   {
     icon: Heart,
-    badge: 'Hormonal Balance',
-    title: 'PCOS & PCOD Care',
-    description: 'Natural monk fruit mogrosides reduce sugar-induced systemic inflammation, helping manage insulin resistance and hormonal acne.',
-    highlights: ['Zero Inflammatory Sugars', 'Helps Insulin Sensitivity', 'Hormone-Safe Sweetener'],
+    badge: 'Clean Wellness',
+    title: 'Clean & Light Daily Sweetness',
+    description: '100% natural monk fruit extract with zero calories and zero added sugar—ideal for everyday tea, coffee, and home recipes.',
+    highlights: ['Zero Calories', '100% Natural', '1 Drop = 1 Teaspoon'],
     theme: {
       gradient: 'from-rose-500/15 via-pink-50/70 to-rose-100/50',
       border: 'border-rose-400/80',

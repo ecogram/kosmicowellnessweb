@@ -62,17 +62,17 @@ export function HowItWorksPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed mb-8">
-            Experience the miracle of 100% natural Sweet Monk. Replaces regular table sugar 1:1 cup-for-cup with <strong>zero calories, zero net carbs, and zero blood glucose spikes</strong>.
+            Experience 100% natural Sweet Monk. Replaces regular table sugar with <strong>zero calories and 1 drop = 1 teaspoon of sweetness</strong>.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-neutral-700">
             <div className="flex items-center gap-1.5 bg-white px-4 py-2 rounded-xl shadow-xs border border-emerald-900/10">
               <ShieldCheck className="w-4 h-4 text-[#0a7a40]" />
-              <span>Certified 0.00 Calories</span>
+              <span>Zero Calories</span>
             </div>
             <div className="flex items-center gap-1.5 bg-white px-4 py-2 rounded-xl shadow-xs border border-emerald-900/10">
               <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
-              <span>0 Glycemic Index</span>
+              <span>1 Drop = 1 Teaspoon</span>
             </div>
             <div className="flex items-center gap-1.5 bg-white px-4 py-2 rounded-xl shadow-xs border border-emerald-900/10">
               <Leaf className="w-4 h-4 text-[#0a7a40]" />
@@ -262,7 +262,7 @@ export function HowItWorksPage() {
                   <span>Certified Nutritional Breakdown (Per 100g)</span>
                 </h3>
                 <p className="text-xs text-neutral-600 mt-1">
-                  Kosmico Pure Sweet Monk Liquid Sweetener • Zero Glycemic Index
+                  Kosmico Pure Sweet Monk Liquid Sweetener • Zero Calories &amp; 100% Natural
                 </p>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0a7a40] bg-white px-3 py-1.5 rounded-full border border-emerald-800/20 shadow-2xs">

@@ -626,7 +626,7 @@ export const CommunityPage: React.FC = () => {
             </h1>
 
             <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl font-normal">
-              Connect with thousands of health enthusiasts, diabetic-conscious families, and home chefs.
+              Connect with thousands of health enthusiasts, wellness-conscious families, and home chefs.
               Post your delicious Sweet Monk recipes, photos, and stories!
             </p>
 
@@ -1198,7 +1198,7 @@ export const CommunityPage: React.FC = () => {
                 Why Thousands are Switching to Sweet Monk?
               </h3>
               <p className="text-xs text-emerald-100/90 leading-relaxed font-normal">
-                Pure Luo Han Guo extract with 0 calories, 0 sugar spikes, and zero bitter aftertaste.
+                100% natural Luo Han Guo extract with zero calories, 1 drop = 1 teaspoon of sugar, and zero bitter aftertaste.
                 Perfect for cooking, baking, coffee, and daily tea.
               </p>
               <Link

@@ -52,7 +52,7 @@ export function PrivacyPolicy() {
               to:
               <ul className="list-disc pl-6 mt-2 space-y-1">
                 <li>Blood pressure readings</li>
-                <li>Blood glucose / diabetes status</li>
+                <li>General wellness and nutrition preferences</li>
                 <li>Dietary preferences and restrictions</li>
                 <li>Meal logs and food photos</li>
               </ul>
@@ -89,8 +89,8 @@ export function PrivacyPolicy() {
 
           <p className="mb-4">
             Any health-related information generated or displayed by the Service
-            (including but not limited to calorie estimates, glycemic
-            index/load, "spike risk" indicators, or blood pressure trends) is
+            (including but not limited to calorie estimates, nutritional
+            breakdowns, or general wellness trends) is
             generated using general nutritional information and databases. This
             information is for general wellness and informational purposes only
             and is not a substitute for professional medical advice, diagnosis,
@@ -109,8 +109,8 @@ export function PrivacyPolicy() {
             <li>Provide, operate, and maintain the Service</li>
             <li>Analyze food images and generate nutritional estimates</li>
             <li>
-              Track health metrics you choose to log (e.g., blood pressure,
-              glucose trends)
+              Track wellness metrics you choose to log (e.g., hydration,
+              nutrition logs)
             </li>
             <li>
               Personalize your experience and improve accuracy of recommendations
@@ -372,8 +372,8 @@ export function PrivacyPolicy() {
           </p>
 
           <p className="mb-4">
-            Features such as food recognition, nutrition estimation, glycemic
-            risk scoring, and blood pressure tracking are provided for general
+            Features such as food recognition, nutrition estimation, and daily
+            wellness tracking are provided for general
             informational and wellness purposes only.
           </p>
 

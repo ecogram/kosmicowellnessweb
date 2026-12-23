@@ -113,7 +113,7 @@ const INITIAL_REELS: VideoItem[] = [
     slug: 'sugar-free-coffee-review',
     reelId: 'DgSJj1vzxh8',
     title: '1:1 Sugar Replacement Coffee',
-    caption: '1 drop = 1 teaspoon of sugar. 0 calories, 0 sugar spikes, pure clean sweetness. ☕✨',
+    caption: '1 drop = 1 teaspoon of sugar. 0 calories, 100% natural, pure clean sweetness. ☕✨',
     videoUrl: '/assets/videos/reel-1.mp4',
     thumbnail: '/assets/sweetmonk-community-coffee.jpg',
     instagramPostUrl: 'https://www.instagram.com/reel/DgSJj1vzxh8/',

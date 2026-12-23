@@ -45,8 +45,8 @@ function ComparisonDetailView({ item }: { item: SweetenerComparison }) {
     <div className="bg-[#fdfbf7] min-h-screen py-8 sm:py-12">
       <SEO
         title={`Sweet Monk vs ${item.name} — Sweetener Comparison | Kosmico Wellness`}
-        description={`${item.verdictHeadline} Compare Sweet Monk (0 GI, 0 cal) vs ${item.name} (GI ${item.gi}) on taste, diabetic safety, cooking stability, and calories.`}
-        keywords={`sweet monk vs ${item.name.toLowerCase()}, monk fruit vs ${item.name.toLowerCase()}, ${item.name.toLowerCase()} glycemic index, best sugar substitute india, kosmico sweet monk`}
+        description={`${item.verdictHeadline} Compare Sweet Monk (Zero Calories, 100% Natural) vs ${item.name} on taste, cooking stability, and calories.`}
+        keywords={`sweet monk vs ${item.name.toLowerCase()}, monk fruit vs ${item.name.toLowerCase()}, zero calorie sweetener, best sugar substitute india, kosmico sweet monk`}
         canonicalUrl={`https://www.kosmicowellness.com/comparisons/${item.slug}`}
       />
       <Container className="max-w-5xl">
@@ -254,8 +254,8 @@ export function ComparisonsPage() {
     <div className="bg-[#fdfbf7] min-h-screen py-10 sm:py-14">
       <SEO
         title="All Sweetener Comparisons | Sweet Monk vs Stevia, Jaggery, Sugar | Kosmico Wellness"
-        description="Compare Kosmico Sweet Monk (0 GI, 0 calories) against Stevia, Jaggery (Gud), Honey, White Sugar, Brown Sugar, Erythritol, Sucralose, and more."
-        keywords="monk fruit vs stevia, monk fruit vs jaggery, monk fruit vs sugar, sweetener glycemic index chart, kosmico sweet monk comparison"
+        description="Compare Kosmico Sweet Monk (Zero Calories, 100% Natural) against Stevia, Jaggery (Gud), Honey, White Sugar, Brown Sugar, Erythritol, Sucralose, and more."
+        keywords="monk fruit vs stevia, monk fruit vs jaggery, monk fruit vs sugar, zero calorie sweetener comparison, kosmico sweet monk comparison"
         canonicalUrl="https://www.kosmicowellness.com/comparisons"
       />
 
@@ -266,7 +266,7 @@ export function ComparisonsPage() {
             All Comparisons
           </h1>
           <p className="text-sm text-text-muted">
-            See how <span className="font-semibold text-primary">Kosmico Sweet Monk</span> compares against 12 everyday sugars, natural sweeteners, and zero-calorie alternatives on Glycemic Index, calories, and taste.
+            See how <span className="font-semibold text-primary">Kosmico Sweet Monk</span> compares against 12 everyday sugars, natural sweeteners, and zero-calorie alternatives on calories, sweetness, and taste.
           </p>
         </div>
 

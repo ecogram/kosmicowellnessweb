@@ -85,16 +85,16 @@ const STATIC_PAGES = [
     priority: '0.8',
     title: 'How It Works & Lab Test Reports — Sweet Monk | Kosmico Wellness',
     description: 'Learn how to use Sweet Monk monk fruit drops for tea, coffee, cooking, and baking. View verified lab test certificates (COA) and certified pure nutrition facts.',
-    keywords: 'how sweet monk works, monk fruit extract drops, zero calorie sweetener india, diabetic sweet drops, mogroside v extraction',
+    keywords: 'how sweet monk works, monk fruit extract drops, zero calorie sweetener india, 100% natural sweet drops, 1 drop equals 1 teaspoon',
   },
   {
     path: '/blog',
     lastmod: '2026-12-10',
     changefreq: 'daily',
     priority: '0.9',
-    title: 'Wellness Blog & Diabetes Care Guides | Kosmico Wellness',
-    description: 'Explore evidence-based wellness articles, clinical sweetener comparisons, and doctor-backed daily habits to manage blood glucose and HbA1c naturally.',
-    keywords: 'diabetes wellness blog, monk fruit guides, zero calorie sweetener articles, blood sugar tips, keto diet blog India',
+    title: 'Wellness Blog & Natural Sweetener Guides | Kosmico Wellness',
+    description: 'Explore evidence-based wellness articles, sweetener comparisons, and daily habits for zero-calorie, 100% natural living.',
+    keywords: 'wellness blog, monk fruit guides, zero calorie sweetener articles, 100% natural sweetener, keto diet blog India',
   },
   {
     path: '/shop',
@@ -102,15 +102,15 @@ const STATIC_PAGES = [
     changefreq: 'daily',
     priority: '0.9',
     title: 'Buy Monk Fruit Sweetener India — Erythritol Free Sweet Monk Drops',
-    description: 'Buy zero calorie natural sweetener India online. Erythritol free monk fruit sweetener & monk fruit drops for diabetes — the best sugar substitute for chai, coffee & sweets.',
-    keywords: 'monk fruit sweetener india, monk fruit drops for diabetes, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, buy sweet monk drops, sweet monk price in india, keto sweetener India',
+    description: 'Buy zero calorie, 100% natural sweetener India online. 1 drop = 1 teaspoon of sugar — the best sugar substitute for chai, coffee & sweets.',
+    keywords: 'monk fruit sweetener india, 100% natural sweetener drops, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, buy sweet monk drops, sweet monk price in india, keto sweetener India',
   },
   {
     path: '/products',
     changefreq: 'daily',
     priority: '0.9',
     title: 'All Products — Sweet Monk Natural Sweetener Drops & Packs | Kosmico Wellness',
-    description: 'Browse all Kosmico Wellness Sweet Monk products: 100% pure monk fruit sweetener drops and packs with zero calories, zero sugar, and zero glycemic index.',
+    description: 'Browse all Kosmico Wellness Sweet Monk products: 100% natural monk fruit sweetener drops and packs with zero calories and 1 drop = 1 teaspoon sweetness.',
     keywords: 'sweet monk products, monk fruit sweetener india, buy sweet monk online, zero calorie sweetener drops, kosmico wellness products',
   },
   {
@@ -119,17 +119,17 @@ const STATIC_PAGES = [
     changefreq: 'weekly',
     priority: '0.9',
     title: 'All Sweetener Comparisons | Sweet Monk vs Stevia, Jaggery, Sugar | Kosmico Wellness',
-    description: 'Compare Kosmico Sweet Monk (0 GI, 0 calories) against Stevia, Jaggery (Gud), Honey, White Sugar, Brown Sugar, Erythritol, Sucralose, and more.',
-    keywords: 'monk fruit vs stevia, monk fruit vs jaggery, monk fruit vs sugar, sweetener glycemic index chart, kosmico sweet monk comparison',
+    description: 'Compare Kosmico Sweet Monk (Zero Calories, 100% Natural) against Stevia, Jaggery (Gud), Honey, White Sugar, Brown Sugar, Erythritol, Sucralose, and more.',
+    keywords: 'monk fruit vs stevia, monk fruit vs jaggery, monk fruit vs sugar, zero calorie sweetener comparison, kosmico sweet monk comparison',
   },
   {
     path: '/benefits',
     lastmod: '2026-10-16',
     changefreq: 'weekly',
     priority: '0.8',
-    title: 'Health Benefits of Sweet Monk Drops | Zero Calories & Diabetic Friendly',
-    description: 'Explore the health benefits of Sweet Monk 100% natural monk fruit sweetener drops: zero glycemic index, zero calorie, zero sugar spikes, and keto friendly.',
-    keywords: 'monk fruit benefits, zero glycemic sweetener, sugar free benefits, diabetic safe sweetener, keto sweetener benefits, natural sweetening drops',
+    title: 'Benefits of Sweet Monk Drops | Zero Calories & 100% Natural',
+    description: 'Explore the benefits of Sweet Monk 100% natural monk fruit sweetener drops: zero calories, 100% natural, and 1 drop = 1 teaspoon of sugar.',
+    keywords: 'monk fruit benefits, zero calorie sweetener, 100% natural sweetener, 1 drop equals 1 teaspoon, keto sweetener benefits, natural sweetening drops',
   },
   {
     path: '/ingredients',
@@ -145,9 +145,9 @@ const STATIC_PAGES = [
     lastmod: '2026-10-16',
     changefreq: 'weekly',
     priority: '0.8',
-    title: 'Kosmico Care Suite — Smart Diabetes Care & Vital Health Monitoring',
-    description: 'Monitor blood glucose trends, hydration, stress, and lifestyle routines with Kosmico Care Suite. Personalized health tracking designed for diabetic wellness.',
-    keywords: 'diabetes care plan, smart health suite, blood sugar tracking, Kosmico Care, gluco health tracker, diabetes management India',
+    title: 'Kosmico Care Suite — Smart Wellness & Lifestyle Monitoring',
+    description: 'Monitor daily nutrition, hydration, stress, and lifestyle routines with Kosmico Care Suite. Personalized wellness tracking.',
+    keywords: 'wellness care plan, smart health suite, nutrition tracking, Kosmico Care, lifestyle tracker, wellness management India',
   },
   {
     path: '/community',
@@ -156,7 +156,7 @@ const STATIC_PAGES = [
     priority: '0.8',
     title: 'Community Hub — Kosmico Wellness',
     description: "Join India's leading health & wellness community. Share sugar-free recipes, video tutorials, and healthy transformation stories with Sweet Monk.",
-    keywords: 'kosmico community, sugar free recipes india, sweet monk reviews, diabetes community india',
+    keywords: 'kosmico community, sugar free recipes india, sweet monk reviews, wellness community india',
   },
   {
     path: '/videos',
@@ -181,7 +181,7 @@ const STATIC_PAGES = [
     changefreq: 'weekly',
     priority: '0.8',
     title: 'Frequently Asked Questions | Kosmico Wellness',
-    description: 'Answers to common questions about Sweet Monk monk fruit drops, glycemic index, diabetic safety, taste, baking, and erythritol-free purity.',
+    description: 'Answers to common questions about Sweet Monk monk fruit drops, zero calories, 100% natural purity, taste, baking, and 1 drop = 1 teaspoon usage.',
     keywords: 'sweet monk faq, monk fruit questions, how to use sweet monk drops, erythritol free',
   },
   {
@@ -262,14 +262,14 @@ const FALLBACK_PRODUCTS = [
   {
     slug: 'kosmico-classic-monk-fruit-sweetener-10ml',
     name: 'Sweet Monk (Monk Fruit Sweetener 10ml)',
-    description: 'Buy Sweet Monk (Monk Fruit Sweetener 10ml) online at Kosmico Wellness. Our flagship 1:1 direct white sugar replacement. 100% natural, keto, diabetic & vegan.',
+    description: 'Buy Sweet Monk (Monk Fruit Sweetener 10ml) online at Kosmico Wellness. 1 drop = 1 teaspoon of sugar. 100% natural, zero calories & vegan.',
     image: 'https://api.kosmicowellness.com/uploads/image-1796472027714-445440939.jpg',
     lastmod: '2026-12-05',
   },
   {
     slug: 'sweet-monk-monk-fruit-sweetener-250gm',
     name: 'Sweet Monk (Monk Fruit Sweetener 250gm)',
-    description: 'Buy Sweet Monk (Monk Fruit Sweetener 250gm) online at Kosmico Wellness. Our flagship 1:1 direct white sugar replacement. 100% natural, keto, diabetic & vegan.',
+    description: 'Buy Sweet Monk (Monk Fruit Sweetener 250gm) online at Kosmico Wellness. 100% natural, zero calories & vegan.',
     image: 'https://api.kosmicowellness.com/uploads/image-1796903723215-851064055.jpg',
   },
 ];
@@ -310,7 +310,7 @@ function extractBlogsFromFile(filePath) {
       path: `/blog/${slug}`,
       title,
       description,
-      keywords: keywords || 'sweet monk, monk fruit drops, diabetes care',
+      keywords: keywords || 'sweet monk, monk fruit drops, zero calorie sweetener',
       image,
       ogType: 'article',
       lastmod,
@@ -343,8 +343,8 @@ function extractComparisonsFromFile(filePath) {
     comparisons.push({
       path: `/comparisons/${slug}`,
       title: `Sweet Monk vs ${name} — Sweetener Comparison | Kosmico Wellness`,
-      description: `${verdictHeadline} Compare Sweet Monk (0 GI, 0 cal) vs ${name} (GI ${gi}) on taste, diabetic safety, cooking stability, and calories.`,
-      keywords: `sweet monk vs ${name.toLowerCase()}, monk fruit vs ${name.toLowerCase()}, ${name.toLowerCase()} glycemic index, best sugar substitute india, kosmico sweet monk`,
+      description: `${verdictHeadline} Compare Sweet Monk (Zero Calories, 100% Natural) vs ${name} on taste, cooking stability, and calories.`,
+      keywords: `sweet monk vs ${name.toLowerCase()}, monk fruit vs ${name.toLowerCase()}, zero calorie sweetener, best sugar substitute india, kosmico sweet monk`,
       ogType: 'website',
       lastmod: '2026-12-09',
       changefreq: 'weekly',
@@ -386,7 +386,7 @@ async function fetchProductRoutes() {
         if (!cleanSlug) continue;
         const image = (Array.isArray(p.images) && p.images[0]) || p.image || '/kosmico-logo.png';
         const productName = p.name || 'Sweet Monk Product';
-        const rawDesc = p.description || '100% natural, zero calories, zero sugar spikes, diabetic and keto safe.';
+        const rawDesc = p.description || '100% natural, zero calories, 1 drop = 1 teaspoon of sugar.';
         const existingFallback = productMap.get(cleanSlug);
         const apiLastmod = parseHumanDateToIso(p.updatedAt);
         productMap.set(cleanSlug, {
