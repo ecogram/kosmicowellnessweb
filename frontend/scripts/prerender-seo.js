@@ -442,11 +442,16 @@ async function generateStaticPages() {
     return;
   }
 
-  const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  let baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  // Ensure baseHtml always starts with an empty #root and no stale page-level schema (e.g. when postbuild re-runs)
+  baseHtml = baseHtml
+    .replace(/<div id=["']root["']>[\s\S]*?<\/div>\s*(?=<\/body>)/i, '<div id="root"></div>\n  ')
+    .replace(/<script id=["']kosmico-page-schema-ld["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
   const dataDir = path.resolve(__dirname, '../src/data');
 
   // 1. Load all blogs
   const allBlogs = [
+    ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec24.ts')),
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec14.ts')),
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec10.ts')),
     ...extractBlogsFromFile(path.join(dataDir, 'newBlogsDec04.ts')),
@@ -744,7 +749,7 @@ async function prerenderBodiesWithPuppeteer(allRoutes) {
       .map((r) => r.path),
   ];
   const uniqueRoutes = Array.from(new Set(targetRoutes));
-  const CONCURRENCY = 6;
+  const CONCURRENCY = 4;
   let renderedCount = 0;
   console.log(`[SEO-Prerender] Starting Puppeteer body prerender for ${uniqueRoutes.length} routes...`);
 
@@ -753,12 +758,19 @@ async function prerenderBodiesWithPuppeteer(allRoutes) {
       const batch = uniqueRoutes.slice(i, i + CONCURRENCY);
       await Promise.all(
         batch.map(async (routePath) => {
-          const page = await browser.newPage();
+          let page;
           try {
+            page = await browser.newPage();
             await page.setRequestInterception(true);
             page.on('request', (req) => {
               const reqUrl = req.url();
-              if (BLOCKED_TRACKING_HOSTS.some((host) => reqUrl.includes(host))) {
+              const rType = req.resourceType();
+              if (
+                rType === 'image' ||
+                rType === 'media' ||
+                rType === 'font' ||
+                BLOCKED_TRACKING_HOSTS.some((host) => reqUrl.includes(host))
+              ) {
                 return req.abort();
               }
               return req.continue();
@@ -771,11 +783,12 @@ async function prerenderBodiesWithPuppeteer(allRoutes) {
             await page.waitForFunction(
               () => {
                 const root = document.getElementById('root');
-                return Boolean(root && root.innerHTML.trim().length > 100);
+                const hasHeading = Boolean(document.querySelector('h1, h2'));
+                return Boolean(root && hasHeading && root.innerHTML.trim().length > 1500);
               },
-              { timeout: 5000 }
+              { timeout: 8000 }
             ).catch(() => {});
-            await new Promise((r) => setTimeout(r, 250));
+            await new Promise((r) => setTimeout(r, 300));
 
             const { rootHtml, schemaText } = await page.evaluate(() => {
               const root = document.getElementById('root');
@@ -804,7 +817,7 @@ async function prerenderBodiesWithPuppeteer(allRoutes) {
           } catch (err) {
             console.warn(`[SEO-Prerender] Failed body prerender for ${routePath}: ${err.message}`);
           } finally {
-            await page.close().catch(() => {});
+            if (page) await page.close().catch(() => {});
           }
         })
       );
