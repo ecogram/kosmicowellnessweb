@@ -85,3 +85,4 @@ docs/verification-scripts/
 backend/scripts/
 backend/tests/
 
+backend/.env.example

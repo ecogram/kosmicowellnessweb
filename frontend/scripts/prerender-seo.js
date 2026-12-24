@@ -1,4 +1,5 @@
 import fs from 'fs';
+import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -633,7 +634,186 @@ function buildNotFoundHtml(baseHtml) {
     fs.writeFileSync(path.join(ROOT_DIST_DIR, '404.html'), notFoundHtml, 'utf8');
   }
 
-  console.log(`[SEO-Prerender] Successfully generated static HTML files for all ${count} routes!`);
+  console.log(`[SEO-Prerender] Successfully generated static HTML shells for all ${count} routes!`);
+
+  await prerenderBodiesWithPuppeteer(allRoutes);
+}
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ico': 'image/x-icon',
+};
+
+const BLOCKED_TRACKING_HOSTS = [
+  'googletagmanager.com',
+  'google-analytics.com',
+  'connect.facebook.net',
+  'facebook.com/tr',
+  'sentry.io',
+  'vercel-insights.com',
+  'va.vercel-scripts.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+];
+
+function startStaticServer(rootDir) {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = (req.url || '/').split('?')[0];
+      const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
+      let filePath = path.join(rootDir, safePath === '/' ? 'index.html' : safePath);
+
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(filePath, 'index.html');
+      }
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(rootDir, 'index.html');
+      }
+
+      const ext = path.extname(filePath).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+      fs.createReadStream(filePath).pipe(res);
+    });
+
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolve({ server, port: addr.port });
+    });
+  });
+}
+
+function injectRenderedBodyAndSchema(html, rootInnerHtml, pageSchemaText) {
+  let updated = html;
+  if (rootInnerHtml && rootInnerHtml.trim()) {
+    updated = updated.replace(
+      /<div id=["']root["']><\/div>/i,
+      `<div id="root">${rootInnerHtml}</div>`
+    );
+  }
+  if (pageSchemaText && pageSchemaText.trim()) {
+    updated = updated.replace(/<script id=["']kosmico-page-schema-ld["'][^>]*>[\s\S]*?<\/script>/gi, '');
+    const schemaTag = `<script id="kosmico-page-schema-ld" type="application/ld+json">${pageSchemaText}</script>\n`;
+    updated = updated.replace('</head>', `  ${schemaTag}</head>`);
+  }
+  return updated;
+}
+
+async function prerenderBodiesWithPuppeteer(allRoutes) {
+  if (process.env.SKIP_PUPPETEER_PRERENDER === '1') {
+    console.log('[SEO-Prerender] Skipping Puppeteer body prerender (SKIP_PUPPETEER_PRERENDER=1).');
+    return;
+  }
+
+  let puppeteer;
+  try {
+    const mod = await import('puppeteer');
+    puppeteer = mod.default || mod;
+  } catch (err) {
+    console.warn(`[SEO-Prerender] Puppeteer not available (${err.message}). Keeping head-only HTML shells.`);
+    return;
+  }
+
+  let browser;
+  const { server, port } = await startStaticServer(DIST_DIR);
+
+  try {
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+    });
+  } catch (err) {
+    console.warn(`[SEO-Prerender] Could not launch Chromium (${err.message}). Keeping head-only HTML shells.`);
+    server.close();
+    return;
+  }
+
+  const targetRoutes = [
+    '/',
+    ...allRoutes
+      .filter((r) => !r.noindex && !r.canonicalPath)
+      .map((r) => r.path),
+  ];
+  const uniqueRoutes = Array.from(new Set(targetRoutes));
+  const CONCURRENCY = 6;
+  let renderedCount = 0;
+  console.log(`[SEO-Prerender] Starting Puppeteer body prerender for ${uniqueRoutes.length} routes...`);
+
+  try {
+    for (let i = 0; i < uniqueRoutes.length; i += CONCURRENCY) {
+      const batch = uniqueRoutes.slice(i, i + CONCURRENCY);
+      await Promise.all(
+        batch.map(async (routePath) => {
+          const page = await browser.newPage();
+          try {
+            await page.setRequestInterception(true);
+            page.on('request', (req) => {
+              const reqUrl = req.url();
+              if (BLOCKED_TRACKING_HOSTS.some((host) => reqUrl.includes(host))) {
+                return req.abort();
+              }
+              return req.continue();
+            });
+
+            await page.goto(`http://127.0.0.1:${port}${routePath}`, {
+              waitUntil: 'domcontentloaded',
+              timeout: 10000,
+            });
+            await page.waitForFunction(
+              () => {
+                const root = document.getElementById('root');
+                return Boolean(root && root.innerHTML.trim().length > 100);
+              },
+              { timeout: 5000 }
+            ).catch(() => {});
+            await new Promise((r) => setTimeout(r, 250));
+
+            const { rootHtml, schemaText } = await page.evaluate(() => {
+              const root = document.getElementById('root');
+              const schemaEl = document.getElementById('kosmico-page-schema-ld');
+              return {
+                rootHtml: root ? root.innerHTML : '',
+                schemaText: schemaEl ? schemaEl.textContent : '',
+              };
+            });
+
+            if (rootHtml && rootHtml.trim()) {
+              const relPath = routePath === '/' ? 'index.html' : path.join(routePath.replace(/^\//, ''), 'index.html');
+              const distFile = path.join(DIST_DIR, relPath);
+              if (fs.existsSync(distFile)) {
+                const currentHtml = fs.readFileSync(distFile, 'utf8');
+                const nextHtml = injectRenderedBodyAndSchema(currentHtml, rootHtml, schemaText);
+                fs.writeFileSync(distFile, nextHtml, 'utf8');
+
+                const rootDistFile = path.join(ROOT_DIST_DIR, relPath);
+                if (fs.existsSync(ROOT_DIST_DIR) && fs.existsSync(rootDistFile)) {
+                  fs.writeFileSync(rootDistFile, nextHtml, 'utf8');
+                }
+                renderedCount++;
+              }
+            }
+          } catch (err) {
+            console.warn(`[SEO-Prerender] Failed body prerender for ${routePath}: ${err.message}`);
+          } finally {
+            await page.close().catch(() => {});
+          }
+        })
+      );
+    }
+    console.log(`[SEO-Prerender] Puppeteer rendered full body + schema for ${renderedCount}/${uniqueRoutes.length} routes.`);
+  } finally {
+    await browser.close().catch(() => {});
+    server.close();
+  }
 }
 
 generateStaticPages();
