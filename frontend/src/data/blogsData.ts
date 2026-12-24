@@ -206,7 +206,7 @@ export const BLOG_POSTS: BlogPost[] = [
       faqs: [
         {
           question: 'How many cups of tea or coffee does one bottle of Sweet Monk last?',
-          answer: 'One 10ml bottle of Kosmico Sweet Monk contains approximately 600 concentrated drops. Because only 2 drops are needed to match the sweetness of a teaspoon of sugar, a single pocket-sized bottle sweetens over 300 cups of tea or coffee!'
+          answer: 'One 10ml bottle of Kosmico Sweet Monk contains approximately 200 concentrated drops. Because only 1 to 2 drops are needed to match the sweetness of a teaspoon of sugar, a single pocket-sized bottle sweetens around 200 cups of tea or coffee!'
         },
         {
           question: 'Does monk fruit curdle milk tea (doodh wali chai) or coffee?',
@@ -305,7 +305,7 @@ export const BLOG_POSTS: BlogPost[] = [
       faqs: [
         {
           question: 'Ek bottle Sweet Monk kitne cup chai ya coffee ke liye chalti hai?',
-          answer: 'Kosmico Sweet Monk ki ek 10ml bottle mein lagbhag 600 concentrated drops hoti hain. Kyunki sirf 2 drops 1 chammach cheeni jitni meethas deti hain, yeh pocket-sized bottle 300 se zyada cup chai ya coffee meethi kar sakti hai!'
+          answer: 'Kosmico Sweet Monk ki ek 10ml bottle mein lagbhag 200 concentrated drops hoti hain. Kyunki sirf 1 se 2 drops 1 chammach cheeni jitni meethas deti hain, yeh pocket-sized bottle lagbhag 200 cup chai ya coffee meethi kar sakti hai!'
         },
         {
           question: 'Kya monk fruit se doodh wali chai phat jati hai?',

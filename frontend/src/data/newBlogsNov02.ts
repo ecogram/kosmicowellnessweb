@@ -851,7 +851,7 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
         },
         {
           question: 'Why is Sweet Monk more expensive than some other sweeteners?',
-          answer: 'Sweet Monk uses 100% pure monk fruit extract without cheap fillers. Monk fruit is a rare crop grown in specific regions, making it more expensive to source. However, because it is highly concentrated (1 drop = 1 tsp sugar), a single bottle lasts 300+ cups of chai, making it very cost-effective per serving.'
+          answer: 'Sweet Monk uses 100% pure monk fruit extract without cheap fillers. Monk fruit is a rare crop grown in specific regions, making it more expensive to source. However, because it is highly concentrated (1-2 drops per cup, 1 drop = 1 tsp sugar), a single bottle lasts ~200 cups of chai, making it very cost-effective per serving.'
         }
       ],
       conclusion: 'When it comes to zero-calorie sweeteners, taste matters. If a sweetener ruins your chai with bitterness or causes digestive discomfort, you will not stick with it. Sweet Monk wins because it tastes exactly like sugar, has zero side effects, and works perfectly in Indian cooking. Make the switch to Sweet Monk—the sweetener that actually delivers on its promise.'
@@ -934,7 +934,7 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
         },
         {
           question: 'Kya Sweet Monk kuch other sweeteners se expensive kyun hai?',
-          answer: 'Sweet Monk 100% pure monk fruit extract use karta hai bina cheap fillers ke. Monk fruit ek rare crop hai specific regions mein grown, isliye iska sourcing expensive hota hai. Lekin kyunki ye highly concentrated hai (1 drop = 1 tsp sugar), ek single bottle 300+ cup chai tak chalti hai, isliye per serving ye very cost-effective hai.'
+          answer: 'Sweet Monk 100% pure monk fruit extract use karta hai bina cheap fillers ke. Monk fruit ek rare crop hai specific regions mein grown, isliye iska sourcing expensive hota hai. Lekin kyunki ye highly concentrated hai (1-2 drops per cup, 1 drop = 1 tsp sugar), ek single bottle lagbhag 200 cup chai tak chalti hai, isliye per serving ye very cost-effective hai.'
         }
       ],
       conclusion: 'Zero-calorie sweeteners ke baare mein, taste matters. Agar sweetener bitterness se aapki chai ruin kare ya digestive discomfort cause kare, toh aap use stick nahi kar paoge. Sweet Monk isliye jeeta hai kyunki ye bilkul sugar jaisa taste deta hai, zero side effects hain, aur Indian cooking mein perfectly kaam karta hai. Sweet Monk mein switch karein—wo sweetener jo actually apne promise par deliver karta hai.'

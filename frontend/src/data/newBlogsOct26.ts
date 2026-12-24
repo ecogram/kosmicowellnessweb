@@ -622,7 +622,7 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
         },
         {
           question: 'How long does one bottle of Sweet Monk drops last?',
-          answer: 'Because 1 drop equals 1 full teaspoon of sugar, a single bottle delivers over 300 drops, comfortably lasting an average tea drinker 1.5 to 2 months.'
+          answer: 'Because 1 drop equals 1 full teaspoon of sugar (1-2 drops per cup), a single 10ml bottle delivers around 200 drops (~200 cups), comfortably lasting an average tea drinker 1.5 to 2 months.'
         }
       ],
       conclusion: 'If you want to protect your family from the dangers of excess sugar, diabetes, and belly fat without sacrificing the joy of a sweet cup of morning chai, Kosmico Sweet Monk drops are the ultimate natural upgrade. Experience guilt-free sweetness today at kosmicowellness.com.'

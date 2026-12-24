@@ -819,8 +819,8 @@ export function BlogPostPage() {
               </h3>
               <p className="text-xs sm:text-sm text-emerald-100/80 max-w-md">
                 {isHinglish 
-                  ? 'Zero calories, 100% natural, 1 drop = 1 teaspoon. 1 bottle se 300+ cup chai/coffee banayein. All-India Free Delivery.' 
-                  : 'Zero calories, 100% natural, 1 drop = 1 teaspoon. 300+ cups of tea/coffee per bottle. Free delivery across India.'}
+                  ? 'Zero calories, 100% natural, 1 drop = 1 teaspoon. 1 bottle se ~200 cup chai/coffee banayein. All-India Free Delivery.' 
+                  : 'Zero calories, 100% natural, 1 drop = 1 teaspoon. ~200 cups of tea/coffee per bottle. Free delivery across India.'}
               </p>
             </div>
 

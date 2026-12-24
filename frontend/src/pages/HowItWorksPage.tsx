@@ -349,7 +349,7 @@ export function HowItWorksPage() {
                 A 1:1 direct replacement for table sugar.
               </h2>
               <p className="text-base sm:text-lg text-neutral-600 mb-8 leading-relaxed">
-                No complex math or conversion charts needed. Just 2 to 4 drops sweeten your cup of tea, coffee, smoothie, or dessert with the exact rich sweetness of cane sugar — with zero aftertaste.
+                No complex math or conversion charts needed. Just 1 to 2 drops sweeten your cup of tea, coffee, smoothie, or dessert with the exact rich sweetness of cane sugar — with zero aftertaste.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
