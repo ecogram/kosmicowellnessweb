@@ -15,6 +15,7 @@ export function Coupons() {
       setCopiedCode(null);
     }, 2500);
   };
+  //
 
   const activeCoupons = (dbCoupons || []).filter((c) => c.isActive !== false);
 
