@@ -341,78 +341,78 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
   {
     id: '36',
     slug: 'pcos-insulin-resistance-liquid-sugar-lifestyle-fix',
-    title: 'PCOS, Insulin Resistance & Liquid Sugar: The Hidden Link Every Woman Should Know',
-    titleHinglish: 'PCOS Aur Insulin Resistance: Liquid Sugar Ka Chhupa Hua Link Jo Har Woman Ko Samajhna Chahiye',
-    excerpt: 'Struggling with stubborn weight, hormonal acne, or irregular cycles from PCOS? Discover how eliminating liquid sugar and switching to monk fruit transforms insulin sensitivity.',
-    excerptHinglish: 'PCOS aur hormonal imbalance se pareshan hain? Jaaniye liquid sugar ka insulin resistance se connection aur monk fruit se hormonal healing ke practical steps.',
+    title: 'Cutting Added Liquid Sugar: A Practical Lifestyle Guide for Women',
+    titleHinglish: 'Liquid Sugar Kam Karne Ka Asaan Lifestyle Guide: Daily Drinks Mein Smart Sweetness',
+    excerpt: 'Looking to cut back on refined sugar in daily tea, coffee, and beverages? Learn how reducing liquid sugar fits into a balanced routine—and why Sweet Monk is simply a zero-calorie sweetener for everyday taste.',
+    excerptHinglish: 'Roz ki chai, coffee aur drinks se refined sugar kam karna chahti hain? Jaaniye liquid sugar kam karne ke practical tareeke aur Sweet Monk ka role sirf mithas ke liye—kisi medical claim ke bina.',
     date: 'November 28, 2026',
-    readingTime: '7 min read',
-    category: 'Diabetes Care',
+    readingTime: '6 min read',
+    category: 'Natural Sweeteners',
     author: {
-      name: 'Dr. Meher Kapoor',
-      role: 'Clinical Nutrition Consultant',
+      name: 'Kosmico Editorial Team',
+      role: 'Food & Natural Sweetener Guide',
       avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
     },
     coverImage: '/assets/blogs/Sweet Monk Pregnancy Guide-2.png',
-    tags: ['PCOS', 'Insulin Resistance', 'Hormonal Health', 'Women Wellness', 'Sweet Monk', 'Weight Management'],
-    metaTitle: 'PCOS and Insulin Resistance: The Liquid Sugar Connection | Kosmico',
-    metaDescription: 'Understand how hidden liquid sugars worsen PCOS, facial hair, and weight gain. Practical dietary swaps and zero-glycemic Sweet Monk drops for hormonal balance.',
-    keywords: 'pcos insulin resistance, pcos diet plan india, cut liquid sugar pcos, sweet monk for pcos, reverse insulin resistance naturally, sugar substitute for pcos hormonal acne',
+    tags: ['Women Wellness', 'Low Sugar Lifestyle', 'Liquid Sugar Swap', 'Sweet Monk', 'Zero Calorie Sweetener', 'Clean Eating'],
+    metaTitle: 'Cutting Liquid Sugar in Daily Drinks: Lifestyle Guide | Kosmico',
+    metaDescription: 'Practical ways to reduce added liquid sugar in daily beverages using Sweet Monk drops as a simple sugar alternative for taste. Always consult your doctor for medical or pregnancy guidance.',
+    keywords: 'cut liquid sugar, low sugar lifestyle women, sweet monk zero calorie sweetener, sugar substitute for tea, monk fruit drops everyday sweetness',
     content: {
-      intro: 'Polycystic Ovary Syndrome (PCOS) affects nearly 1 in 5 Indian women during their reproductive years. Yet all too often, women are told that PCOS is merely an ovarian issue, prescribed hormonal birth control pills, and sent home with vague advice to “just lose weight.” Groundbreaking endocrinology has revealed that up to 75% to 80% of all women with PCOS have underlying insulin resistance—regardless of whether they are lean or overweight. At the heart of this metabolic dysfunction lies a quiet dietary culprit: liquid sugar.',
+      intro: 'Many women looking to follow a cleaner, lower-sugar lifestyle focus mainly on desserts and sweets—while overlooking the sugar added to daily drinks. Sweetened milky tea, café lattes, packaged juices, and sodas quietly add up throughout the day. While Sweet Monk is not a medicine and does not treat or cure PCOS, insulin resistance, or any medical condition, swapping out refined sugar for a zero-calorie sweetener can be a simple way to enjoy everyday sweetness with fewer empty calories. If you are managing PCOS, pregnancy, or any health condition, always consult your doctor before making dietary changes.',
       sections: [
         {
-          heading: '1. How High Insulin Disrupts Female Hormones',
+          heading: '1. Why Daily Drinks Are Often Overlooked',
           paragraphs: [
-            'When you consume refined sugars, your pancreas pumps out large volumes of insulin to clear glucose from your bloodstream. In women with PCOS, muscle and liver cells are resistant to this signal, causing chronically elevated baseline insulin (hyperinsulinemia).',
-            'Here is the crucial link: excess insulin acts directly on the ovaries (specifically the theca cells), stimulating them to produce excess testosterone and other androgens. This androgen excess triggers the classic symptoms of PCOS: facial hair (hirsutism), cystic acne along the jawline, male-pattern hair thinning, and halted ovulation.'
+            'When people try to reduce sugar, they usually skip mithai, cakes, or chocolates first. However, liquid sugar in everyday beverages—two or three cups of sweet chai, cold coffee, or packaged fruit drinks—can easily become the largest source of added sugar in a routine.',
+            'Unlike whole foods, sugary drinks add calories and sweetness quickly without keeping you full. Being mindful of what goes into your cup is one of the easiest everyday habits to adjust.'
           ],
           image: {
             src: '/assets/blogs/Sweet Monk Pregnancy Guide-2.png',
-            alt: 'Women wellness and hormonal health guide with Sweet Monk',
-            caption: 'Lowering insulin levels is the single most effective dietary intervention for managing PCOS symptoms.'
+            alt: 'Women wellness and low-sugar lifestyle guide with Sweet Monk',
+            caption: 'Being mindful of added sugar in daily drinks is a simple lifestyle habit—not a medical treatment.'
           }
         },
         {
-          heading: '2. The Danger of “Liquid Sugar” in Daily Routines',
+          heading: '2. Understanding Sweet Monk: Purely for Sweetness',
           paragraphs: [
-            'Solid sugars in whole foods come bound with fiber or fats, slowing digestion. Liquid sugars—found in sweet milky teas, café lattes, packaged fruit juices, flavored yogurts, and fizzy sodas—are digested almost instantaneously.',
-            'Because liquid sugars do not require mechanical breakdown in the stomach, they produce the fastest and steepest insulin surges known to human biology. For a woman managing PCOS, two cups of sugary chai a day keep insulin perpetually elevated, preventing hormonal balance around the clock.'
+            'Sweet Monk (monk fruit drops) is a plant-derived, zero-calorie food sweetener made to give your beverages and recipes a clean, familiar sweet taste without added table sugar.',
+            'It is important to be clear: Sweet Monk is strictly a sweetener for taste, not a medicine or a health supplement. It should not be viewed as a cure or treatment for PCOS, hormonal issues, or blood sugar conditions.'
           ],
-          callout: 'Hormone Rule: Eliminating liquid sugars is 3x more impactful for lowering fasting insulin than cutting complex solid carbs.'
+          callout: 'Important Note: Sweet Monk is a food sweetener meant only for sweetness. If you have PCOS, diabetes, or any medical condition, please consult your doctor before using it.'
         },
         {
-          heading: '3. Why Artificial Sweeteners Fail PCOS Patients',
+          heading: '3. Simple Ways to Reduce Liquid Sugar at Home',
           paragraphs: [
-            'Many women with PCOS turn to diet sodas or chemical sweeteners like aspartame and sucralose in desperation. Unfortunately, emerging studies show that synthetic sweeteners can disrupt beneficial gut bacteria (Akkermansia and Bifidobacteria), worsening endotoxemia and systemic gut inflammation—both of which exacerbate insulin resistance.',
-            'Natural monk fruit (Sweet Monk), however, contains no synthetic chemicals and no sugar alcohols. Its antioxidant mogrosides possess anti-inflammatory properties and do not disrupt the gut microbiome, making it the safest, cleanest sweetener for endocrine health.'
+            'You do not need extreme diets to cut back on added sugar. Start by reading labels on packaged drinks, flavoured yogurts, and iced teas, which often contain several teaspoons of hidden sugar per serving.',
+            'For homemade chai, lemon water, or smoothies, you can use 1–2 drops of Sweet Monk when you want sweetness without adding table sugar.'
           ],
           image: {
             src: '/assets/blogs/blog-sweetmonk-habits.jpg',
-            alt: 'Daily healthy habits and clean nutrition for metabolic healing',
-            caption: 'Consistent micro-habits—like swapping sugar for Sweet Monk in your daily drinks—support long-term hormonal healing.'
+            alt: 'Daily low-sugar habits with tea and clean ingredients',
+            caption: 'Small, sustainable swaps in your daily cup help reduce added sugar while keeping the taste you enjoy.'
           }
         },
         {
-          heading: '4. The 3-Step Morning Routine for Hormonal Healing',
+          heading: '4. A Balanced 3-Step Morning Habit',
           paragraphs: [
-            '1. Never Drink Caffeine on an Empty Stomach: Drinking tea or coffee immediately upon waking spikes cortisol (the stress hormone), which in turn spikes blood sugar and insulin. Eat a handful of soaked almonds or walnuts first.',
-            '2. Prioritize 25g Protein at Breakfast: A high-protein breakfast (besan chilla with paneer, boiled eggs, or tofu scramble) stabilizes ghrelin (the hunger hormone) for 5-6 hours.',
-            '3. Switch to Sweet Monk in Your Morning Chai: Keep your comforting hot tea ritual, but replace sugar with 1-2 drops of Sweet Monk. You get the familiar sweetness without any insulin spike.'
+            '1. Start with Balanced Food: Instead of having sweetened drinks on an empty stomach, pair your morning routine with whole foods like nuts, seeds, or a wholesome breakfast.',
+            '2. Focus on Protein & Fiber: Meals with dal, paneer, chilla, eggs, or tofu help keep you satisfied for longer.',
+            '3. Keep Your Chai Ritual Simple: Enjoy your warm cup of chai using 1–2 drops of Sweet Monk for taste instead of refined sugar—and check with your healthcare provider if you are following a specific medical diet.'
           ]
         }
       ],
       faqs: [
         {
-          question: 'Can monk fruit help restore regular periods in PCOS?',
-          answer: 'By eliminating refined sugar and keeping insulin levels low, monk fruit helps lower ovarian androgen production. Over 3-6 months, this metabolic stabilization frequently helps restore spontaneous ovulation and regular menstrual cycles.'
+          question: 'Can Sweet Monk treat or cure PCOS or regulate periods?',
+          answer: 'No. Sweet Monk is only a zero-calorie sweetener used to add sweetness to food and drinks in place of sugar. It is not a medicine and does not treat, cure, or regulate PCOS or menstrual cycles. Please consult your doctor or gynaecologist for PCOS care.'
         },
         {
-          question: 'Is Sweet Monk safe if I am planning a pregnancy or currently pregnant?',
-          answer: 'Yes. Pure monk fruit is 100% plant-derived and has no known adverse effects during pregnancy or lactation, making it a safe choice for women managing gestational diabetes or pre-conception insulin resistance.'
+          question: 'Should I ask my doctor before using Sweet Monk during pregnancy or breastfeeding?',
+          answer: 'Yes. Even though monk fruit is a plant-derived food sweetener, pregnancy and breastfeeding are sensitive stages with individual dietary needs. Always consult your doctor or obstetrician before adding any sweetener or new food product to your routine.'
         }
       ],
-      conclusion: 'PCOS does not have to be a lifelong struggle against your own body. By addressing the root cause—insulin resistance—and replacing liquid sugar with clean Sweet Monk drops, you can take back control of your hormones, your skin, your energy, and your peace of mind.'
+      conclusion: 'Reducing added liquid sugar is a practical, everyday lifestyle choice. Sweet Monk is simply here to give your favourite drinks clean, zero-calorie sweetness without table sugar—not as a medicine or medical claim. If you are pregnant, nursing, or managing any health condition, always take your doctor’s advice before using it.'
     }
   }
 ];
