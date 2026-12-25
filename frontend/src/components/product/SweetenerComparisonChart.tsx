@@ -124,7 +124,7 @@ export function SweetenerComparisonChart({ variant = 'default' }: SweetenerCompa
             to="/what-is-monk-fruit"
             className="inline-flex items-center gap-1 font-bold text-primary hover:text-primary/80 underline underline-offset-2 transition-colors"
           >
-            <span>Read More</span>
+            <span>Learn more about Monk Fruit</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </p>

@@ -109,7 +109,7 @@ export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
         {/* Main Product Image with subtle zoom on hover */}
         <img
           src={currentImage}
-          alt={productName}
+          alt={`${productName} — Kosmico Sweet Monk erythritol free monk fruit sweetener drops India`}
           className="w-full h-full object-contain p-6 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
@@ -267,7 +267,7 @@ export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
           <div className="max-w-4xl max-h-[85vh] p-4 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
             <img
               src={currentImage}
-              alt={productName}
+              alt={`${productName} — Kosmico Sweet Monk erythritol free monk fruit sweetener drops India`}
               className="max-w-full max-h-[80vh] object-contain drop-shadow-2xl rounded-2xl"
             />
           </div>

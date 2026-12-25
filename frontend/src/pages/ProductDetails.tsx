@@ -278,13 +278,13 @@ export function ProductDetails() {
   return (
     <div className="py-12 bg-background min-h-[90vh]">
       <SEO
-        title={`${product.name} | Kosmico Wellness`}
+        title={`${product.name} — Monk Fruit Sweetener Drops India | Kosmico Wellness`}
         description={
           product.description
-            ? `Buy ${product.name} online at Kosmico Wellness. ${product.description}`.slice(0, 160)
-            : `Buy ${product.name} online at Kosmico Wellness. 100% natural, zero calories, plant-based sugar substitute, keto friendly.`
+            ? `Buy pure monk fruit extract liquid online India — ${product.name}. Erythritol free monk fruit sweetener for chai and coffee, zero calorie, no aftertaste. ${product.description}`.slice(0, 160)
+            : `Buy pure monk fruit extract liquid online India — ${product.name}. Erythritol free monk fruit sweetener & liquid monk fruit drops for chai and coffee with zero calorie & no aftertaste.`
         }
-        keywords={`${product.name}, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, buy monk fruit sweetener, zero calorie drops, Kosmico Wellness, keto sweetener, pure natural monk fruit`}
+        keywords={`${product.name}, monk fruit sweetener drops India, erythritol free monk fruit sweetener, liquid monk fruit drops for chai and coffee, zero calorie sugar substitute drops no aftertaste, buy pure monk fruit extract liquid online India, sweet monk, sweet monk drops, Kosmico Wellness, keto sweetener`}
         canonicalUrl={`https://www.kosmicowellness.com/products/${canonicalSlug}`}
         ogType="product"
         ogImage={images[0] ? (images[0].startsWith('http') ? images[0] : `https://www.kosmicowellness.com${images[0]}`) : 'https://www.kosmicowellness.com/kosmico-logo.png'}
@@ -316,7 +316,7 @@ export function ProductDetails() {
               <div>
                 <h4 className="text-xs font-bold text-primary uppercase tracking-wider">100% Erythritol-Free Guarantee</h4>
                 <p className="text-xs text-text-main mt-0.5 leading-relaxed">
-                  Kosmico Sweet Monk is guaranteed <strong>zero sugar alcohols</strong>, preventing digestive bloating or stomach discomfort.
+                  Kosmico Sweet Monk is <strong>100% erythritol free</strong> with <strong>zero sugar alcohols</strong> and <strong>no cooling aftertaste</strong>—preventing digestive bloating or stomach discomfort in your daily chai, coffee, and sweets.
                 </p>
               </div>
             </div>

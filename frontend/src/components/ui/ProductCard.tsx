@@ -242,7 +242,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Original Main Image */}
         <img
           src={product.image}
-          alt={product.name}
+          alt={`${product.name} — Kosmico Sweet Monk erythritol free monk fruit sweetener drops India`}
           className={`w-full h-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-105 group-hover:drop-shadow-xl ${
             isOutOfStock ? 'opacity-60 grayscale' : ''
           }`}

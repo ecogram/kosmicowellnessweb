@@ -65,11 +65,11 @@ export const Shop = () => {
   const shopSeoTitle = search
     ? `Search: ${search} | Sweet Monk Shop`
     : isProductsListing
-      ? 'All Products — Sweet Monk Natural Sweetener Drops & Packs | Kosmico Wellness'
-      : 'Buy Monk Fruit Sweetener India — Erythritol Free Sweet Monk Drops';
+      ? 'All Products — Monk Fruit Sweetener Drops India | Erythritol Free Sweet Monk'
+      : 'Buy Monk Fruit Sweetener Drops India — Erythritol Free Sweet Monk';
   const shopSeoDescription = isProductsListing
-    ? 'Browse all Kosmico Wellness Sweet Monk products: 100% pure monk fruit sweetener drops and packs with zero calories and zero added sugar.'
-    : 'Buy zero calorie natural sweetener India online. Erythritol free monk fruit sweetener & natural sugar substitute for chai, coffee & sweets.';
+    ? 'Buy pure monk fruit extract liquid online India. Browse Sweet Monk erythritol free monk fruit sweetener & liquid monk fruit drops for chai and coffee with zero calorie & no aftertaste.'
+    : 'Buy pure monk fruit extract liquid online India. Erythritol free monk fruit sweetener & liquid monk fruit drops for chai and coffee—zero calorie sugar substitute drops no aftertaste.';
   const shopSeoCanonical = isProductsListing
     ? 'https://www.kosmicowellness.com/products'
     : 'https://www.kosmicowellness.com/shop';
@@ -79,7 +79,7 @@ export const Shop = () => {
       <SEO
         title={shopSeoTitle}
         description={shopSeoDescription}
-        keywords="monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, sweet monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk drops, sweet monk price in india, keto sweetener India, Kosmico store"
+        keywords="monk fruit sweetener drops India, erythritol free monk fruit sweetener, liquid monk fruit drops for chai and coffee, zero calorie sugar substitute drops no aftertaste, buy pure monk fruit extract liquid online India, monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, zero calorie natural sweetener india, sweet monk drops, Kosmico store"
         canonicalUrl={shopSeoCanonical}
         schema={shopSchema}
       />

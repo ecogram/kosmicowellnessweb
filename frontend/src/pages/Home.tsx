@@ -87,9 +87,9 @@ export function Home() {
   return (
     <div className="flex flex-col w-full">
       <SEO
-        title="Sweet Monk — 100% Natural Monk Fruit Sweetener India | Kosmico Wellness"
-        description="Erythritol free monk fruit sweetener & zero calorie natural sweetener India by Kosmico Wellness. Best sugar substitute for chai, coffee & daily sweets."
-        keywords="monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, Sweet Monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, Kosmico Wellness, keto sugar substitute"
+        title="Sweet Monk — 100% Natural Monk Fruit Sweetener Drops India | Kosmico Wellness"
+        description="Buy pure monk fruit extract liquid online India. Erythritol free monk fruit sweetener & liquid monk fruit drops for chai and coffee with zero calorie & no aftertaste."
+        keywords="monk fruit sweetener drops India, erythritol free monk fruit sweetener, liquid monk fruit drops for chai and coffee, zero calorie sugar substitute drops no aftertaste, buy pure monk fruit extract liquid online India, monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, zero calorie natural sweetener india, Sweet Monk, sweet monk drops, Kosmico Wellness, keto sugar substitute"
         canonicalUrl="https://www.kosmicowellness.com/"
         schema={homeProductSchema}
       />

@@ -127,9 +127,9 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     coverImage: '/assets/blogs/blog-sweetmonk-chai.jpg',
     tags: ['Monk Fruit', 'Diabetes Care', 'Stevia vs Monk Fruit', 'Zero Calorie', 'Blood Sugar Spikes', 'Masala Chai'],
-    metaTitle: 'Monk Fruit vs Stevia vs Sugar: Best Sweetener for Diabetes & Chai in India',
-    metaDescription: 'Tired of bitter stevia in your tea? Compare Monk Fruit vs Stevia vs Cane Sugar for Indian diabetes care. 0 Calories, 0 Glycemic Index, and 100% natural pure taste without bitter aftertaste.',
-    keywords: 'best sugar substitute for diabetes India, monk fruit vs stevia for chai, natural sweetener for tea without bitter taste, zero calorie liquid sweetener India, sugar free sweetener drops, Kosmico Sweet Monk drops, sugar substitute for diabetic patients, monk fruit price in India, sugar free chai recipe, stevia side effects India',
+    metaTitle: 'Monk Fruit vs Stevia for Indian Chai & Diabetes: Which Is Best? | Kosmico',
+    metaDescription: 'Comparing monk fruit vs stevia for Indian chai and diabetes care. 0 Calories, 0 Glycemic Index, and 100% natural pure taste without bitter aftertaste.',
+    keywords: 'monk fruit vs stevia for Indian chai, best sugar substitute for diabetes India, monk fruit vs stevia for chai, natural sweetener for tea without bitter taste, zero calorie liquid sweetener India, Kosmico Sweet Monk drops, sugar substitute for diabetic patients',
     content: {
       intro: 'In an Indian household, a cup of adrak-elaichi morning chai is not just a drink—it is a cherished daily ritual. But for millions of Indians battling pre-diabetes, Type 2 diabetes, or stubborn abdominal weight, those 2 to 3 spoons of sugar are a silent daily poison. When people try to switch to artificial sweeteners or stevia, they encounter a bitter, chemical aftertaste that ruins their tea. Enter Monk Fruit (Luo Han Guo): the zero-glycemic, 100% natural miracle that is transforming how India sweetens its beverages.',
       sections: [

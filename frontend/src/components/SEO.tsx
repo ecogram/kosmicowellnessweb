@@ -12,11 +12,11 @@ export interface SEOProps {
   schema?: Record<string, any> | Array<Record<string, any>>;
 }
 
-const DEFAULT_TITLE = 'Sweet Monk — 100% Natural Monk Fruit Sweetener India | Zero Calorie Drops';
+const DEFAULT_TITLE = 'Sweet Monk — 100% Natural Monk Fruit Sweetener Drops India | Erythritol Free';
 const DEFAULT_DESCRIPTION =
-  'Sweet Monk by Kosmico Wellness: Erythritol free monk fruit sweetener & zero calorie natural sweetener India. Best sugar substitute for chai, coffee & daily sweets.';
+  'Buy pure monk fruit extract liquid online India. Sweet Monk by Kosmico Wellness: erythritol free monk fruit sweetener & liquid monk fruit drops for chai and coffee with zero calorie & no aftertaste.';
 const DEFAULT_KEYWORDS =
-  'monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, erythritol free monk fruit sweetener, zero calorie natural sweetener india, Sweet Monk, sweet monk fruit, sweet monk sweetener, sweet monk drops, buy sweet monk online, sweet monk price in india, Kosmico Wellness, keto sweetener';
+  'monk fruit sweetener drops India, erythritol free monk fruit sweetener, liquid monk fruit drops for chai and coffee, zero calorie sugar substitute drops no aftertaste, buy pure monk fruit extract liquid online India, monk fruit sweetener india, natural sugar substitute, best sugar substitute for chai, zero calorie natural sweetener india, Sweet Monk, sweet monk drops, Kosmico Wellness, keto sweetener';
 const DEFAULT_IMAGE = 'https://www.kosmicowellness.com/kosmico-logo.png';
 const BASE_URL = 'https://www.kosmicowellness.com';
 

@@ -193,9 +193,9 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
     },
     coverImage: '/assets/blogs/Sweet Monk Fitness Lifestyle Promotion-4.png',
     tags: ['Intermittent Fasting', 'Autophagy', 'Keto', 'Weight Loss', 'Monk Fruit Fasting', 'Fat Burn'],
-    metaTitle: 'Does Monk Fruit Break Intermittent Fasting? Science & Tips | Sweet Monk',
-    metaDescription: 'Find out whether monk fruit drops break a fast or stop autophagy. The definitive guide to using Sweet Monk during 16:8 fasting, keto, and fat loss regimens.',
-    keywords: 'does monk fruit break a fast, intermittent fasting sweeteners, sweet monk drops fasting, monk fruit autophagy insulin, zero calorie sweetener fasting, keto intermittent fasting drinks',
+    metaTitle: 'Does Monk Fruit Sweetener Spike Insulin or Break a Fast? | Sweet Monk',
+    metaDescription: 'Find out: does monk fruit sweetener spike insulin or break a fast? The definitive guide to using Sweet Monk during 16:8 fasting, keto, and fat loss regimens.',
+    keywords: 'does monk fruit sweetener spike insulin or break a fast, does monk fruit break a fast, intermittent fasting sweeteners, sweet monk drops fasting, monk fruit autophagy insulin, zero calorie sweetener fasting, keto intermittent fasting drinks',
     content: {
       intro: 'Intermittent fasting (IF)—especially the popular 16:8 protocol—is one of the most effective and sustainable lifestyle tools for melting stubborn visceral fat, boosting cellular autophagy, and resetting metabolic flexibility. However, the biggest hurdle for fasting beginners is facing the long morning hours with nothing but plain black coffee, bitter green tea, or warm lemon water. The recurring question we receive at Kosmico Wellness is: “Can I add Sweet Monk drops to my morning brew without breaking my fast?” Here is what modern metabolic endocrinology reveals.',
       sections: [

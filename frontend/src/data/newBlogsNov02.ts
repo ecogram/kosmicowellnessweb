@@ -738,9 +738,9 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
     },
     coverImage: '/assets/blogs/Sweet Monk Sweetener Comparison-8.png',
     tags: ['Sweet Monk vs Stevia', 'Monk Fruit Comparison', 'Erythritol Side Effects', 'Best Sweetener', 'Zero Calorie', 'Taste Test'],
-    metaTitle: 'Sweet Monk vs Stevia vs Erythritol: Best Tasting Zero-Calorie Sweetener',
-    metaDescription: 'Blind taste test comparison: Sweet Monk monk fruit vs stevia vs erythritol. Which sweetener tastes best? Discover why monk fruit wins with clean taste, no aftertaste, and zero side effects.',
-    keywords: 'sweet monk vs stevia, monk fruit vs erythritol, best tasting zero calorie sweetener, stevia bitter aftertaste, erythritol side effects, natural sweetener comparison, sugar substitute taste test india',
+    metaTitle: 'Sweet Monk vs Stevia vs Erythritol: Side Effects & Taste Comparison',
+    metaDescription: 'Blind taste test & side effects of erythritol in sugar substitutes vs Sweet Monk. Discover why 100% erythritol-free monk fruit wins with clean taste and no aftertaste.',
+    keywords: 'side effects of erythritol in sugar substitutes, sweet monk vs stevia, monk fruit vs erythritol, best tasting zero calorie sweetener, stevia bitter aftertaste, erythritol side effects, natural sweetener comparison, sugar substitute taste test india',
     gallery: {
       title: 'Sweet Monk Product: The Superior Zero-Calorie Sweetener',
       titleHinglish: 'Sweet Monk Product: Superior Zero-Calorie Sweetener',
