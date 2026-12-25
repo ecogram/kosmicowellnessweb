@@ -4,10 +4,10 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
   {
     id: '57',
     slug: 'sweet-monk-powder-1-to-10-ratio-replaces-white-sugar',
-    title: 'How One 250g Jar of 1:10 Sweet Monk Powder Replaces 2.5 kg of White Sugar',
-    titleHinglish: 'Sirf Ek 250g Sweet Monk Powder Jar Kaise 2.5 kg Safed Cheeni Ki Jagah Leta Hai',
-    excerpt: 'Discover why Kosmico Sweet Monk Monk Fruit Sweetener Powder (1:10 ratio) lasts longer, saves calories, and delivers clean plant-based sweetness without any bitter aftertaste.',
-    excerptHinglish: 'Jaaniye Kosmico Sweet Monk Powder (1:10 ratio) ka ek 250g jar kaise 2.5 kg cheeni ke barabar mithaas deta hai — woh bhi zero calories aur bina aftertaste ke.',
+    title: 'How 1:1 Sweet Monk Powder Replaces White Sugar Without Changing Your Recipes',
+    titleHinglish: '1:1 Sweet Monk Powder Kaise Bina Recipe Badle Safed Cheeni Ki Jagah Leta Hai',
+    excerpt: 'Discover why Kosmico Sweet Monk Monk Fruit Sweetener Powder (250g, 1:1 ratio with Monk Fruit Extract & Allulose) delivers clean plant-based sweetness with 0g sugar, no erythritol, and no bitter aftertaste.',
+    excerptHinglish: 'Jaaniye Kosmico Sweet Monk Powder (250g, 1:1 ratio — Monk Fruit Extract & Allulose) kaise bina cheeni aur bina kadwe aftertaste ke bilkul cheeni jaisi shuddh mithaas deta hai.',
     date: 'December 4, 2026',
     readingTime: '6 min read',
     category: 'Natural Sweeteners',
@@ -17,15 +17,15 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
     },
     coverImage: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
-    tags: ['Sweet Monk Powder', '1:10 Ratio', 'Zero Calorie Sweetener', 'Sugar Replacement', 'Monk Fruit Powder'],
-    metaTitle: 'Sweet Monk 1:10 Monk Fruit Powder Guide | Kosmico Wellness',
-    metaDescription: 'Learn how Kosmico Sweet Monk 1:10 ratio Monk Fruit Sweetener Powder replaces 2.5 kg of white sugar with zero calories and no bitter aftertaste.',
-    keywords: 'sweet monk powder, monk fruit sweetener powder india, 1:10 ratio sweetener, 250g monk fruit powder, zero calorie sugar substitute',
+    tags: ['Sweet Monk Powder', '1:1 Ratio', 'Monk Fruit Allulose', 'Sugar Replacement', 'Monk Fruit Powder'],
+    metaTitle: 'Sweet Monk 1:1 Monk Fruit Powder Guide | Kosmico Wellness',
+    metaDescription: 'Learn how Kosmico Sweet Monk 1:1 ratio Monk Fruit Sweetener Powder (250g, Monk Fruit Extract & Allulose) replaces white sugar spoon-for-spoon with 0g sugar and no bitter aftertaste.',
+    keywords: 'sweet monk powder, monk fruit sweetener powder india, 1:1 ratio sweetener, 250g monk fruit powder, monk fruit allulose sweetener',
     gallery: {
-      title: 'Kosmico Sweet Monk Powder — 1:10 Sweetness',
-      titleHinglish: 'Kosmico Sweet Monk Powder — 1:10 Mithaas',
-      subtitle: '1 tablespoon equals 10 tablespoons of regular sugar sweetness.',
-      subtitleHinglish: '1 chammach powder deta hai 10 chammach cheeni jaisi shuddh mithaas.',
+      title: 'Kosmico Sweet Monk Powder — 1:1 Sweetness',
+      titleHinglish: 'Kosmico Sweet Monk Powder — 1:1 Mithaas',
+      subtitle: '1 tablespoon equals 1 tablespoon of regular sugar sweetness.',
+      subtitleHinglish: '1 chammach powder deta hai 1 chammach cheeni jaisi shuddh mithaas.',
       images: [
         {
           src: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
@@ -38,96 +38,96 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
         {
           src: '/assets/blogs/blog-dec04-powder-product.jpg',
           alt: 'Kosmico Sweet Monk Monk Fruit Sweetener Powder 250g box and jar',
-          caption: '250g net weight with 1:10 concentration equals 2.5 kg of white sugar sweetness.',
-          captionHinglish: '250g ka pack 1:10 ratio ke sath 2.5 kg safed cheeni ke barabar chalta hai.',
+          caption: '250g net weight (approx. 50 servings of 5g) with 1:1 spoon-for-spoon sugar replacement.',
+          captionHinglish: '250g ka pack (lagbhag 50 servings, 5g each) 1:1 ratio ke sath bilkul cheeni ki tarah use hota hai.',
           tag: '250g Value',
-          tagHinglish: '1:10 Ratio'
+          tagHinglish: '1:1 Ratio'
         }
       ]
     },
     content: {
-      intro: 'When switching away from refined white sugar, most Indian households worry about two things: taste and monthly cost. Ordinary artificial sweeteners either leave a metallic aftertaste or run out quickly when used for family cooking. Kosmico Sweet Monk Monk Fruit Sweetener Powder solves both with a precise 1:10 sweetness ratio — meaning 1 tablespoon gives the same sweetness as 10 tablespoons of regular sugar.',
+      intro: 'When switching away from refined white sugar, most Indian households worry about two things: taste and complicated recipe math. Ordinary artificial sweeteners either leave a metallic aftertaste or force you to guess tiny fractions. Kosmico Sweet Monk Monk Fruit Sweetener Powder (250g), crafted with Monk Fruit Extract and Allulose, solves both with an effortless 1:1 sweetness ratio — meaning 1 tablespoon gives the exact same sweetness as 1 tablespoon of regular sugar.',
       sections: [
         {
-          heading: '1. Understanding the 1:10 Sweetness Math',
+          heading: '1. Understanding the 1:1 Sweetness Math',
           paragraphs: [
-            'Because pure monk fruit mogrosides are naturally intensely sweet, Kosmico Sweet Monk Powder is calibrated so you only need one-tenth of the quantity you would normally scoop from a sugar jar.',
-            'One 250g jar therefore delivers the sweetening power of 2,500 grams (2.5 kg) of refined cane sugar — without the 10,000+ empty calories or blood glucose spikes.'
+            'By blending pure Monk Fruit Extract with Allulose, Kosmico Sweet Monk Powder matches the exact volume, texture, and spoon-for-spoon sweetness of refined cane sugar.',
+            'One 250g jar gives you approximately 50 servings (5g per serving) with 0g total sugars, 0g added sugars, and only 8.46 kcal per 5g serving (4.9g carbs from allulose) — without the blood glucose spikes of white sugar.'
           ],
           bulletPoints: [
-            '1 tablespoon Sweet Monk Powder = 10 tablespoons white sugar.',
-            '1/2 teaspoon is enough for a full pot of family masala chai or coffee.',
-            '250g jar replaces 2.5 kg of refined sugar in your pantry.'
+            '1 tablespoon Sweet Monk Powder = 1 tablespoon white sugar.',
+            '250g net weight jar provides approx. 50 servings (5g serving size).',
+            'Made with Monk Fruit Extract & Allulose — 0g sugar and diabetic friendly.'
           ]
         },
         {
-          heading: '2. Zero Calories, Zero Aftertaste, 100% Plant-Based',
+          heading: '2. No Erythritol, No Aftertaste, 100% Plant-Based',
           paragraphs: [
-            'Unlike stevia blends that can taste bitter in hot beverages or sucralose tablets that feel chemical, Sweet Monk Powder dissolves cleanly in both hot and cold recipes with a smooth, rounded sweetness.',
-            'It carries zero glycemic impact, making it safe for diabetics, prediabetics, keto followers, and weight-conscious families alike.'
+            'Unlike stevia blends that can taste bitter in hot beverages or erythritol powders that leave a cooling, gritty aftertaste, Sweet Monk Powder dissolves cleanly in both hot and cold recipes with a smooth, rounded sweetness.',
+            'It is diabetic friendly and fits seamlessly into weight-conscious, low-sugar family lifestyles.'
           ]
         },
         {
           heading: '3. How to Measure Effortlessly Every Day',
           paragraphs: [
-            'Keep a dedicated small quarter-teaspoon or measuring scoop inside your 250g Sweet Monk jar. A light pinch sweetens a single cup of tea, while 1 tablespoon transforms a whole batch of halwa or cake batter.'
+            'Use the exact same spoon you normally use for sugar! Add 1 teaspoon to your morning cup of tea or coffee, or measure cup-for-cup and tablespoon-for-tablespoon in your favorite desserts and baking recipes.'
           ],
-          callout: 'Pro Tip: Start with one-tenth of your recipe’s sugar quantity and taste before adding more — a little goes a long way!'
+          callout: 'Pro Tip: Because it is a 1:1 ratio, you never need to recalculate your family recipes — simply swap sugar spoon-for-spoon!'
         }
       ],
       faqs: [
         {
-          question: 'How long does one 250g jar of Sweet Monk Powder last?',
-          answer: 'For an average family of 3–4 people using it in daily tea, coffee, and weekend desserts, one 250g jar easily lasts 2 to 3 months.'
+          question: 'How many servings are in one 250g jar of Sweet Monk Powder?',
+          answer: 'Each 250g jar contains approximately 50 servings of 5g each, with 0g sugar and only 8.46 kcal per serving.'
         },
         {
-          question: 'Does Sweet Monk Powder leave any bitter aftertaste?',
-          answer: 'No. It is formulated for a clean, sugar-like sweetness with no bitter or cooling aftertaste.'
+          question: 'Does Sweet Monk Powder leave any bitter aftertaste or contain erythritol?',
+          answer: 'No. It is made with Monk Fruit Extract and Allulose, with no erythritol and no bitter or cooling aftertaste.'
         }
       ],
-      conclusion: 'Switching to Kosmico Sweet Monk Powder is one of the smartest upgrades you can make for your kitchen. With its 1:10 ratio, one compact 250g jar replaces 2.5 kg of refined sugar while keeping every cup of chai and bowl of dessert naturally delicious.'
+      conclusion: 'Switching to Kosmico Sweet Monk Powder is one of the smartest upgrades you can make for your kitchen. With its 1:1 ratio, clean Monk Fruit + Allulose blend, and 0g sugar, every cup of chai and bowl of dessert stays naturally delicious.'
     },
     contentHinglish: {
-      intro: 'Jab koi parivar safed cheeni chhodne ka sochta hai, toh sabse bada sawal hota hai: taste kaisa hoga aur kitna kharch aayega? Kosmico Sweet Monk Monk Fruit Sweetener Powder (250g) in dono pareshaniyon ko khatam karta hai. Iska 1:10 ratio matlab hai ki sirf 1 chammach powder aapko 10 chammach cheeni jitni mithaas deta hai.',
+      intro: 'Jab koi parivar safed cheeni chhodne ka sochta hai, toh sabse bada sawal hota hai: taste kaisa hoga aur kitna daalna hai? Kosmico Sweet Monk Monk Fruit Sweetener Powder (250g), jo Monk Fruit Extract aur Allulose se bana hai, in dono pareshaniyon ko khatam karta hai. Iska 1:1 ratio matlab hai ki 1 chammach powder aapko bilkul 1 chammach cheeni jitni mithaas deta hai.',
       sections: [
         {
-          heading: '1. 1:10 Ratio Ka Asan Hisab',
+          heading: '1. 1:1 Ratio Ka Asan Hisab',
           paragraphs: [
-            'Sweet Monk Powder mein concentrated plant-based monk fruit mithaas hoti hai, isliye aapko normal cheeni ka sirf dasva hissa (1/10th) hi use karna padta hai.',
-            'Is wajah se ek 250g ka jar aapke ghar ki lagbhag 2.5 kg safed cheeni ki jagah le leta hai — woh bhi bina kisi extra calories ya blood sugar spike ke.'
+            'Monk Fruit Extract aur Allulose ke shuddh blend ki wajah se Sweet Monk Powder ka volume aur mithaas bilkul safed cheeni jaisi hai — koi mushkil hisab nahi lagana padta.',
+            'Ek 250g jar mein lagbhag 50 servings (5g per serving) milti hain, jisme 0g sugar aur sirf 8.46 kcal per serving hoti hai — bina kisi blood sugar spike ke.'
           ],
           bulletPoints: [
-            '1 tablespoon Sweet Monk Powder = 10 tablespoons safed cheeni.',
-            'Poore parivar ki chai ke liye sirf aadha teaspoon kaafi hota hai.',
-            '250g jar = 2.5 kg cheeni ke barabar mithaas.'
+            '1 tablespoon Sweet Monk Powder = 1 tablespoon safed cheeni.',
+            '250g jar mein lagbhag 50 servings (5g each).',
+            'Ingredients: Monk Fruit Extract aur Allulose — 0g sugar, diabetic friendly.'
           ]
         },
         {
-          heading: '2. Zero Calories aur Bina Kisi Aftertaste Ke',
+          heading: '2. No Erythritol aur Bina Kisi Aftertaste Ke',
           paragraphs: [
-            'Stevia ya artificial sweeteners mein aksar kadwa ya chemical jaisa taste aata hai, khaaskar garam chai mein. Lekin Sweet Monk Powder garam aur thandi dono cheezon mein bilkul saaf aur natural mithaas deta hai.',
-            'Yeh 100% plant-based aur zero-calorie hai, isliye diabetes, weight loss aur fitness lifestyle ke liye bilkul safe hai.'
+            'Stevia ya erythritol wale sweeteners mein aksar kadwa ya thanda aftertaste aata hai, khaaskar garam chai mein. Lekin Sweet Monk Powder garam aur thandi dono cheezon mein bilkul saaf aur natural mithaas deta hai.',
+            'Yeh natural, diabetic-friendly aur low-calorie hai, isliye fitness aur parivar ke liye bilkul safe hai.'
           ]
         },
         {
           heading: '3. Rozana Sahi Matra Kaise Naapein',
           paragraphs: [
-            'Apne 250g jar mein ek chhota measuring spoon rakhein. Ek cup chai ke liye sirf ek chutki ya 1/4 teaspoon kaafi hai, aur poore parivar ke halwa ya cake ke liye sirf 1 tablespoon.'
+            'Apni regular cheeni wali chammach se hi seedha naapein! Ek cup chai ke liye 1 chammach (ya apne swad ke hisab se) aur kisi bhi dessert ya baking recipe mein bilkul cheeni jitni hi matra daalein.'
           ],
-          callout: 'Tip: Hamesha recipe ki cheeni ka dasva hissa daalkar taste check karein — iski mithaas kaafi rich hoti hai!'
+          callout: 'Tip: 1:1 ratio hone ki wajah se aapko apni purani recipes badalne ki zaroorat nahi — bas cheeni ki jagah barabar matra mein Sweet Monk Powder daalein!'
         }
       ],
       faqs: [
         {
-          question: 'Ek 250g jar kitne din chalta hai?',
-          answer: 'Ek 3–4 logon ke parivar mein rozana chai, coffee aur weekend sweets mein use karne par yeh jar aaram se 2 se 3 mahine chal jata hai.'
+          question: 'Ek 250g jar mein kitni servings hoti hain?',
+          answer: 'Ek 250g jar mein 5g ke hisab se lagbhag 50 servings hoti hain, jisme 0g sugar aur sirf 8.46 kcal per serving milti hai.'
         },
         {
-          question: 'Kya isme koi kadwa aftertaste aata hai?',
-          answer: 'Bilkul nahi. Yeh bilkul cheeni jaisi clean aur smooth mithaas deta hai.'
+          question: 'Kya isme erythritol ya koi kadwa aftertaste hota hai?',
+          answer: 'Bilkul nahi. Yeh Monk Fruit Extract aur Allulose se bana hai, isme zero erythritol hai aur yeh cheeni jaisi clean mithaas deta hai.'
         }
       ],
-      conclusion: 'Kosmico Sweet Monk Powder aapke kitchen ka sabse smart upgrade hai. Ek chhota 250g jar 2.5 kg cheeni ki jagah leta hai aur aapke parivar ko rakhta hai glucose spikes se door.'
+      conclusion: 'Kosmico Sweet Monk Powder aapke kitchen ka sabse smart upgrade hai. 1:1 ratio aur 0g sugar ke sath yeh aapke parivar ko rakhta hai glucose spikes se door.'
     }
   },
   {
@@ -179,12 +179,12 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
         {
           heading: '2. Quick Recipe Guide: 3 Classic Swaps',
           paragraphs: [
-            'Use the simple 1:10 rule whenever adapting your grandmother’s recipe:'
+            'Use the simple 1:1 spoon-for-spoon rule whenever adapting your grandmother’s recipe:'
           ],
           bulletPoints: [
-            'Gajar Halwa (500g carrots): Replace 10 tablespoons of sugar with just 1 tablespoon of Sweet Monk Powder after carrots soften in milk.',
-            'Almond & Makhana Kheer (1 litre milk): Stir in 3/4 to 1 tablespoon of Sweet Monk Powder during the last 5 minutes of simmering with cardamom.',
-            'Besan Ladoo (2 cups besan): Mix 1.5 tablespoons of Sweet Monk Powder into the warm roasted besan-ghee mixture before shaping.'
+            'Gajar Halwa (500g carrots): Replace 10 tablespoons of sugar with 10 tablespoons of Sweet Monk Powder after carrots soften in milk.',
+            'Almond & Makhana Kheer (1 litre milk): Stir in 6–8 tablespoons of Sweet Monk Powder (or to taste) during the last 5 minutes of simmering with cardamom.',
+            'Besan Ladoo (2 cups besan): Mix 8–10 tablespoons of Sweet Monk Powder into the warm roasted besan-ghee mixture before shaping.'
           ]
         },
         {
@@ -215,12 +215,12 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
         {
           heading: '2. 3 Classic Mithai Ke Asan Swaps',
           paragraphs: [
-            'Apni purani recipes mein bas 1:10 ka niyam lagayein:'
+            'Apni purani recipes mein bas 1:1 ka niyam lagayein (jitni cheeni, utna hi Sweet Monk Powder):'
           ],
           bulletPoints: [
-            'Gajar Halwa (500g gajar): 10 chammach cheeni ki jagah sirf 1 chammach Sweet Monk Powder daalein jab gajar doodh mein pak jaye.',
-            'Makhana Kheer (1 litre doodh): Doodh gaadha hone par aakhiri 5 minute mein 3/4 se 1 chammach powder aur elaichi milayein.',
-            'Besan Ladoo (2 cup besan): Bhune hue besan aur ghee ke halka thanda hone par 1.5 chammach powder milakar ladoo baandhein.'
+            'Gajar Halwa (500g gajar): 10 chammach cheeni ki jagah 10 chammach Sweet Monk Powder daalein jab gajar doodh mein pak jaye.',
+            'Makhana Kheer (1 litre doodh): Doodh gaadha hone par aakhiri 5 minute mein 6–8 chammach powder (ya swad anusar) aur elaichi milayein.',
+            'Besan Ladoo (2 cup besan): Bhune hue besan aur ghee ke halka thanda hone par 8–10 chammach powder milakar ladoo baandhein.'
           ]
         },
         {
@@ -244,8 +244,8 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
     slug: 'monk-fruit-powder-vs-liquid-drops-which-to-choose',
     title: 'Monk Fruit Powder vs. Liquid Drops: Which Kosmico Sweet Monk Fits Your Routine?',
     titleHinglish: 'Monk Fruit Powder vs. Liquid Drops: Aapke Kitchen Aur Lifestyle Ke Liye Kaun Sa Best Hai?',
-    excerpt: 'Compare Kosmico Sweet Monk Powder (250g, 1:10 ratio) and Sweet Monk Liquid Drops side by side to choose the right format for chai, baking, and travel.',
-    excerptHinglish: 'Kosmico Sweet Monk Powder (250g) aur Liquid Drops ke beech ka farq jaanein — chai, baking, cooking aur travel ke liye kaun sa format best hai.',
+    excerpt: 'Compare Kosmico Sweet Monk Powder (250g, 1:1 ratio) and Sweet Monk Liquid Drops side by side to choose the right format for chai, baking, and travel.',
+    excerptHinglish: 'Kosmico Sweet Monk Powder (250g, 1:1 ratio) aur Liquid Drops ke beech ka farq jaanein — chai, baking, cooking aur travel ke liye kaun sa format best hai.',
     date: 'December 4, 2026',
     readingTime: '5 min read',
     category: 'Natural Sweeteners',
@@ -276,10 +276,10 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
         {
           src: '/assets/blogs/blog-dec04-powder-product.jpg',
           alt: 'Kosmico Sweet Monk Powder 250g box and jar',
-          caption: 'Clear 1:10 measuring makes recipe conversion effortless.',
-          captionHinglish: '1:10 ratio ke sath kisi bhi recipe ko sugar-free banana asan hai.',
+          caption: 'Clear 1:1 measuring makes recipe conversion effortless.',
+          captionHinglish: '1:1 ratio ke sath kisi bhi recipe ko sugar-free banana asan hai.',
           tag: 'Easy Ratio',
-          tagHinglish: '1:10 Power'
+          tagHinglish: '1:1 Power'
         }
       ]
     },
@@ -294,7 +294,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
           ],
           bulletPoints: [
             'Ideal for baking, halwa, kheer, ladoo, smoothies, and curd.',
-            '1:10 ratio gives huge value: 250g jar replaces 2.5 kg of sugar.',
+            '1:1 ratio (Monk Fruit Extract & Allulose): 1 tbsp replaces 1 tbsp sugar with 0g sugar.',
             'Easy to scoop for multi-cup family tea or coffee.'
           ]
         },
@@ -330,7 +330,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
           ],
           bulletPoints: [
             'Baking, halwa, kheer, ladoo, smoothies aur dahi ke liye best.',
-            '1:10 ratio: ek 250g jar 2.5 kg cheeni ke barabar chalta hai.',
+            '1:1 ratio (Monk Fruit Extract & Allulose): 1 chammach = 1 chammach cheeni, bina sugar spike ke.',
             'Subah ki family chai ke liye chammach se naapna bahut asan.'
           ]
         },
@@ -359,7 +359,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
   {
     id: '45',
     slug: 'sugar-free-baking-guide-india-monk-fruit-powder',
-    title: 'Zero-Sugar Baking at Home: Cakes, Muffins & Cookies with 1:10 Monk Fruit Powder',
+    title: 'Zero-Sugar Baking at Home: Cakes, Muffins & Cookies with 1:1 Monk Fruit Powder',
     titleHinglish: 'Ghar Par Zero-Sugar Baking: Sweet Monk Powder Se Banayein Cakes, Muffins Aur Cookies',
     excerpt: 'Master eggless, refined-sugar-free Indian home baking using Kosmico Sweet Monk Powder without losing fluffiness, golden browning, or flavor.',
     excerptHinglish: 'Bina refined sugar ke ghar par soft aur tasty cakes, muffins aur cookies kaise bake karein? Jaaniye Sweet Monk Powder ke sath baking ke asan tips.',
@@ -374,7 +374,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
     coverImage: '/assets/blogs/blog-dec04-powder-product.jpg',
     tags: ['Sugar Free Baking', 'Monk Fruit Baking', 'Healthy Cakes', 'Diabetic Desserts', 'Sweet Monk Powder'],
     metaTitle: 'Sugar-Free Baking Guide with Monk Fruit Powder | Kosmico',
-    metaDescription: 'Learn how to bake fluffy sugar-free cakes, muffins, and almond cookies at home using Kosmico Sweet Monk 1:10 Monk Fruit Sweetener Powder.',
+    metaDescription: 'Learn how to bake fluffy sugar-free cakes, muffins, and almond cookies at home using Kosmico Sweet Monk 1:1 Monk Fruit Sweetener Powder.',
     keywords: 'sugar free baking india, monk fruit powder cake recipe, diabetic friendly baking, sweet monk powder baking',
     gallery: {
       title: 'Guilt-Free Home Bakery',
@@ -393,12 +393,12 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       ]
     },
     content: {
-      intro: 'Baking without white sugar used to mean dense, flat cakes or an unpleasant artificial aftertaste. Because Kosmico Sweet Monk Powder is 1:10 concentrated and heat-stable, you can sweeten whole-wheat, almond-flour, and oat-based bakes cleanly while keeping calories and carbs low.',
+      intro: 'Baking without white sugar used to mean dense, flat cakes or an unpleasant artificial aftertaste. Because Kosmico Sweet Monk Powder is a 1:1 blend of Monk Fruit Extract and Allulose that is heat-stable, you can sweeten whole-wheat, almond-flour, and oat-based bakes spoon-for-spoon while keeping sugar at 0g.',
       sections: [
         {
-          heading: '1. Balancing Moisture When Removing Bulk Sugar',
+          heading: '1. Keeping Perfect Bulk & Texture with 1:1 Replacement',
           paragraphs: [
-            'White sugar adds both sweetness and bulk to a cake batter. When you replace 10 tablespoons of sugar with just 1 tablespoon of Sweet Monk Powder, add 2–3 tablespoons of mashed banana, unsweetened applesauce, or thick curd to keep your sponge moist and tender.'
+            'White sugar adds both sweetness and bulk to a cake batter. Because Sweet Monk Powder uses a 1:1 ratio with Allulose, you replace 10 tablespoons of sugar with 10 tablespoons of Sweet Monk Powder — preserving your sponge’s natural volume, moist crumb, and golden browning.'
           ],
           bulletPoints: [
             'Sift Sweet Monk Powder directly with almond flour, whole-wheat atta, or oats.',
@@ -409,7 +409,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
         {
           heading: '2. Sample Recipe: 5-Ingredient Almond Oat Mug Cake',
           paragraphs: [
-            'Mix 4 tbsp oat flour, 2 tbsp almond flour, 1/2 tsp baking powder, 5 tbsp milk, 1 tsp melted butter or coconut oil, and 1/2 tsp Kosmico Sweet Monk Powder. Microwave for 75 seconds for a warm, blood-sugar-friendly treat.'
+            'Mix 4 tbsp oat flour, 2 tbsp almond flour, 1/2 tsp baking powder, 5 tbsp milk, 1 tsp melted butter or coconut oil, and 1.5 tbsp Kosmico Sweet Monk Powder. Microwave for 75 seconds for a warm, blood-sugar-friendly treat.'
           ]
         }
       ],
@@ -422,12 +422,12 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       conclusion: 'With a few simple moisture tricks and Kosmico Sweet Monk Powder, weekend baking becomes a healthy ritual the whole family can enjoy.'
     },
     contentHinglish: {
-      intro: 'Pehle bina cheeni ke baking karne par cake ya toh hard ban jata tha ya usme ajeeb sa taste aata tha. Lekin Kosmico Sweet Monk Powder 1:10 ratio aur heat-stable quality ke sath aap ghar par whole-wheat, oats aur almond flour ke soft cakes aur cookies bana sakte hain.',
+      intro: 'Pehle bina cheeni ke baking karne par cake ya toh hard ban jata tha ya usme ajeeb sa taste aata tha. Lekin Kosmico Sweet Monk Powder (Monk Fruit Extract + Allulose) ke 1:1 ratio aur heat-stable quality ke sath aap ghar par whole-wheat, oats aur almond flour ke soft cakes aur cookies bilkul cheeni ki tarah bake kar sakte hain.',
       sections: [
         {
-          heading: '1. Bulk Aur Moisture Ko Balance Kaise Karein',
+          heading: '1. 1:1 Ratio Se Perfect Volume Aur Soft Texture',
           paragraphs: [
-            'Safed cheeni baking mein volume aur moisture deti hai. Jab aap 10 chammach cheeni ki jagah sirf 1 chammach Sweet Monk Powder use karte hain, toh batter mein 2–3 chammach gaadha dahi ya mashed banana milane se cake bilkul soft banta hai.'
+            'Safed cheeni baking mein volume aur moisture deti hai. Sweet Monk Powder ka 1:1 ratio aur Allulose hone ki wajah se aap 10 chammach cheeni ki jagah 10 chammach Sweet Monk Powder use karte hain, jisse cake ka volume aur golden colour bilkul bakery jaisa rehta hai.'
           ],
           bulletPoints: [
             'Sweet Monk Powder ko atta ya almond flour ke sath chhaan kar milayein.',
@@ -438,7 +438,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
         {
           heading: '2. Jhatpat Recipe: Almond Oat Mug Cake',
           paragraphs: [
-            '4 chammach oat flour, 2 chammach almond flour, 1/2 tsp baking powder, 5 chammach doodh, 1 tsp melted butter aur 1/2 tsp Kosmico Sweet Monk Powder milakar 75 seconds microwave karein — aapka healthy mug cake taiyar hai.'
+            '4 chammach oat flour, 2 chammach almond flour, 1/2 tsp baking powder, 5 chammach doodh, 1 tsp melted butter aur 1.5 tbsp Kosmico Sweet Monk Powder milakar 75 seconds microwave karein — aapka healthy mug cake taiyar hai.'
           ]
         }
       ],
@@ -496,7 +496,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
             'Start by replacing the sugar jar next to your tea kettle with your Sweet Monk Powder jar. Use it for morning masala chai, filter coffee, oats porridge, and kids’ warm milk.'
           ],
           bulletPoints: [
-            'Day 1: Morning and evening chai with 1/4 tsp per cup.',
+            'Day 1: Morning and evening chai with 1 tsp per cup (1:1 just like your regular sugar).',
             'Day 2: Breakfast oats, daliya, or cornflakes sweetened lightly.',
             'Day 3: Afternoon nimbu pani, buttermilk, or cold coffee.'
           ]
@@ -526,7 +526,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
             'Sabse pehle gas ke paas rakhe cheeni ke dabbe ko hatakar wahan Sweet Monk Powder ka jar rakhein. Subah ki chai, coffee, oats aur bachon ke doodh mein iska istemal shuru karein.'
           ],
           bulletPoints: [
-            'Din 1: Subah aur shaam ki chai mein sirf ek chhota pinch ya 1/4 tsp.',
+            'Din 1: Subah aur shaam ki chai mein 1 tsp per cup (bilkul apni regular cheeni ke barabar 1:1).',
             'Din 2: Nashte ka daliya ya oats bina cheeni ke meetha karein.',
             'Din 3: Dopahar ka nimbu pani ya cold coffee isse banayein.'
           ]

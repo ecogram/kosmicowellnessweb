@@ -6,8 +6,8 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
     slug: 'how-to-make-sugar-free-indian-mithai-sweet-monk-conversion-guide',
     title: 'How to Use Sweet Monk in Indian Mithai: Complete Sugar-to-Monk-Fruit Ratio & Recipe Guide',
     titleHinglish: 'Ghar Par Sugar-Free Indian Mithai Kaise Banayein: Sweet Monk Ka Sahi Ratio Aur Halwai Guide',
-    excerpt: 'Want to make Gajar Ka Halwa, Kheer, Besan Laddu, or Rasmalai without white sugar? Use this exact Sweet Monk Powder (1:10) and Liquid Drops conversion guide for authentic halwai taste with zero sugar spike.',
-    excerptHinglish: 'Gajar ka Halwa, Kheer, Besan Laddu ya Rasmalai bina cheeni ke banana chahte hain? Dekhein Sweet Monk Powder (1:10) aur Liquid Drops ka exact ratio aur halwai-style texture tips.',
+    excerpt: 'Want to make Gajar Ka Halwa, Kheer, Besan Laddu, or Rasmalai without white sugar? Use this exact Sweet Monk Powder (1:1) and Liquid Drops conversion guide for authentic halwai taste with zero sugar spike.',
+    excerptHinglish: 'Gajar ka Halwa, Kheer, Besan Laddu ya Rasmalai bina cheeni ke banana chahte hain? Dekhein Sweet Monk Powder (1:1) aur Liquid Drops ka exact ratio aur halwai-style texture tips.',
     date: 'December 24, 2026',
     readingTime: '7 min read',
     category: 'Healthy Recipes',
@@ -19,13 +19,13 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
     coverImage: '/assets/blogs/blog-sugar-free-mithai.jpg',
     tags: ['Sugar-Free Mithai', 'Sweet Monk Recipes', 'Indian Sweets', 'Monk Fruit Powder', 'Zero Calorie Dessert'],
     metaTitle: 'How to Use Sweet Monk in Indian Mithai: Ratio & Recipes | Kosmico Wellness',
-    metaDescription: 'Learn exact Sweet Monk Powder (1:10) and 10ml Drops ratios to make sugar-free Gajar Halwa, Kheer, Besan Laddu, and Rasmalai at home with zero bitter aftertaste.',
+    metaDescription: 'Learn exact Sweet Monk Powder (1:1) and 10ml Drops ratios to make sugar-free Gajar Halwa, Kheer, Besan Laddu, and Rasmalai at home with zero bitter aftertaste.',
     keywords: 'sugar free indian mithai recipe, how to use monk fruit in indian sweets, sweet monk powder ratio in halwa, sugar free kheer besan laddu india, diabetic friendly mithai at home',
     gallery: {
       title: 'Choose the Right Sweet Monk Format for Your Mithai',
       titleHinglish: 'Apni Mithai Ke Hisab Se Sahi Sweet Monk Pack Chunein',
-      subtitle: 'Use Sweet Monk 250g Powder (1:10) for dry laddus & barfis, and 10ml Drops for kheer, rasmalai & chai.',
-      subtitleHinglish: 'Dry laddu aur barfi ke liye Sweet Monk 250g Powder (1:10) aur kheer, rasmalai ya doodh wali mithai ke liye 10ml Drops use karein.',
+      subtitle: 'Use Sweet Monk 250g Powder (1:1) for dry laddus & barfis, and 10ml Drops for kheer, rasmalai & chai.',
+      subtitleHinglish: 'Dry laddu aur barfi ke liye Sweet Monk 250g Powder (1:1) aur kheer, rasmalai ya doodh wali mithai ke liye 10ml Drops use karein.',
       images: [
         {
           src: '/assets/blogs/blog-sugar-free-mithai.jpg',
@@ -45,11 +45,11 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
         },
         {
           src: '/assets/blogs/blog-dec04-powder-product.jpg',
-          alt: 'Kosmico Sweet Monk 250g Powder 1:10 sugar replacement jar',
-          caption: '250g Powder (1:10 ratio): 10g replaces 100g white sugar in halwa, laddu & barfi.',
-          captionHinglish: '250g Powder (1:10 ratio): 10g powder = 100g cheeni halwa, laddu aur barfi mein.',
-          tag: '1:10 Powder',
-          tagHinglish: '1:10 Powder'
+          alt: 'Kosmico Sweet Monk 250g Powder 1:1 sugar replacement jar',
+          caption: '250g Powder (1:1 ratio): 100g replaces 100g white sugar spoon-for-spoon in halwa, laddu & barfi.',
+          captionHinglish: '250g Powder (1:1 ratio): 100g powder = 100g cheeni halwa, laddu aur barfi mein.',
+          tag: '1:1 Powder',
+          tagHinglish: '1:1 Powder'
         }
       ]
     },
@@ -60,7 +60,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
           heading: '1. Powder vs. Drops: Which Sweet Monk Should You Use in Mithai?',
           paragraphs: [
             'Many first-time home cooks wonder whether to use [Sweet Monk 250g Powder](/products/sweet-monk-monk-fruit-sweetener-250gm) or [Sweet Monk 10ml Liquid Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml) in Indian desserts. Both use [pure monk fruit extract](/what-is-monk-fruit) (mogrosides), which is naturally heat-stable up to cooking and simmering temperatures.',
-            'As a simple kitchen rule: use **Sweet Monk Powder (1:10 ratio)** when making dry or semi-dry mithai like Besan Laddu, Atta Laddu, Kaju Katli, or Coconut Barfi, where dry mixing matters. Use **Sweet Monk 10ml Drops (1 drop = 1 tsp sugar)** for liquid or milk-based sweets like Kheer, Rasmalai, Phirni, and Badam Milk. For a deeper comparison, read our guide on [Monk Fruit Powder vs Liquid Drops](/blog/monk-fruit-powder-vs-liquid-drops-which-to-choose).'
+            'As a simple kitchen rule: use **Sweet Monk Powder (1:1 ratio, Monk Fruit Extract & Allulose)** when making dry or semi-dry mithai like Besan Laddu, Atta Laddu, Kaju Katli, or Coconut Barfi, where spoon-for-spoon bulk and dry mixing matter. Use **Sweet Monk 10ml Drops (1 drop = 1 tsp sugar)** for liquid or milk-based sweets like Kheer, Rasmalai, Phirni, and Badam Milk. For a deeper comparison, read our guide on [Monk Fruit Powder vs Liquid Drops](/blog/monk-fruit-powder-vs-liquid-drops-which-to-choose).'
           ]
         },
         {
@@ -69,14 +69,14 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
             'The [World Health Organization (WHO)](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) recommends keeping free sugar intake well below 10% (ideally under 5%) of daily energy. A single katori of regular halwa can cross that entire daily limit. Use this tested conversion table to cut 100% of added sugar:'
           ],
           table: {
-            headers: ['Indian Mithai (Approx. 4–5 Servings)', 'Traditional White Sugar', 'Sweet Monk 250g Powder (1:10)', 'Sweet Monk 10ml Drops (1 Drop = 1 tsp)'],
+            headers: ['Indian Mithai (Approx. 4–5 Servings)', 'Traditional White Sugar', 'Sweet Monk 250g Powder (1:1)', 'Sweet Monk 10ml Drops (1 Drop = 1 tsp)'],
             rows: [
-              ['Gajar Ka Halwa (500g carrots + 500ml milk)', '100g (approx. 20 tsp)', '10g (approx. 2 tsp)', '18–20 drops'],
-              ['Rice or Makhana Kheer (1 litre milk)', '80g (approx. 16 tsp)', '8g (approx. 1.5 tsp)', '15–16 drops'],
-              ['Besan Laddu (250g besan + 120g ghee)', '120g powdered sugar', '12g (approx. 2.5 tsp)', 'Not recommended for dry binding; use Powder'],
-              ['Rasmalai / Rabri Milk (750ml milk)', '60g (approx. 12 tsp)', '6g (approx. 1.2 tsp)', '12 drops'],
-              ['Suji Halwa / Sheera (1 cup semolina)', '100g (approx. 20 tsp)', '10g (approx. 2 tsp)', '18–20 drops'],
-              ['Moong Dal Halwa (200g yellow moong)', '120g (approx. 24 tsp)', '12g (approx. 2.5 tsp)', '22–24 drops']
+              ['Gajar Ka Halwa (500g carrots + 500ml milk)', '100g (approx. 20 tsp)', '100g (approx. 20 tsp)', '18–20 drops'],
+              ['Rice or Makhana Kheer (1 litre milk)', '80g (approx. 16 tsp)', '80g (approx. 16 tsp)', '15–16 drops'],
+              ['Besan Laddu (250g besan + 120g ghee)', '120g powdered sugar', '120g (1:1 swap)', 'Not recommended for dry binding; use Powder'],
+              ['Rasmalai / Rabri Milk (750ml milk)', '60g (approx. 12 tsp)', '60g (approx. 12 tsp)', '12 drops'],
+              ['Suji Halwa / Sheera (1 cup semolina)', '100g (approx. 20 tsp)', '100g (approx. 20 tsp)', '18–20 drops'],
+              ['Moong Dal Halwa (200g yellow moong)', '120g (approx. 24 tsp)', '120g (approx. 24 tsp)', '22–24 drops']
             ]
           },
           callout: 'Pro Tip: Always taste after adding 80% of the recommended amount. Because monk fruit has clean sweetness without [white sugar](/comparisons/white-sugar) heaviness, many families prefer 10–15% less sweetness!'
@@ -84,7 +84,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
         {
           heading: '3. Three Halwai Secrets for Perfect Texture Without Sugar Syrup',
           paragraphs: [
-            'White sugar does two jobs in mithai: it sweetens, and when boiled, it creates a sticky glaze or binding bulk. Because [Sweet Monk works at 1/10th the volume of sugar](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar), follow these three simple techniques so your sweets never turn dry or crumbly:'
+            'White sugar does two jobs in mithai: it sweetens, and when boiled, it creates a sticky glaze or binding bulk. Because [Sweet Monk Powder uses a 1:1 ratio with Monk Fruit Extract and Allulose](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar), you get natural bulk without white sugar’s glycemic spike — just follow these three simple techniques for halwai-style texture:'
           ],
           bulletPoints: [
             'Add Sweet Monk toward the final 5 minutes of simmering (for halwa and kheer) or after turning off the flame while the besan/atta is still warm—this preserves delicate aromas of saffron (kesar) and green cardamom (elaichi).',
@@ -116,7 +116,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
           heading: '1. Mithai Mein Powder Use Karein Ya Drops?',
           paragraphs: [
             'Bahut se log poochte hain ki mithai banate waqt [Sweet Monk 250g Powder](/products/sweet-monk-monk-fruit-sweetener-250gm) dalein ya [Sweet Monk 10ml Liquid Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml). Dono hi [pure monk fruit extract](/what-is-monk-fruit) se bane hain aur pakane par kharab nahi hote.',
-            'Aasan niyam: **Sweet Monk Powder (1:10 ratio)** dry ya semi-dry mithai jaise Besan Laddu, Atta Laddu, Kaju Katli ya Barfi ke liye best hai. **Sweet Monk 10ml Drops (1 boond = 1 chammach cheeni)** doodh wali mithai jaise Kheer, Rasmalai, Phirni aur Badam Milk ke liye best hai. Detail mein samajhne ke liye padhein [Monk Fruit Powder vs Liquid Drops](/blog/monk-fruit-powder-vs-liquid-drops-which-to-choose).'
+            'Aasan niyam: **Sweet Monk Powder (1:1 ratio, Monk Fruit Extract & Allulose)** dry ya semi-dry mithai jaise Besan Laddu, Atta Laddu, Kaju Katli ya Barfi ke liye best hai jahan cheeni jitna bulk zaroori hai. **Sweet Monk 10ml Drops (1 boond = 1 chammach cheeni)** doodh wali mithai jaise Kheer, Rasmalai, Phirni aur Badam Milk ke liye best hai. Detail mein samajhne ke liye padhein [Monk Fruit Powder vs Liquid Drops](/blog/monk-fruit-powder-vs-liquid-drops-which-to-choose).'
           ]
         },
         {
@@ -125,14 +125,14 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
             '[World Health Organization (WHO)](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) ke mutabik daily added sugar ko kam se kam rakhna chahiye. Is tested table ki madad se apni har mithai se 100% cheeni hatayein:'
           ],
           table: {
-            headers: ['Mithai (4–5 Servings)', 'Purani White Sugar', 'Sweet Monk 250g Powder (1:10)', 'Sweet Monk 10ml Drops'],
+            headers: ['Mithai (4–5 Servings)', 'Purani White Sugar', 'Sweet Monk 250g Powder (1:1)', 'Sweet Monk 10ml Drops'],
             rows: [
-              ['Gajar Ka Halwa (500g gajar + 500ml doodh)', '100g (lagbhag 20 chammach)', '10g (lagbhag 2 chammach)', '18–20 boondein'],
-              ['Chawal / Makhana Kheer (1 litre doodh)', '80g (lagbhag 16 chammach)', '8g (lagbhag 1.5 chammach)', '15–16 boondein'],
-              ['Besan Laddu (250g besan + 120g ghee)', '120g pisi cheeni', '12g (lagbhag 2.5 chammach)', 'Powder use karein'],
-              ['Rasmalai / Rabri Doodh (750ml doodh)', '60g (lagbhag 12 chammach)', '6g (lagbhag 1.2 chammach)', '12 boondein'],
-              ['Suji Halwa (1 cup suji)', '100g (lagbhag 20 chammach)', '10g (lagbhag 2 chammach)', '18–20 boondein'],
-              ['Moong Dal Halwa (200g moong dal)', '120g (lagbhag 24 chammach)', '12g (lagbhag 2.5 chammach)', '22–24 boondein']
+              ['Gajar Ka Halwa (500g gajar + 500ml doodh)', '100g (lagbhag 20 chammach)', '100g (lagbhag 20 chammach)', '18–20 boondein'],
+              ['Chawal / Makhana Kheer (1 litre doodh)', '80g (lagbhag 16 chammach)', '80g (lagbhag 16 chammach)', '15–16 boondein'],
+              ['Besan Laddu (250g besan + 120g ghee)', '120g pisi cheeni', '120g (1:1 swap)', 'Powder use karein'],
+              ['Rasmalai / Rabri Doodh (750ml doodh)', '60g (lagbhag 12 chammach)', '60g (lagbhag 12 chammach)', '12 boondein'],
+              ['Suji Halwa (1 cup suji)', '100g (lagbhag 20 chammach)', '100g (lagbhag 20 chammach)', '18–20 boondein'],
+              ['Moong Dal Halwa (200g moong dal)', '120g (lagbhag 24 chammach)', '120g (lagbhag 24 chammach)', '22–24 boondein']
             ]
           },
           callout: 'Pro Tip: Pehle 80% matra dalein aur taste check karein. Kyunki ismein [white sugar](/comparisons/white-sugar) jaisa bharipan nahi hota, zyadatar parivaron ko thodi kam mithaas hi perfect lagti hai!'
@@ -140,7 +140,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
         {
           heading: '3. Bina Chashni Ke Halwai Jaisa Texture Pane Ke 3 Secrets',
           paragraphs: [
-            'Cheeni sirf meetha nahi karti, balki chashni banakar mithai ko bandhti bhi hai. Kyunki [Sweet Monk cheeni se 10 guna kam matra mein lagta hai](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar), yeh 3 aasan tips apnayein:'
+            'Cheeni sirf meetha nahi karti, balki chashni banakar mithai ko bandhti bhi hai. Kyunki [Sweet Monk Powder mein 1:1 ratio ke sath Monk Fruit Extract aur Allulose hai](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar), yeh bina sugar spike ke natural bulk deta hai—bas halwai jaisa texture pane ke liye yeh 3 aasan tips apnayein:'
           ],
           bulletPoints: [
             'Halwa ya kheer pakne ke aakhiri 5 minute mein Sweet Monk dalein, aur laddu ke liye gas band karne ke baad gungune besan mein milayein—isse kesar aur elaichi ki khushboo bani rehti hai.',
@@ -236,10 +236,10 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
           ],
           bulletPoints: [
             '**Light Gulab Jamun Syrup:** Simmer 1 cup water with 3 crushed green cardamoms, a few saffron strands, and 1 tsp rose water for 5 minutes. Turn off the heat and stir in 12–15 drops of [Sweet Monk 10ml Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml) (1 drop = 1 tsp sweetness). Soak pan-roasted or air-fried paneer-khoya jamuns in the warm aromatic syrup.',
-            '**Almond & Elaichi Barfi (Keto & Diabetic Safe):** Warm 150g fine almond flour with 1.5 tbsp ghee and 3 tbsp unsweetened khoya/milk powder. Add 1.5 tsp [Sweet Monk 250g Powder](/products/sweet-monk-monk-fruit-sweetener-250gm), mix smoothly, press onto a greased tray, top with pistachios, and slice.',
-            '**Instant Malai Peda:** Reduce 1 cup full-cream milk with 1/2 cup unsweetened paneer/khoya until thick. Stir in 1 tsp Sweet Monk Powder + cardamom powder, cool slightly, and shape into soft pedas.'
+            '**Almond & Elaichi Barfi (Keto & Diabetic Safe):** Warm 150g fine almond flour with 1.5 tbsp ghee and 3 tbsp unsweetened khoya/milk powder. Add 3 tbsp [Sweet Monk 250g Powder](/products/sweet-monk-monk-fruit-sweetener-250gm) (1:1 to taste), mix smoothly, press onto a greased tray, top with pistachios, and slice.',
+            '**Instant Malai Peda:** Reduce 1 cup full-cream milk with 1/2 cup unsweetened paneer/khoya until thick. Stir in 2 tbsp Sweet Monk Powder (1:1 to taste) + cardamom powder, cool slightly, and shape into soft pedas.'
           ],
-          callout: 'Clean Label Promise: Kosmico Sweet Monk 10ml Drops contain only 3 simple ingredients—Monk Fruit Extract, Water, and Ascorbic Acid—with zero maltodextrin or hidden fillers. Inspect our [full ingredients & lab transparency](/ingredients).'
+          callout: 'Clean Label Promise: Kosmico Sweet Monk 10ml Drops contain only 3 simple ingredients—Monk Fruit Extract, Water, and Ascorbic Acid—while our 250g Powder is made with Monk Fruit Extract and Allulose, with zero erythritol and zero maltodextrin. Inspect our [full ingredients & lab transparency](/ingredients).'
         }
       ],
       faqs: [
@@ -284,10 +284,10 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
           ],
           bulletPoints: [
             '**Light Gulab Jamun Syrup:** 1 cup pani mein 3 kooti elaichi, thoda kesar aur 1 tsp gulab jal 5 minute ubal lein. Gas band karke 12–15 boond [Sweet Monk 10ml Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml) milayein aur air-fried ya pan-roasted jamun dubo dein.',
-            '**Badam Elaichi Barfi (Keto & Diabetic Safe):** 150g badam powder ko 1.5 chammach ghee aur 3 chammach bina cheeni wale khoya ke sath halka garam karein. Ismein 1.5 tsp [Sweet Monk 250g Powder](/products/sweet-monk-monk-fruit-sweetener-250gm) milakar tray mein jamayein aur pista lagakar kaat lein.',
-            '**Instant Malai Peda:** 1 cup doodh aur 1/2 cup paneer/khoya ko gadha hone tak pakayein. 1 tsp Sweet Monk Powder + elaichi milakar thanda karein aur soft pede bana lein.'
+            '**Badam Elaichi Barfi (Keto & Diabetic Safe):** 150g badam powder ko 1.5 chammach ghee aur 3 chammach bina cheeni wale khoya ke sath halka garam karein. Ismein 3 chammach [Sweet Monk 250g Powder](/products/sweet-monk-monk-fruit-sweetener-250gm) (1:1 swad anusar) milakar tray mein jamayein aur pista lagakar kaat lein.',
+            '**Instant Malai Peda:** 1 cup doodh aur 1/2 cup paneer/khoya ko gadha hone tak pakayein. 2 chammach Sweet Monk Powder (1:1 swad anusar) + elaichi milakar thanda karein aur soft pede bana lein.'
           ],
-          callout: 'Clean Label Guarantee: Kosmico Sweet Monk 10ml Drops mein sirf 3 shuddh cheezein hain—Monk Fruit Extract, Water aur Ascorbic Acid. Koi maltodextrin ya hidden filler nahi. Dekhein [Ingredients & Lab Transparency](/ingredients).'
+          callout: 'Clean Label Guarantee: Kosmico Sweet Monk 10ml Drops mein sirf 3 shuddh cheezein hain—Monk Fruit Extract, Water aur Ascorbic Acid—aur 250g Powder Monk Fruit Extract aur Allulose se bana hai (zero erythritol, zero maltodextrin). Dekhein [Ingredients & Lab Transparency](/ingredients).'
         }
       ],
       faqs: [

@@ -263,7 +263,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
     metaDescription: 'Make delicious daily Indian breakfasts like meetha daliya, overnight oats, and fruit curd without sugar or honey using Kosmico Sweet Monk.',
     keywords: 'sugar free breakfast india, meetha daliya without sugar, oats sweetener monk fruit, healthy indian breakfast bowls, sweet monk recipes',
     content: {
-      intro: 'Breakfast sets your blood sugar and energy tone for the entire day. Starting the morning with sweetened cornflakes, jam toast, or sugary tea triggers a mid-morning crash by 11 AM. With [Kosmico Sweet Monk Drops](/blog/sweet-monk-10ml-drops-1-drop-equals-1-teaspoon-guide) or [1:10 Powder](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar), you can enjoy warm, comforting sweet breakfasts every morning in just 5 minutes—with zero added sugar.',
+      intro: 'Breakfast sets your blood sugar and energy tone for the entire day. Starting the morning with sweetened cornflakes, jam toast, or sugary tea triggers a mid-morning crash by 11 AM. With [Kosmico Sweet Monk Drops](/blog/sweet-monk-10ml-drops-1-drop-equals-1-teaspoon-guide) or [1:1 Powder](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar), you can enjoy warm, comforting sweet breakfasts every morning in just 5 minutes—with zero added sugar.',
       sections: [
         {
           heading: '1. Five Everyday Breakfast Bowls Ready in 5 Minutes',
@@ -306,7 +306,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
       conclusion: 'A healthy breakfast does not have to be bland or savory every day. Upgrade your daily oats, daliya, and curd with [Kosmico Sweet Monk](/shop) and learn [how monk fruit works](/how-it-works) to keep your morning energy steady until lunch.'
     },
     contentHinglish: {
-      intro: 'Subah ka nashta aapke pure din ki energy aur blood sugar decide karta hai. Meethe cornflakes, jam bread ya cheeni wali chai se din shuru karne par 11 baje tak thakan lagne lagti hai. [Kosmico Sweet Monk Drops](/blog/sweet-monk-10ml-drops-1-drop-equals-1-teaspoon-guide) ya [1:10 Powder](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar) ke sath aap sirf 5 minute mein garam aur tasty meetha nashta bana sakte hain—bina kisi cheeni ke.',
+      intro: 'Subah ka nashta aapke pure din ki energy aur blood sugar decide karta hai. Meethe cornflakes, jam bread ya cheeni wali chai se din shuru karne par 11 baje tak thakan lagne lagti hai. [Kosmico Sweet Monk Drops](/blog/sweet-monk-10ml-drops-1-drop-equals-1-teaspoon-guide) ya [1:1 Powder](/blog/sweet-monk-powder-1-to-10-ratio-replaces-white-sugar) ke sath aap sirf 5 minute mein garam aur tasty meetha nashta bana sakte hain—bina kisi cheeni ke.',
       sections: [
         {
           heading: '1. Rozana Subah 5 Minute Mein Banne Wale 5 Breakfast Bowls',
