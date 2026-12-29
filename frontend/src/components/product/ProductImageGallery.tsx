@@ -12,6 +12,7 @@ interface ProductImageGalleryProps {
   productId?: string;
   slug?: string;
   productName?: string;
+  isLiquidDrops?: boolean;
   initialImages?: string[];
   onActiveImageChange?: (url: string) => void;
 }
@@ -29,6 +30,7 @@ const DEFAULT_FALLBACK_IMAGES = [
 
 export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
   productName = 'Sweet Monk Fruit Sweetener Drops',
+  isLiquidDrops = true,
   initialImages,
   onActiveImageChange
 }) => {
@@ -109,7 +111,11 @@ export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
         {/* Main Product Image with subtle zoom on hover */}
         <img
           src={currentImage}
-          alt={`${productName} — Kosmico Sweet Monk erythritol free monk fruit sweetener drops India`}
+          alt={
+            isLiquidDrops
+              ? `${productName} — Kosmico Sweet Monk erythritol free monk fruit sweetener drops India`
+              : `${productName} — Kosmico Sweet Monk erythritol free 1:1 monk fruit sweetener powder India`
+          }
           className="w-full h-full object-contain p-6 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
@@ -202,7 +208,7 @@ export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
                 >
                   <img
                     src={img}
-                    alt=""
+                    alt={`${productName} view ${idx + 1} — Kosmico Sweet Monk`}
                     className="w-full h-full object-contain mix-blend-multiply"
                   />
                 </button>

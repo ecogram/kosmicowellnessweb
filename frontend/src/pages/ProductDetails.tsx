@@ -18,6 +18,11 @@ import { NotFound } from './NotFound';
 import { normalizeProductSlug } from '../utils/slug';
 import { ProductImageGallery } from '../components/product/ProductImageGallery';
 import { SweetenerComparisonChart } from '../components/product/SweetenerComparisonChart';
+import {
+  ProductSeoDetails,
+  getProductFaqs,
+  buildProductFaqSchema,
+} from '../components/product/ProductSeoDetails';
 import { ProductDetailSkeleton } from '../components/skeletons/ProductDetailSkeleton';
 import { trackMetaFunnelEvent } from '../utils/metaPixel';
 
@@ -79,15 +84,15 @@ export function ProductDetails() {
   const images = product.images?.length
     ? product.images
     : [
-        '/assets/products/sweet-monk-original.jpg',
-        '/assets/products/Your Chai in 3 Steps.png',
-        '/assets/products/Sweet Monk Sugar Comparison Chart.png',
-        '/assets/products/Kosmico Sweetness, Skip the Spike.png',
-        '/assets/products/Kosmico 1 Drop Spoon Banner.jpg',
-        '/assets/products/kosmico_nutritional_test_report_brand_theme.png',
-        '/assets/products/Kosmico Sweet Monk Comparison Chart.png',
-        '/assets/products/Modern Nutrition Facts Infographic.jpg'
-      ];
+      '/assets/products/sweet-monk-original.jpg',
+      '/assets/products/Your Chai in 3 Steps.png',
+      '/assets/products/Sweet Monk Sugar Comparison Chart.png',
+      '/assets/products/Kosmico Sweetness, Skip the Spike.png',
+      '/assets/products/Kosmico 1 Drop Spoon Banner.jpg',
+      '/assets/products/kosmico_nutritional_test_report_brand_theme.png',
+      '/assets/products/Kosmico Sweet Monk Comparison Chart.png',
+      '/assets/products/Modern Nutrition Facts Infographic.jpg'
+    ];
 
   const isWishlisted = wishlist?.items?.some((item: any) => {
     const itemId = typeof item === 'string' ? item : (item?._id || item?.id);
@@ -211,6 +216,9 @@ export function ProductDetails() {
   };
 
   const canonicalSlug = normalizeProductSlug(product.slug) || normalizeProductSlug(slug) || slug;
+  const isLiquidDrops = !/250\s?g|powder/i.test(`${product.name} ${canonicalSlug}`);
+  const productFaqs = getProductFaqs(product.name, isLiquidDrops);
+  const faqSchema = buildProductFaqSchema(productFaqs);
 
   const productSchema = {
     '@type': 'Product',
@@ -278,17 +286,25 @@ export function ProductDetails() {
   return (
     <div className="py-12 bg-background min-h-[90vh]">
       <SEO
-        title={`${product.name} — Monk Fruit Sweetener Drops India | Kosmico Wellness`}
-        description={
-          product.description
-            ? `Buy pure monk fruit extract liquid online India — ${product.name}. Erythritol free monk fruit sweetener for chai and coffee, zero calorie, no aftertaste. ${product.description}`.slice(0, 160)
-            : `Buy pure monk fruit extract liquid online India — ${product.name}. Erythritol free monk fruit sweetener & liquid monk fruit drops for chai and coffee with zero calorie & no aftertaste.`
+        title={
+          isLiquidDrops
+            ? `${product.name} — Zero Calorie Monk Fruit Sweetener Drops India | Kosmico Wellness`
+            : `${product.name} — 1:1 Monk Fruit Sweetener Powder India | Baking & Mithai | Kosmico Wellness`
         }
-        keywords={`${product.name}, monk fruit sweetener drops India, erythritol free monk fruit sweetener, liquid monk fruit drops for chai and coffee, zero calorie sugar substitute drops no aftertaste, buy pure monk fruit extract liquid online India, sweet monk, sweet monk drops, Kosmico Wellness, keto sweetener`}
+        description={
+          isLiquidDrops
+            ? `Buy ${product.name} online in India. 100% erythritol-free zero calorie monk fruit drops for chai & coffee (~200 drops/bottle), no bitter aftertaste.`
+            : `Buy ${product.name} online in India. 1:1 spoon-for-spoon monk fruit & allulose sweetener powder for chai, baking & Indian mithai—erythritol-free, 0g sugar.`
+        }
+        keywords={
+          isLiquidDrops
+            ? `${product.name}, monk fruit sweetener drops India, erythritol free monk fruit sweetener, liquid monk fruit drops for chai and coffee, zero calorie sugar substitute drops no aftertaste, buy pure monk fruit extract liquid online India, sweet monk, sweet monk drops, Kosmico Wellness, keto sweetener`
+            : `${product.name}, monk fruit sweetener powder India, 1:1 sugar replacement powder, monk fruit allulose sweetener India, erythritol free monk fruit powder, sugar free mithai baking sweetener, zero sugar substitute India, sweet monk powder, Kosmico Wellness, keto sweetener`
+        }
         canonicalUrl={`https://www.kosmicowellness.com/products/${canonicalSlug}`}
         ogType="product"
         ogImage={images[0] ? (images[0].startsWith('http') ? images[0] : `https://www.kosmicowellness.com${images[0]}`) : 'https://www.kosmicowellness.com/kosmico-logo.png'}
-        schema={productSchema}
+        schema={[productSchema, faqSchema]}
       />
       <Container>
         <Link
@@ -306,6 +322,7 @@ export function ProductDetails() {
               productId={product._id || product.id}
               slug={product.slug || slug}
               productName={product.name}
+              isLiquidDrops={isLiquidDrops}
               initialImages={images}
               onActiveImageChange={(img) => setActiveImage(img)}
             />
@@ -481,11 +498,10 @@ export function ProductDetails() {
                       }
                       setQuantity(quantity + 1);
                     }}
-                    className={`w-9 h-9 flex items-center justify-center transition-colors font-bold text-base cursor-pointer ${
-                      quantity >= stock || isOutOfStock
-                        ? 'text-amber-600 bg-amber-50/50 hover:bg-amber-100/50'
-                        : 'text-text-main hover:bg-neutral-100'
-                    }`}
+                    className={`w-9 h-9 flex items-center justify-center transition-colors font-bold text-base cursor-pointer ${quantity >= stock || isOutOfStock
+                      ? 'text-amber-600 bg-amber-50/50 hover:bg-amber-100/50'
+                      : 'text-text-main hover:bg-neutral-100'
+                      }`}
                     title={quantity >= stock ? `Only ${stock} items available in stock` : 'Increase quantity'}
                   >
                     +
@@ -499,11 +515,10 @@ export function ProductDetails() {
                   <button
                     onClick={handleAddToCart}
                     disabled={addToCartMutation.isPending}
-                    className={`flex-1 py-3.5 px-5 font-bold text-sm rounded-xl transition-all shadow-sm ${
-                      isOutOfStock
-                        ? 'bg-neutral-100 text-neutral-400 border border-neutral-300 cursor-not-allowed shadow-none'
-                        : 'border-2 border-primary text-primary hover:bg-primary/5 cursor-pointer'
-                    }`}
+                    className={`flex-1 py-3.5 px-5 font-bold text-sm rounded-xl transition-all shadow-sm ${isOutOfStock
+                      ? 'bg-neutral-100 text-neutral-400 border border-neutral-300 cursor-not-allowed shadow-none'
+                      : 'border-2 border-primary text-primary hover:bg-primary/5 cursor-pointer'
+                      }`}
                   >
                     {isOutOfStock ? 'Out of Stock' : addToCartMutation.isPending ? 'Adding to Cart...' : 'Add to Cart'}
                   </button>
@@ -513,8 +528,8 @@ export function ProductDetails() {
                     onClick={handleToggleWishlist}
                     disabled={toggleWishlistMutation.isPending}
                     className={`w-12 h-12 flex items-center justify-center border rounded-xl transition-all shrink-0 cursor-pointer shadow-xs active:scale-95 disabled:opacity-50 ${isWishlisted
-                        ? 'bg-rose-50 border-rose-300 text-rose-600 shadow-rose-100'
-                        : 'border-border bg-background hover:bg-neutral-100 text-text-main hover:text-rose-500'
+                      ? 'bg-rose-50 border-rose-300 text-rose-600 shadow-rose-100'
+                      : 'border-border bg-background hover:bg-neutral-100 text-text-main hover:text-rose-500'
                       }`}
                     title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
                     aria-label="Toggle Wishlist"
@@ -527,11 +542,10 @@ export function ProductDetails() {
                 <button
                   onClick={handleBuyNow}
                   disabled={addToCartMutation.isPending || isOutOfStock}
-                  className={`w-full py-4 px-6 font-extrabold text-base rounded-xl transition-all flex items-center justify-center gap-2 ${
-                    isOutOfStock
-                      ? 'bg-neutral-200 text-neutral-500 shadow-none cursor-not-allowed'
-                      : 'bg-accent text-white hover:bg-accent/90 shadow-lg shadow-accent/20 cursor-pointer'
-                  }`}
+                  className={`w-full py-4 px-6 font-extrabold text-base rounded-xl transition-all flex items-center justify-center gap-2 ${isOutOfStock
+                    ? 'bg-neutral-200 text-neutral-500 shadow-none cursor-not-allowed'
+                    : 'bg-accent text-white hover:bg-accent/90 shadow-lg shadow-accent/20 cursor-pointer'
+                    }`}
                 >
                   <Zap className={`w-5 h-5 ${isOutOfStock ? 'fill-neutral-400' : 'fill-white'}`} />
                   <span>{isOutOfStock ? 'Out of Stock' : 'BUY NOW (1-Click Express Checkout)'}</span>
@@ -562,6 +576,8 @@ export function ProductDetails() {
         </div>
 
         <SweetenerComparisonChart />
+
+        <ProductSeoDetails productName={product.name} isLiquidDrops={isLiquidDrops} />
 
         <ProductReviews productId={product._id} />
       </Container>
