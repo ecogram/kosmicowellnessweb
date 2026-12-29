@@ -13,7 +13,7 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
     category: 'Natural Sweeteners',
     author: {
       name: 'Kosmico Editorial Team',
-      role: 'Natural Sweetener & Label Guide',
+      role: 'Kitchen Taste-Test & Ingredient Label Research',
       avatar: '/assets/blogs/author-clinical-team.jpg',
     },
     coverImage: '/assets/blogs/sweet-monk-10ml-drops-official.jpg',
@@ -35,23 +35,31 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
           tag: '10ml Drops',
           tagHinglish: '10ml Drops',
         },
+        {
+          src: '/assets/blogs/Sweet Monk Sweetener Comparison-8.png',
+          alt: 'Sweet Monk vs Other Sweeteners Comparison',
+          caption: 'Sweet Monk vs Stevia and sugar-alcohol blends: clean sweetness without bitter aftertaste or fillers.',
+          captionHinglish: 'Sweet Monk vs Stevia aur sugar-alcohol blends: bina bitter aftertaste aur bina fillers ke clean mithas.',
+          tag: 'Comparison',
+          tagHinglish: 'Comparison',
+        },
       ],
     },
     content: {
-      intro: 'If you want clean, zero-calorie sweetness without a bitter aftertaste or erythritol fillers, **Monk Fruit** clearly beats Stevia. While most commercial stevia brands leave a metallic, licorice-like taste in hot drinks and hide erythritol or maltodextrin on the label, [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml) delivers pure, sugar-like sweetness that stays stable even in boiling chai and cooking.',
+      intro: 'If you want clean, zero-calorie sweetness without a bitter aftertaste or erythritol fillers, **Monk Fruit** clearly beats Stevia. Unlike our broader [taste and science comparison](/blog/monk-fruit-vs-stevia-honest-taste-comparison), this practical guide is based on everyday **Indian kitchen testing** (boiling masala chai, black coffee, and 200°C+ mithai) plus an **ingredient-label audit** of store-bought sweeteners in India—so you can pick a clean daily food sweetener like [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml) with confidence.',
       sections: [
         {
-          heading: '1. Quick Comparison: Sweet Monk (Kosmico) vs Stevia',
+          heading: '1. Quick Comparison: Monk Fruit vs Stevia vs Erythritol',
           paragraphs: [
-            'Here is how [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml) compares against typical store-bought Stevia sweeteners in India:'
+            'Here is how [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml) compares against typical store-bought Stevia and Erythritol blends in India (see our [full 3-way side effects & taste breakdown](/blog/sweet-monk-vs-stevia-vs-erythritol-complete-comparison) for deeper ingredient details):'
           ],
           table: {
-            headers: ['Parameter', 'Sweet Monk (Kosmico)', 'Commercial Stevia (Market Brands)'],
+            headers: ['Parameter', 'Sweet Monk (Kosmico)', 'Commercial Stevia', 'Erythritol Blends'],
             rows: [
-              ['Calories', '0 Calories (0.0 Glycemic Index)', '0 Calories (fillers may add hidden carbs)'],
-              ['Taste / Aftertaste', 'Clean, cane-sugar-like sweetness — zero bitterness', 'Bitter, metallic, or licorice-like aftertaste'],
-              ['Erythritol-Free', 'Yes, 100% Erythritol-Free (gentle on gut)', 'Often blended with Erythritol, Dextrose, or Maltodextrin'],
-              ['Cooking Safe (up to 200°C+)', 'Yes, heat-stable for chai, coffee, baking & mithai', 'Can turn sharper or more bitter under high heat'],
+              ['Calories', '0 Calories (0.0 Glycemic Index)', '0 Calories (fillers may add carbs)', 'Low / ~0.2 kcal per gram'],
+              ['Taste / Aftertaste', 'Clean, cane-sugar-like sweetness — zero bitterness', 'Bitter, metallic, or licorice-like aftertaste', 'Cooling / minty sensation in mouth'],
+              ['Erythritol-Free', 'Yes, 100% Erythritol-Free (gentle on gut)', 'Often blended with Erythritol or Maltodextrin', '80%–99% Erythritol sugar alcohol'],
+              ['Cooking Safe (up to 200°C+)', 'Yes, heat-stable for chai, coffee, baking & mithai', 'Can turn sharper or more bitter under high heat', 'Can recrystallize or turn gritty on cooling'],
             ],
           },
         },
@@ -93,23 +101,23 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
           answer: 'Since 1 drop equals 1 teaspoon of sugar sweetness, a single 10ml bottle easily replaces months of daily tea and coffee sugar.',
         },
       ],
-      conclusion: 'Upgrade your daily chai, coffee, and homemade mithai without bitter stevia or erythritol fillers. Grab the **Buy 2 Get 1 Free** offer today on the [Kosmico Shop](/shop) or order [Sweet Monk 10ml Liquid Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml) directly.',
+      conclusion: 'Upgrade your daily chai, coffee, and homemade mithai without bitter stevia or erythritol fillers. Explore all pack sizes on the [Kosmico Shop](/shop) or order [Sweet Monk 10ml Liquid Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml) directly.',
     },
     contentHinglish: {
-      intro: 'Agar aap bina kisi kadwe (bitter) aftertaste aur bina erythritol ke ek natural, zero-calorie sweetener dhoondh rahe hain, toh **Monk Fruit** Stevia se kahin better choice hai. Jahan market ke zyadaatar stevia brands garam chai ya coffee mein metallic taste chhodte hain aur unme erythritol ya maltodextrin fillers hote hain, wahin [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml) aapko bilkul cheeni jaisa clean swad deta hai.',
+      intro: 'Agar aap bina kisi kadwe (bitter) aftertaste aur bina erythritol ke ek natural, zero-calorie food sweetener dhoondh rahe hain, toh **Monk Fruit** Stevia se kahin better choice hai. Hamare [honest taste aur science comparison](/blog/monk-fruit-vs-stevia-honest-taste-comparison) ke alawa, yeh guide specifically **Indian kitchen testing** (ubalti masala chai, black coffee aur 200°C+ mithai) aur **label ingredient check** par based hai—taaki aap [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml) jaisa clean option aasani se chun sakein.',
       sections: [
         {
-          heading: '1. Quick Comparison: Sweet Monk (Kosmico) vs Stevia',
+          heading: '1. Quick Comparison: Monk Fruit vs Stevia vs Erythritol',
           paragraphs: [
-            'Dekhein [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml) aur market ke commercial Stevia mein kya farq hai:'
+            'Dekhein [Sweet Monk (Kosmico)](/products/kosmico-classic-monk-fruit-sweetener-10ml), commercial Stevia aur Erythritol blends mein kya farq hai (erythritol side effects ki poori detail ke liye hamara [3-way comparison](/blog/sweet-monk-vs-stevia-vs-erythritol-complete-comparison) bhi padhein):'
           ],
           table: {
-            headers: ['Feature', 'Sweet Monk (Kosmico)', 'Commercial Stevia (Market Brands)'],
+            headers: ['Feature', 'Sweet Monk (Kosmico)', 'Commercial Stevia', 'Erythritol Blends'],
             rows: [
-              ['Calories', '0 Calories (0.0 Glycemic Index)', '0 Calories (fillers se hidden carbs aa sakte hain)'],
-              ['Taste / Aftertaste', 'Clean, cheeni jaisi mithas — zero bitter aftertaste', 'Kadwa, metallic ya licorice-like aftertaste'],
-              ['Erythritol-Free', 'Haan, 100% Erythritol-Free (no bloating/gas)', 'Aksar Erythritol, Dextrose ya Maltodextrin mixed'],
-              ['Cooking Safe (up to 200°C+)', 'Haan, chai, coffee, baking aur mithai ke liye safe', 'High heat par taste aur kadwa ho sakta hai'],
+              ['Calories', '0 Calories (0.0 Glycemic Index)', '0 Calories (fillers se carbs aa sakte hain)', 'Low / ~0.2 kcal per gram'],
+              ['Taste / Aftertaste', 'Clean, cheeni jaisi mithas — zero bitter aftertaste', 'Kadwa, metallic ya licorice-like aftertaste', 'Mooh mein thanda (cooling) ya minty feel'],
+              ['Erythritol-Free', 'Haan, 100% Erythritol-Free (pet ke liye halka)', 'Aksar Erythritol ya Maltodextrin mixed', '80%–99% Erythritol sugar alcohol'],
+              ['Cooking Safe (up to 200°C+)', 'Haan, chai, coffee, baking aur mithai ke liye safe', 'High heat par taste aur kadwa ho sakta hai', 'Thanda hone par jam (crystallize) sakta hai'],
             ],
           },
         },
@@ -151,7 +159,7 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
           answer: 'Isme sirf 1 boond 1 chammach cheeni ke barabar mithas deti hai, isliye ek 10ml bottle aasani se mahinon tak chalti hai.',
         },
       ],
-      conclusion: 'Apni daily chai, coffee aur mithai ko banayein 100% guilt-free aur erythritol-free! Abhi chal rahe **Buy 2 Get 1 Free** offer ka fayda uthayein [Kosmico Shop](/shop) par ya seedha order karein [Sweet Monk 10ml Liquid Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml).',
+      conclusion: 'Apni daily chai, coffee aur mithai ko banayein 100% guilt-free aur erythritol-free! Saare pack sizes dekhein [Kosmico Shop](/shop) par ya seedha order karein [Sweet Monk 10ml Liquid Drops](/products/kosmico-classic-monk-fruit-sweetener-10ml).',
     },
   },
   {
