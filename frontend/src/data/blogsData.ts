@@ -76,7 +76,10 @@ export interface BlogPost {
   coverImage: string;
   tags: string[];
   metaTitle: string;
+  metaTitleHinglish?: string;
   metaDescription: string;
+  metaDescriptionHinglish?: string;
+  defaultLanguage?: 'en' | 'hinglish';
   keywords: string;
   content: BlogContent;
   contentHinglish?: BlogContent;
@@ -98,8 +101,10 @@ import { NEW_BLOGS_DEC_24 } from './newBlogsDec24';
 import { NEW_BLOGS_DEC_25 } from './newBlogsDec25';
 import { NEW_BLOGS_DEC_28 } from './newBlogsDec28';
 import { NEW_BLOGS_DEC_29 } from './newBlogsDec29';
+import { NEW_BLOGS_DEC_30 } from './newBlogsDec30';
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...NEW_BLOGS_DEC_30,
   ...NEW_BLOGS_DEC_29,
   ...NEW_BLOGS_DEC_28,
   ...NEW_BLOGS_DEC_25,

@@ -14,57 +14,71 @@ import {
 import toast from 'react-hot-toast';
 import { PLAY_STORE_URL } from '../utils/constants';
 
-const LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const INLINE_TOKEN_PATTERN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g;
 
 /**
- * Renders inline Markdown-style links `[label](url)` inside blog text as
- * clickable internal `<Link>` or external `<a target="_blank">` backlinks.
+ * Renders inline Markdown-style `**bold**` text as `<strong>` and
+ * `[label](url)` links as clickable internal `<Link>` or external `<a>` tags.
  */
 function renderTextWithLinks(text: string): ReactNode {
-  if (!text.includes('](')) return text;
+  if (!text.includes('**') && !text.includes('](')) return text;
 
   const parts: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
-  LINK_PATTERN.lastIndex = 0;
+  INLINE_TOKEN_PATTERN.lastIndex = 0;
 
-  while ((match = LINK_PATTERN.exec(text)) !== null) {
-    const [fullMatch, label, rawUrl] = match;
+  while ((match = INLINE_TOKEN_PATTERN.exec(text)) !== null) {
+    const token = match[0];
     const matchIndex = match.index;
 
     if (matchIndex > lastIndex) {
       parts.push(text.slice(lastIndex, matchIndex));
     }
 
-    const url = rawUrl.trim();
-    const isInternal = url.startsWith('/');
-    const isExternal = /^https?:\/\//i.test(url);
-    const linkClass =
-      'text-[#0a7a40] font-semibold underline decoration-[#0a7a40]/40 underline-offset-2 hover:text-emerald-800 hover:decoration-emerald-800 transition-colors';
-
-    if (isInternal) {
+    if (token.startsWith('**') && token.endsWith('**')) {
       parts.push(
-        <Link key={`${matchIndex}-${url}`} to={url} className={linkClass}>
-          {label}
-        </Link>
-      );
-    } else if (isExternal) {
-      parts.push(
-        <a
-          key={`${matchIndex}-${url}`}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          {label}
-        </a>
+        <strong key={`b-${matchIndex}`} className="font-bold text-neutral-900">
+          {token.slice(2, -2)}
+        </strong>
       );
     } else {
-      parts.push(fullMatch);
+      const linkMatch = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(token);
+      if (linkMatch) {
+        const [, label, rawUrl] = linkMatch;
+        const url = rawUrl.trim();
+        const isInternal = url.startsWith('/');
+        const isExternal = /^https?:\/\//i.test(url);
+        const linkClass =
+          'text-[#0a7a40] font-semibold underline decoration-[#0a7a40]/40 underline-offset-2 hover:text-emerald-800 hover:decoration-emerald-800 transition-colors';
+
+        if (isInternal) {
+          parts.push(
+            <Link key={`${matchIndex}-${url}`} to={url} className={linkClass}>
+              {label}
+            </Link>
+          );
+        } else if (isExternal) {
+          parts.push(
+            <a
+              key={`${matchIndex}-${url}`}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              {label}
+            </a>
+          );
+        } else {
+          parts.push(token);
+        }
+      } else {
+        parts.push(token);
+      }
     }
 
-    lastIndex = matchIndex + fullMatch.length;
+    lastIndex = matchIndex + token.length;
   }
 
   if (lastIndex === 0) return text;
@@ -382,14 +396,20 @@ function BlogPhotoGallery({ gallery, isHinglish }: { gallery: BlogGallery; isHin
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
 
-  // Language state: 'en' for English, 'hinglish' for Hinglish
-  const [language, setLanguage] = useState<'en' | 'hinglish'>(() => {
-    return (localStorage.getItem('kosmico_blog_lang') as 'en' | 'hinglish') || 'en';
-  });
-
   const post = useMemo(() => {
     return BLOG_POSTS.find((p) => p.slug === slug);
   }, [slug]);
+
+  // Language state: 'en' for English, 'hinglish' for Hinglish
+  const [language, setLanguage] = useState<'en' | 'hinglish'>(() => {
+    const saved = localStorage.getItem('kosmico_blog_lang') as 'en' | 'hinglish' | null;
+    return saved || post?.defaultLanguage || 'en';
+  });
+
+  useEffect(() => {
+    const saved = localStorage.getItem('kosmico_blog_lang') as 'en' | 'hinglish' | null;
+    setLanguage(saved || post?.defaultLanguage || 'en');
+  }, [post?.slug, post?.defaultLanguage]);
 
   if (!post) {
     return (
@@ -405,6 +425,9 @@ export function BlogPostPage() {
   const isHinglish = language === 'hinglish';
   const currentTitle = isHinglish && post.titleHinglish ? post.titleHinglish : post.title;
   const currentExcerpt = isHinglish && post.excerptHinglish ? post.excerptHinglish : post.excerpt;
+  const currentMetaTitle = isHinglish && post.metaTitleHinglish ? post.metaTitleHinglish : post.metaTitle;
+  const currentMetaDescription =
+    isHinglish && post.metaDescriptionHinglish ? post.metaDescriptionHinglish : post.metaDescription;
   const currentContent = isHinglish && post.contentHinglish ? post.contentHinglish : post.content;
 
   const handleLanguageChange = (lang: 'en' | 'hinglish') => {
@@ -429,8 +452,8 @@ export function BlogPostPage() {
   const articleSchema = {
     '@type': 'BlogPosting',
     '@id': `https://www.kosmicowellness.com/blog/${post.slug}#article`,
-    headline: post.title,
-    description: post.metaDescription,
+    headline: currentTitle,
+    description: currentMetaDescription,
     image: resolvedImage,
     datePublished: '2026-10-15T08:00:00+05:30',
     dateModified: '2026-10-16T10:00:00+05:30',
@@ -453,11 +476,14 @@ export function BlogPostPage() {
 
   const pageSchemas: any[] = [articleSchema];
 
-  if (post.content.faqs && post.content.faqs.length > 0) {
+  const schemaFaqs =
+    currentContent.faqs && currentContent.faqs.length > 0 ? currentContent.faqs : post.content.faqs;
+
+  if (schemaFaqs && schemaFaqs.length > 0) {
     pageSchemas.push({
       '@type': 'FAQPage',
       '@id': `https://www.kosmicowellness.com/blog/${post.slug}#faq`,
-      mainEntity: post.content.faqs.map((faq) => ({
+      mainEntity: schemaFaqs.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
         acceptedAnswer: {
@@ -489,8 +515,8 @@ export function BlogPostPage() {
   return (
     <article className="bg-[#fcfdfc] min-h-screen py-10 md:py-16 font-sans">
       <SEO
-        title={`${post.metaTitle}`}
-        description={post.metaDescription}
+        title={currentMetaTitle}
+        description={currentMetaDescription}
         keywords={post.keywords}
         canonicalUrl={`https://www.kosmicowellness.com/blog/${post.slug}`}
         ogType="article"
@@ -884,7 +910,7 @@ export function BlogPostPage() {
         </div>
 
         {/* Floating Language Quick-Toggle for Long Reads */}
-        <div className="fixed bottom-6 right-6 z-40 print:hidden">
+        <div className="fixed bottom-6 left-4 sm:left-6 z-40 print:hidden">
           <div className="flex items-center gap-1.5 p-1.5 bg-neutral-900/95 backdrop-blur-md text-white rounded-full shadow-2xl border border-white/20">
             <div className="pl-3 pr-1 text-[11px] font-bold text-neutral-300 hidden sm:flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-amber-400" />
