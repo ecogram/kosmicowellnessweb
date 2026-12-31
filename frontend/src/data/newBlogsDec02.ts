@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec02-winter-glucose.jpg',
+    coverImage: '/assets/blogs/blog-dec02-winter-glucose.webp',
     tags: ['Winter Diabetes Care', 'Blood Sugar Control', 'Masala Chai', 'Insulin Sensitivity', 'Sweet Monk'],
     metaTitle: 'Winter Blood Sugar Management in India | Kosmico Wellness',
     metaDescription: 'Learn why blood sugar spikes in winter and how to manage glucose naturally with winter diet swaps and zero-calorie Sweet Monk drops.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
       subtitleHinglish: 'Sardiyon ki subah ko garam aur blood sugar ko balanced rakhein.',
       images: [
         {
-          src: '/assets/blogs/blog-dec02-winter-glucose.jpg',
+          src: '/assets/blogs/blog-dec02-winter-glucose.webp',
           alt: 'Warm winter masala chai with Kosmico Sweet Monk drops',
           caption: 'Enjoy cozy winter masala chai without refined sugar using Kosmico Sweet Monk drops.',
           captionHinglish: 'Kosmico Sweet Monk drops ke sath bina cheeni ke sardiyon ki masala chai ka maza lein.',
@@ -59,7 +59,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Switching to Kosmico Sweet Monk drops gives you clean, natural sweetness with zero calories and zero glycemic impact, while ginger, cinnamon, and tulsi in your chai actively support warmth and metabolic health.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-glucose.jpg',
+            src: '/assets/blogs/blog-dec02-winter-glucose.webp',
             alt: 'Kosmico Sweet Monk bottle and box next to winter masala chai',
             caption: '1 drop of Kosmico Sweet Monk equals 1 teaspoon of sugar—ideal for daily winter chai.'
           }
@@ -104,7 +104,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Adrak, elaichi aur dalchini wali garam chai mein cheeni ki jagah Kosmico Sweet Monk drops dalein. Sirf 1 drop 1 chammach cheeni jitni mithaas deta hai, bina kisi calorie ya sugar spike ke.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-glucose.jpg',
+            src: '/assets/blogs/blog-dec02-winter-glucose.webp',
             alt: 'Winter masala chai with Kosmico Sweet Monk',
             caption: 'Kosmico Sweet Monk drops ke sath sardiyon ki chai ka bina guilt maza lein.'
           }
@@ -126,9 +126,9 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     author: {
       name: 'Chef Meera Kapoor',
       role: 'Clinical Nutritionist & Healthy Recipe Developer',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec02-winter-sweets.jpg',
+    coverImage: '/assets/blogs/blog-dec02-winter-sweets.webp',
     tags: ['Gajar Halwa', 'Sugar Free Sweets', 'Winter Recipes', 'Diabetic Desserts', 'Sweet Monk'],
     metaTitle: 'Sugar-Free Gajar Halwa & Winter Sweets with Sweet Monk | Kosmico Wellness',
     metaDescription: 'Make delicious sugar-free Gajar Ka Halwa and Besan Ladoo at home using Kosmico Sweet Monk drops. Zero calories, diabetic-friendly.',
@@ -143,7 +143,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Simmer grated carrots in milk until soft, sauté in ghee, and stir in Kosmico Sweet Monk drops at the end according to your taste preference.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-sweets.jpg',
+            src: '/assets/blogs/blog-dec02-winter-sweets.webp',
             alt: 'Sugar-free Gajar Ka Halwa with Kosmico Sweet Monk bottle and box',
             caption: 'Rich, festive Gajar Ka Halwa sweetened naturally with Kosmico Sweet Monk.'
           },
@@ -179,7 +179,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Laal gajar ko doodh aur thode ghee mein pakayein, elaichi aur dry fruits dalein, aur aakhir mein swad anusar Kosmico Sweet Monk drops milayein.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-winter-sweets.jpg',
+            src: '/assets/blogs/blog-dec02-winter-sweets.webp',
             alt: 'Sugar-free Gajar Halwa with Kosmico Sweet Monk',
             caption: 'Bina cheeni aur bina gud ke tasty Gajar Ka Halwa.'
           }
@@ -201,9 +201,9 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec02-sweetener-comparison.jpg',
+    coverImage: '/assets/blogs/blog-dec02-sweetener-comparison.webp',
     tags: ['Monk Fruit vs Stevia', 'Gut Health', 'Zero Calorie Sweetener', 'Natural Sweeteners', 'Sweet Monk'],
     metaTitle: 'Monk Fruit vs Stevia vs Artificial Sweeteners | Kosmico Wellness',
     metaDescription: 'Compare monk fruit, stevia, and artificial sweeteners on taste, aftertaste, and gut microbiome safety.',
@@ -218,7 +218,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Kosmico Sweet Monk gets its sweetness from natural mogrosides—antioxidants found in monk fruit—delivering a clean, rounded sweetness without bitterness.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-sweetener-comparison.jpg',
+            src: '/assets/blogs/blog-dec02-sweetener-comparison.webp',
             alt: 'Kosmico Sweet Monk bottle and box with fresh monk fruit and herbal tea',
             caption: 'Kosmico Sweet Monk offers clean, plant-based sweetness without the bitter stevia aftertaste.'
           },
@@ -255,7 +255,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Stevia mein aksar kadwa aftertaste aata hai, aur artificial sweeteners gut bacteria ko nuksan pahuncha sakte hain. Kosmico Sweet Monk bina kadwahat ke clean mithaas deta hai.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-sweetener-comparison.jpg',
+            src: '/assets/blogs/blog-dec02-sweetener-comparison.webp',
             alt: 'Kosmico Sweet Monk with herbal tea',
             caption: 'Clean plant-based mithaas, bina kisi bitter aftertaste ke.'
           }
@@ -277,9 +277,9 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     author: {
       name: 'Rohan Kulkarni',
       role: 'Keto & Metabolic Nutrition Coach',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec02-intermittent-fasting.jpg',
+    coverImage: '/assets/blogs/blog-dec02-intermittent-fasting.webp',
     tags: ['Intermittent Fasting', 'Monk Fruit', 'Weight Loss', 'Black Coffee', 'Sweet Monk'],
     metaTitle: 'Does Monk Fruit Break Intermittent Fasting? | Kosmico Wellness',
     metaDescription: 'Find out if Kosmico Sweet Monk drops break intermittent fasting. Zero calories, zero insulin spike for 16:8 fasting.',
@@ -294,7 +294,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Adding 1–2 drops to plain black coffee or green tea keeps you in fat-burning mode while making your fasting window much easier to stick to.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-intermittent-fasting.jpg',
+            src: '/assets/blogs/blog-dec02-intermittent-fasting.webp',
             alt: 'Black coffee and Kosmico Sweet Monk bottle and box on morning desk',
             caption: 'Keep your fasting window effortless with zero-calorie Kosmico Sweet Monk.'
           }
@@ -323,7 +323,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Kosmico Sweet Monk mein 0 calories aur 0 carbs hain. Yeh insulin nahi badhata, isliye black coffee ya green tea mein 1-2 drops dalne se aapka fat-burning fast nahi toot-ta.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-intermittent-fasting.jpg',
+            src: '/assets/blogs/blog-dec02-intermittent-fasting.webp',
             alt: 'Morning coffee with Kosmico Sweet Monk',
             caption: 'Fasting window mein bina calories ke mithaas.'
           }
@@ -345,9 +345,9 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec02-pcos-hormone-balance.jpg',
+    coverImage: '/assets/blogs/blog-dec02-pcos-hormone-balance.webp',
     tags: ['PCOS', 'Insulin Resistance', 'Hormone Balance', 'Sugar Cravings', 'Sweet Monk'],
     metaTitle: 'PCOS, Insulin Resistance & Monk Fruit Sweetener | Kosmico Wellness',
     metaDescription: 'Manage PCOS insulin resistance and sugar cravings naturally with zero-glycemic Kosmico Sweet Monk drops.',
@@ -362,7 +362,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Using Kosmico Sweet Monk drops in your herbal tea, chia pudding, or evening smoothie satisfies your sweet tooth without spiking insulin.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-pcos-hormone-balance.jpg',
+            src: '/assets/blogs/blog-dec02-pcos-hormone-balance.webp',
             alt: 'Healthy berries, green tea, and Kosmico Sweet Monk bottle and box',
             caption: 'Support PCOS hormone balance by replacing refined sugar with zero-glycemic Kosmico Sweet Monk.'
           }
@@ -391,7 +391,7 @@ export const NEW_BLOGS_DEC_02: BlogPost[] = [
             'Herbal tea, smoothie ya chia pudding mein Kosmico Sweet Monk drops milane se mithaas bhi milti hai aur insulin bhi nahi badhta.'
           ],
           image: {
-            src: '/assets/blogs/blog-dec02-pcos-hormone-balance.jpg',
+            src: '/assets/blogs/blog-dec02-pcos-hormone-balance.webp',
             alt: 'PCOS friendly tea and berries with Kosmico Sweet Monk',
             caption: 'PCOS diet mein refined sugar ki jagah Kosmico Sweet Monk.'
           }

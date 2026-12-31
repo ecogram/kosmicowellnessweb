@@ -6,7 +6,7 @@ import { PLAY_STORE_URL } from '../../utils/constants';
 export const AppDownloadSection: React.FC = () => {
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const playStoreUrl = PLAY_STORE_URL;
-  const qrImageSrc = '/assets/icons/playstore-qr.jpg';
+  const qrImageSrc = '/assets/icons/playstore-qr.webp';
 
   return (
     <section className="py-16 md:py-24 bg-gradient-to-b from-emerald-900 via-emerald-800 to-emerald-950 text-white relative overflow-hidden">

@@ -14,9 +14,9 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
     author: {
       name: 'Chef Neha Sharma',
       role: 'Nutritionist & Recipe Developer',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-chai.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-chai.webp',
     tags: ['Sweet Monk Uses', 'Sugar Free Chai', 'Zero Calorie Coffee', 'Healthy Desserts', 'Natural Sweetener', 'Indian Kitchen'],
     metaTitle: 'Sweet Monk Drops Daily Uses | Chai, Coffee & Desserts Guide',
     metaDescription: 'Learn 7 practical ways to use Sweet Monk drops in daily life. Replace sugar in chai, coffee, desserts, and more without compromising taste. Zero calories, 100% natural.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
       subtitleHinglish: 'Asli photos jo batati hain ki Sweet Monk drops ko daily Indian meals aur beverages mein kaise use karein.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
           alt: 'Sweet Monk Monk Fruit Sweetener Drops',
           caption: 'Sweet Monk drops: Just 1 drop equals 1 teaspoon of sugar sweetness.',
           captionHinglish: 'Sweet Monk drops: Sirf 1 drop = 1 chammach cheeni ki meethas.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Product Highlight'
         },
         {
-          src: '/assets/blogs/blog-masala-chai-healthy.jpg',
+          src: '/assets/blogs/blog-masala-chai-healthy.webp',
           alt: 'Masala Chai Sweetened with Sweet Monk Drops',
           caption: 'Traditional masala chai with Sweet Monk drops - same taste, zero calories.',
           captionHinglish: 'Traditional masala chai Sweet Monk drops ke sath - wahi swad, zero calories.',
@@ -44,7 +44,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Subah Ki Ritual'
         },
         {
-          src: '/assets/blogs/blog-sugar-free-tracker-smoothie.jpg',
+          src: '/assets/blogs/blog-sugar-free-tracker-smoothie.webp',
           alt: 'Green Smoothie with Sweet Monk Drops',
           caption: 'Healthy smoothies naturally sweetened with Sweet Monk drops.',
           captionHinglish: 'Healthy smoothies Sweet Monk drops se natural sweetness ke sath.',
@@ -52,7 +52,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Healthy Drink'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-kheer.jpg',
+          src: '/assets/blogs/blog-sweetmonk-kheer.webp',
           alt: 'Sugar-Free Kheer Sweetened with Sweet Monk',
           caption: 'Traditional Indian kheer made diabetes-friendly with Sweet Monk drops.',
           captionHinglish: 'Traditional Indian kheer Sweet Monk drops se diabetes-friendly banayi gayi.',
@@ -60,7 +60,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Tyohar Special'
         },
         {
-          src: '/assets/blogs/blog-sugar-free-baking-cake.jpg',
+          src: '/assets/blogs/blog-sugar-free-baking-cake.webp',
           alt: 'Desserts with Sweet Monk Drops',
           caption: 'Fluffy desserts sweetened with Sweet Monk drops.',
           captionHinglish: 'Fluffy desserts Sweet Monk se bani meethi syrup ke sath.',
@@ -80,7 +80,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           ],
           callout: 'Pro Tip: Start with 1 drop and adjust to taste. Because Sweet Monk is intensely concentrated, a little goes a long way.',
           image: {
-            src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
             alt: 'Sweet Monk Monk Fruit Sweetener Drops Bottle',
             caption: 'Sweet Monk drops - your daily companion for guilt-free sweetness.'
           }
@@ -163,7 +163,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           ],
           callout: 'Pro Tip: 1 drop se shuru karein aur taste ke hisab se adjust karein. Sweet Monk bahut concentrated hai, thoda bahut kaafi hai.',
           image: {
-            src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
             alt: 'Sweet Monk Monk Fruit Sweetener Drops Bottle',
             caption: 'Sweet Monk drops - aapke daily guilt-free sweetness ke liye.'
           }
@@ -249,9 +249,9 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
     tags: ['Diabetes Care', 'Blood Sugar Control', 'HbA1c', 'Monk Fruit Diabetes', 'Natural Sweetener', 'Diabetic Diet India'],
     metaTitle: 'Is Monk Fruit Sweetener Safe for Diabetics in India? | Sweet Monk Guide',
     metaDescription: 'Is monk fruit sweetener safe for diabetics in India? Doctor-backed guide on Sweet Monk drops: Zero GI, zero calories, clinically proven to support blood glucose & HbA1c.',
@@ -263,7 +263,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
       subtitleHinglish: 'Research-backed information aur real patient stories Sweet Monk se blood sugar management par.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
           alt: 'Sweet Monk Monk Fruit Sweetener Drops',
           caption: 'Sweet Monk drops: Glycemic Index 0.0, 100% safe for diabetics.',
           captionHinglish: 'Sweet Monk drops: Glycemic Index 0.0, diabetics ke liye 100% safe.',
@@ -271,7 +271,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'GI 0.0'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+          src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
           alt: 'Blood Sugar Control with Sweet Monk',
           caption: 'Blood sugar spikes with sugar vs. stable levels with Sweet Monk.',
           captionHinglish: 'Sugar se blood sugar spikes vs. Sweet Monk se stable levels.',
@@ -279,7 +279,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Clinical Data'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-habits.jpg',
+          src: '/assets/blogs/blog-sweetmonk-habits.webp',
           alt: 'HbA1c Improvement with Sweet Monk',
           caption: '3-month HbA1c improvement with sugar-free diet using Sweet Monk.',
           captionHinglish: 'Sweet Monk se sugar-free diet ke sath 3-month HbA1c improvement.',
@@ -287,7 +287,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Real Results'
         },
         {
-          src: '/assets/blogs/blog-sugar-free-mithai.jpg',
+          src: '/assets/blogs/blog-sugar-free-mithai.webp',
           alt: 'Diabetic-Friendly Meal with Sweet Monk',
           caption: 'Complete diabetic-friendly meal featuring Sweet Monk-sweetened beverages.',
           captionHinglish: 'Complete diabetic-friendly meal Sweet Monk-sweetened beverages ke sath.',
@@ -307,7 +307,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           ],
           callout: 'Critical Fact: Sweet Monk has 0.0 GI and 0 calories. It is completely safe for all diabetic types, including gestational diabetes.',
           image: {
-            src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
             alt: 'Sweet Monk Monk Fruit Sweetener Drops',
             caption: 'Sweet Monk: The only zero-GI natural sweetener approved for diabetic diets.'
           }
@@ -404,7 +404,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           ],
           callout: 'Critical Fact: Sweet Monk ka 0.0 GI aur 0 calories hai. Ye sab diabetic types ke liye completely safe hai, including gestational diabetes.',
           image: {
-            src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
             alt: 'Sweet Monk Monk Fruit Sweetener Drops',
             caption: 'Sweet Monk: Sirf zero-GI natural sweetener jo diabetic diets ke liye approved hai.'
           }
@@ -504,9 +504,9 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
     author: {
       name: 'Dr. Vikram Patel',
       role: 'Nutritionist & Weight Loss Specialist',
-      avatar: '/assets/blogs/author-amit-kumar.jpg',
+      avatar: '/assets/blogs/author-amit-kumar.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-keto.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-keto.webp',
     tags: ['Keto Diet', 'Weight Loss', 'Zero Calorie Sweetener', 'Ketosis', 'Fat Burning', 'Low Carb Diet India'],
     metaTitle: 'Best Natural Sugar Substitute for Weight Loss and Keto India | Sweet Monk',
     metaDescription: 'Looking for the best natural sugar substitute for weight loss and keto India? Complete guide to Sweet Monk drops: 0 calories, 0 carbs, and ketosis friendly.',
@@ -518,7 +518,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
       subtitleHinglish: 'Keto-friendly recipes Sweet Monk drops ke sath, weight loss tips aur success stories ke sath.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
           alt: 'Sweet Monk Monk Fruit Sweetener Drops',
           caption: 'Sweet Monk drops: 0 calories, 0 carbs, 100% keto-friendly.',
           captionHinglish: 'Sweet Monk drops: 0 calories, 0 carbs, 100% keto-friendly.',
@@ -526,7 +526,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Keto-Approved'
         },
         {
-          src: '/assets/blogs/blog-sugar-free-tracker-smoothie.jpg',
+          src: '/assets/blogs/blog-sugar-free-tracker-smoothie.webp',
           alt: 'Keto Green Smoothie with Sweet Monk',
           caption: 'Fat-burning keto smoothie sweetened with Sweet Monk drops.',
           captionHinglish: 'Fat-burning keto smoothie Sweet Monk drops se sweetened.',
@@ -534,7 +534,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Keto Recipe'
         },
         {
-          src: '/assets/blogs/blog-sugar-free-baking-cake.jpg',
+          src: '/assets/blogs/blog-sugar-free-baking-cake.webp',
           alt: 'Keto Dessert with Sweet Monk',
           caption: 'Decadent keto dessert made with Sweet Monk.',
           captionHinglish: 'Decadent keto dessert Sweet Monk se bana.',
@@ -542,7 +542,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Keto Dessert'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+          src: '/assets/blogs/blog-sweetmonk-halwa.webp',
           alt: 'Complete Keto Meal with Sweet Monk',
           caption: 'Full keto meal plan featuring Sweet Monk beverages.',
           captionHinglish: 'Full keto meal plan Sweet Monk beverages ke sath.',
@@ -550,7 +550,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Keto Meal Plan'
         },
         {
-          src: '/assets/blogs/blog-masala-chai-healthy.jpg',
+          src: '/assets/blogs/blog-masala-chai-healthy.webp',
           alt: 'Keto Masala Chai with Sweet Monk',
           caption: 'Traditional keto chai made sugar-free with Sweet Monk.',
           captionHinglish: 'Traditional keto chai Sweet Monk se sugar-free bana.',
@@ -571,7 +571,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           ],
           callout: 'Keto Fact: Sweet Monk has 0.0 calories, 0.0 carbs, and 0.0 GI. It is the only sweetener that is 100% natural, 100% keto-safe, and 100% insulin-neutral.',
           image: {
-            src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
             alt: 'Sweet Monk Monk Fruit Sweetener Drops',
             caption: 'Sweet Monk: The keto-approved sweetener that never breaks ketosis.'
           }
@@ -622,7 +622,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
             'This plan keeps you in ketosis while enjoying Indian flavors.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+            src: '/assets/blogs/blog-sweetmonk-halwa.webp',
             alt: 'Complete Keto Meal with Sweet Monk',
             caption: 'Full day keto meal plan featuring Sweet Monk in beverages and desserts.'
           }
@@ -687,7 +687,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           ],
           callout: 'Keto Fact: Sweet Monk ka 0.0 calories, 0.0 carbs aur 0.0 GI hai. Ye sirf sweetener hai jo 100% natural, 100% keto-safe aur 100% insulin-neutral hai.',
           image: {
-            src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
             alt: 'Sweet Monk Monk Fruit Sweetener Drops',
             caption: 'Sweet Monk: Keto-approved sweetener jo kabhi ketosis break nahi karta.'
           }
@@ -738,7 +738,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
             'Ye plan aapko ketosis mein rakhta hai Indian flavors enjoy karte hue.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+            src: '/assets/blogs/blog-sweetmonk-halwa.webp',
             alt: 'Complete Keto Meal with Sweet Monk',
             caption: 'Full day keto meal plan Sweet Monk beverages aur desserts mein featuring.'
           }
@@ -805,9 +805,9 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
     author: {
       name: 'Chef Neha Sharma',
       role: 'Nutritionist & Recipe Developer',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-chai.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-chai.webp',
     tags: ['Sweet Monk', 'Zero Sugar', 'Daily Routine', 'Natural Sweetener', 'Tea Habit', 'Healthy Living'],
     metaTitle: 'Zero-Sugar Daily Routine with Sweet Monk | Tea, Coffee & Desserts',
     metaDescription: 'Swap sugar in your daily tea, coffee, and dessert routine with Sweet Monk. Zero calories, zero sugar spike, and natural taste without bitterness.',
@@ -819,7 +819,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
       subtitleHinglish: 'Roz ke meals aur beverages ko sugar spike ke bina naturally sweeter banana.',
       images: [
         {
-          src: '/assets/blogs/blog-masala-chai-healthy.jpg',
+          src: '/assets/blogs/blog-masala-chai-healthy.webp',
           alt: 'Masala chai sweetened with Sweet Monk drops',
           caption: 'Tea time without the sugar crash: just a few drops and the same comforting taste.',
           captionHinglish: 'Chai time bina sugar crash ke: sirf thode drops aur wahi comfort taste.',
@@ -827,7 +827,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Chai Waqt'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
           alt: 'Bottle of Sweet Monk drops beside a cup of chai',
           caption: 'A cleaner, sweeter chai ritual that feels as familiar as your usual one.',
           captionHinglish: 'Wahi chai ritual, lekin cleaner aur guilt-free sweetness ke sath.',
@@ -835,7 +835,7 @@ export const NEW_BLOGS_OCT_29: BlogPost[] = [
           tagHinglish: 'Roz Ka Ritual'
         },
         {
-          src: '/assets/blogs/blog-sugar-free-baking-cake.jpg',
+          src: '/assets/blogs/blog-sugar-free-baking-cake.webp',
           alt: 'Sugar-free dessert made with Sweet Monk',
           caption: 'Healthy desserts no longer need to taste bland or artificial.',
           captionHinglish: 'Healthy desserts ab bland ya artificial nahi lagte.',

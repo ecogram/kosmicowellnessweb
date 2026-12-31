@@ -14,9 +14,9 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
     tags: ['Blood Sugar Spikes', 'Diabetes Care', 'Post Prandial Glucose', 'Indian Diet Swaps', 'Insulin Resistance', 'Sweet Monk'],
     metaTitle: 'How to Stop Post-Meal Blood Sugar Spikes in Indian Diets | Kosmico Wellness',
     metaDescription: 'Prevent sharp blood sugar spikes after Indian meals. Discover food sequencing, glycemic control tips, and zero-calorie Sweet Monk drops for daily chai.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
       subtitleHinglish: 'Khane ke sequence aur meethas ke smart choices se sugar levels balance rehte hain.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+          src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
           alt: 'Balanced Indian meal with focus on blood sugar management',
           caption: 'Smart food choices help prevent post-meal sugar spikes and afternoon fatigue.',
           captionHinglish: 'Sahi khane ke tarike se post-meal sugar spike aur dopahar ki thakan se bacha ja sakta hai.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
           tagHinglish: 'Metabolic Health'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
           alt: 'Cup of masala chai sweetened with Sweet Monk liquid drops',
           caption: 'Replace refined sugar in your post-meal or morning chai with zero-glycemic Sweet Monk.',
           captionHinglish: 'Chai mein refined sugar ki jagah zero-calorie Sweet Monk drops ka istemal karein.',
@@ -55,7 +55,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
             'Instead, start every meal with a crisp salad (cucumber, carrots, radishes) or a high-fiber cooked vegetable sabzi, followed by your protein source (dal, paneer, sprouts, chicken, or eggs). Carbohydrates should always be eaten last. Fiber coats the intestinal walls, slowing gastric emptying and flattening the glucose absorption curve dramatically.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+            src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
             alt: 'Healthy Indian dining plate with fiber and protein before carbs',
             caption: 'Eating salads and protein before your roti or rice flattens glucose absorption by up to 40%.'
           }
@@ -75,7 +75,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
             'With zero calories, zero carbohydrates, and an absolute zero glycemic index, Sweet Monk allows your tastebuds to enjoy rich, authentic sweetness without sending your post-meal glucose meter into the red zone.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
             alt: 'Sweet Monk drops added to hot masala chai',
             caption: '1-2 drops of Sweet Monk give the exact sweetness of a teaspoon of sugar with zero glucose impact.'
           }
@@ -113,7 +113,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
     author: {
       name: 'Amit Kumar',
       role: 'Founder & Health Advocate',
-      avatar: '/assets/blogs/author-amit-kumar.jpg',
+      avatar: '/assets/blogs/author-amit-kumar.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Sweetener Comparison-8.png',
     tags: ['Monk Fruit vs Stevia', 'Natural Sweeteners', 'Zero Calorie', 'No Aftertaste', 'Healthy Swaps', 'Sweet Monk'],
@@ -150,7 +150,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
             'Sweet Monk liquid drops, by contrast, use concentrated pure water extraction of ripened monk fruit. Every drop delivers concentrated, pure sweetness without cheap bulking agents, binders, or artificial preservatives.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-chai.webp',
             alt: 'Pouring Sweet Monk liquid drops into a hot cup of tea',
             caption: 'Liquid drops dissolve instantly in hot or iced drinks with no chalky residue or undissolved granules.'
           }
@@ -189,7 +189,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
     author: {
       name: 'Rohan Verma',
       role: 'Fitness Coach & Weight Loss Specialist',
-      avatar: '/assets/blogs/rohan-verma.jpg',
+      avatar: '/assets/blogs/rohan-verma.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Fitness Lifestyle Promotion-4.png',
     tags: ['Intermittent Fasting', 'Autophagy', 'Keto', 'Weight Loss', 'Monk Fruit Fasting', 'Fat Burn'],
@@ -227,7 +227,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
             'Sweet Monk liquid drops consist solely of pure liquid monk fruit extract and purified water. There are no hidden fillers, no alcohol sugars, and zero sneaky carbohydrates.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-gym-fitness.jpg',
+            src: '/assets/blogs/blog-sweetmonk-gym-fitness.webp',
             alt: 'Healthy lifestyle and gym hydration with zero sugar',
             caption: 'Keep your hydration interesting with green tea, black coffee, or lemon water sweetened with pure monk fruit.'
           }
@@ -268,9 +268,9 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
     author: {
       name: 'Dr. Ritu Verma',
       role: 'Holistic Nutritionist & Recipe Developer',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-mithai-festive.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-mithai-festive.webp',
     tags: ['Sugar Free Mithai', 'Besan Ladoo', 'Winter Recipes', 'Diabetic Sweets', 'Healthy Recipes', 'Sweet Monk'],
     metaTitle: 'Sugar-Free Besan Ladoo & Badam Milk Recipe | Diabetic Friendly Mithai',
     metaDescription: 'Make authentic, aromatic Indian winter sweets with zero refined sugar. Quick, easy, and diabetic-safe Besan Ladoo & Badam Milk sweetened with Sweet Monk.',
@@ -285,7 +285,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
             'However, besan (chickpea flour) itself is naturally packed with complex carbohydrates, plant protein, and dietary fiber, while pure desi ghee provides healthy short-chain fatty acids like butyrate. When you eliminate the refined sugar, besan ladoo transforms into a nourishing, low-glycemic winter superfood!'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-mithai-festive.jpg',
+            src: '/assets/blogs/blog-sweetmonk-mithai-festive.webp',
             alt: 'Golden roasted sugar-free Indian sweets crafted with Sweet Monk',
             caption: 'Enjoy rich, festive Indian sweets with zero sugar spikes using natural Sweet Monk drops.'
           }
@@ -319,7 +319,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
             '• Turn off the heat and stir in 3-4 drops of Sweet Monk. Serve steaming hot!'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+            src: '/assets/blogs/blog-sweetmonk-halwa.webp',
             alt: 'Warm winter drink and dessert setting with almonds and saffron',
             caption: 'Warm saffron badam milk sweetened with Sweet Monk is a soothing, zero-sugar evening ritual.'
           }
@@ -351,7 +351,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Food & Natural Sweetener Guide',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Pregnancy Guide-2.png',
     tags: ['Women Wellness', 'Low Sugar Lifestyle', 'Liquid Sugar Swap', 'Sweet Monk', 'Zero Calorie Sweetener', 'Clean Eating'],
@@ -388,7 +388,7 @@ export const NEW_BLOGS_NOV_28: BlogPost[] = [
             'For homemade chai, lemon water, or smoothies, you can use 1–2 drops of Sweet Monk when you want sweetness without adding table sugar.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-habits.jpg',
+            src: '/assets/blogs/blog-sweetmonk-habits.webp',
             alt: 'Daily low-sugar habits with tea and clean ingredients',
             caption: 'Small, sustainable swaps in your daily cup help reduce added sugar while keeping the taste you enjoy.'
           }

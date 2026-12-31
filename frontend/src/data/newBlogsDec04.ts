@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
+    coverImage: '/assets/blogs/blog-dec04-powder-kitchen.webp',
     tags: ['Sweet Monk Powder', '1:1 Ratio', 'Monk Fruit Allulose', 'Sugar Replacement', 'Monk Fruit Powder'],
     metaTitle: 'Sweet Monk 1:1 Monk Fruit Powder Guide | Kosmico Wellness',
     metaDescription: 'Learn how Kosmico Sweet Monk 1:1 ratio Monk Fruit Sweetener Powder (250g, Monk Fruit Extract & Allulose) replaces white sugar spoon-for-spoon with 0g sugar and no bitter aftertaste.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       subtitleHinglish: '1 chammach powder deta hai 1 chammach cheeni jaisi shuddh mithaas.',
       images: [
         {
-          src: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
+          src: '/assets/blogs/blog-dec04-powder-kitchen.webp',
           alt: 'Kosmico Sweet Monk Powder box and jar on a bright kitchen counter with masala chai and oats',
           caption: 'A single jar of Kosmico Sweet Monk Powder fits seamlessly into daily chai, oats, and family recipes.',
           captionHinglish: 'Rozana ki chai, oats aur ghar ke har recipe mein Sweet Monk Powder aasani se ghul jata hai.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
           tagHinglish: 'Daily Use'
         },
         {
-          src: '/assets/blogs/blog-dec04-powder-product.jpg',
+          src: '/assets/blogs/blog-dec04-powder-product.webp',
           alt: 'Kosmico Sweet Monk Monk Fruit Sweetener Powder 250g box and jar',
           caption: '250g net weight (approx. 50 servings of 5g) with 1:1 spoon-for-spoon sugar replacement.',
           captionHinglish: '250g ka pack (lagbhag 50 servings, 5g each) 1:1 ratio ke sath bilkul cheeni ki tarah use hota hai.',
@@ -145,7 +145,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       role: 'Clinical Nutritionist & Healthy Recipe Developer',
       avatar: '/assets/blogs/chef-meera-kapoor.jpg',
     },
-    coverImage: '/assets/blogs/blog-dec04-powder-product.jpg',
+    coverImage: '/assets/blogs/blog-dec04-powder-product.webp',
     tags: ['Sugar Free Mithai', 'Indian Desserts', 'Gajar Halwa', 'Diabetic Sweets', 'Sweet Monk Powder'],
     metaTitle: 'Sugar-Free Indian Mithai with Monk Fruit Powder | Kosmico Wellness',
     metaDescription: 'Make delicious sugar-free gajar halwa, kheer, and besan ladoo at home using heat-stable Kosmico Sweet Monk Powder.',
@@ -157,7 +157,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       subtitleHinglish: 'Ghee aur doodh mein aasani se pakne wali shuddh mithaas.',
       images: [
         {
-          src: '/assets/blogs/blog-dec04-powder-product.jpg',
+          src: '/assets/blogs/blog-dec04-powder-product.webp',
           alt: 'Kosmico Sweet Monk Monk Fruit Sweetener Powder 250g pack',
           caption: 'Sweet Monk Powder blends smoothly into dry flours like besan and atta as well as simmering milk.',
           captionHinglish: 'Besan, atta aur ubalte doodh mein Sweet Monk Powder bina guthli ke ghul jata hai.',
@@ -254,7 +254,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       role: 'Endocrinologist & Metabolic Researcher',
       avatar: '/assets/blogs/dr-rohan-mehta.jpg',
     },
-    coverImage: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
+    coverImage: '/assets/blogs/blog-dec04-powder-kitchen.webp',
     tags: ['Monk Fruit Powder', 'Monk Fruit Drops', 'Sweet Monk', 'Kosmico Wellness', 'Sugar Free Living'],
     metaTitle: 'Monk Fruit Powder vs Liquid Drops Guide | Kosmico Wellness',
     metaDescription: 'Should you buy Monk Fruit Powder or Liquid Drops? Compare Kosmico Sweet Monk Powder (250g) and Drops for chai, baking, and everyday cooking.',
@@ -266,7 +266,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       subtitleHinglish: 'Travel ke liye Drops aur poore parivar ki cooking ke liye 250g Powder.',
       images: [
         {
-          src: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
+          src: '/assets/blogs/blog-dec04-powder-kitchen.webp',
           alt: 'Kosmico Sweet Monk Powder jar and box on kitchen counter',
           caption: 'Sweet Monk Powder is built for pantry staples, baking bowls, and family chai pots.',
           captionHinglish: 'Sweet Monk Powder ghar ki rasoi, baking aur poore parivar ki chai ke liye bana hai.',
@@ -274,7 +274,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
           tagHinglish: 'Home Kitchen'
         },
         {
-          src: '/assets/blogs/blog-dec04-powder-product.jpg',
+          src: '/assets/blogs/blog-dec04-powder-product.webp',
           alt: 'Kosmico Sweet Monk Powder 250g box and jar',
           caption: 'Clear 1:1 measuring makes recipe conversion effortless.',
           captionHinglish: '1:1 ratio ke sath kisi bhi recipe ko sugar-free banana asan hai.',
@@ -371,7 +371,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       role: 'Clinical Nutritionist & Healthy Recipe Developer',
       avatar: '/assets/blogs/chef-meera-kapoor.jpg',
     },
-    coverImage: '/assets/blogs/blog-dec04-powder-product.jpg',
+    coverImage: '/assets/blogs/blog-dec04-powder-product.webp',
     tags: ['Sugar Free Baking', 'Monk Fruit Baking', 'Healthy Cakes', 'Diabetic Desserts', 'Sweet Monk Powder'],
     metaTitle: 'Sugar-Free Baking Guide with Monk Fruit Powder | Kosmico',
     metaDescription: 'Learn how to bake fluffy sugar-free cakes, muffins, and almond cookies at home using Kosmico Sweet Monk 1:1 Monk Fruit Sweetener Powder.',
@@ -383,7 +383,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       subtitleHinglish: 'Bina maida aur bina cheeni ke soft aur tasty bakes.',
       images: [
         {
-          src: '/assets/blogs/blog-dec04-powder-product.jpg',
+          src: '/assets/blogs/blog-dec04-powder-product.webp',
           alt: 'Kosmico Sweet Monk Powder 250g box and jar',
           caption: 'A small scoop of Sweet Monk Powder sweetens an entire cake tin cleanly.',
           captionHinglish: 'Sirf ek chhota scoop Sweet Monk Powder poore cake batter ko meetha kar deta hai.',
@@ -464,9 +464,9 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
+    coverImage: '/assets/blogs/blog-dec04-powder-kitchen.webp',
     tags: ['Family Wellness', 'Quit White Sugar', 'Diabetic Kitchen', 'Sweet Monk Powder', 'Healthy Habits'],
     metaTitle: '7-Day Family Kitchen Sugar Swap Plan | Kosmico Wellness',
     metaDescription: 'Follow this practical 7-day plan to replace refined white sugar in your Indian family kitchen with Kosmico Sweet Monk Powder.',
@@ -478,7 +478,7 @@ export const NEW_BLOGS_DEC_04: BlogPost[] = [
       subtitleHinglish: 'Dada-dadi ki subah ki chai se lekar bachon ke milkshake tak.',
       images: [
         {
-          src: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
+          src: '/assets/blogs/blog-dec04-powder-kitchen.webp',
           alt: 'Kosmico Sweet Monk Powder on a modern family breakfast counter',
           caption: 'Keep Sweet Monk Powder right where your old sugar jar used to sit.',
           captionHinglish: 'Purane cheeni ke dabbe ki jagah ab Sweet Monk Powder jar rakhein.',

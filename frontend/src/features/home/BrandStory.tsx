@@ -10,7 +10,7 @@ export function BrandStory() {
           <div className="w-full md:w-1/2 order-2 md:order-1 relative">
             <div className="aspect-[4/3] md:aspect-square lg:aspect-[4/3] rounded-3xl overflow-hidden relative z-10">
               <img
-                src="/assets/products/lifestyle-couple.jpg"
+                src="/assets/products/lifestyle-couple.webp"
                 alt="Couple enjoying healthy lifestyle with Kosmico Wellness"
                 loading="lazy"
                 decoding="async"

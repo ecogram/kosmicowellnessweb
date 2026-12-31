@@ -40,7 +40,7 @@ export function ProductDetails() {
   const { data: wishlist } = useWishlist();
 
   const [quantity, setQuantity] = useState(1);
-  const [activeImage, setActiveImage] = useState<string>('/assets/products/product-box.jpg');
+  const [activeImage, setActiveImage] = useState<string>('/assets/products/product-box.webp');
   // Pack quantity bundle state (commented out for now, can be re-enabled later)
   // const [selectedBundleId, setSelectedBundleId] = useState<string>('single');
   // const [selectedBundle, setSelectedBundle] = useState<BundleOption | null>(null);
@@ -84,12 +84,12 @@ export function ProductDetails() {
   const images = product.images?.length
     ? product.images
     : [
-      '/assets/products/sweet-monk-original.jpg',
+      '/assets/products/sweet-monk-original.webp',
       '/assets/products/Your Chai in 3 Steps.png',
       '/assets/products/Sweet Monk Sugar Comparison Chart.png',
       '/assets/products/Kosmico Sweetness, Skip the Spike.png',
       '/assets/products/Kosmico 1 Drop Spoon Banner.jpg',
-      '/assets/products/kosmico_nutritional_test_report_brand_theme.png',
+      '/assets/products/kosmico_nutritional_test_report_brand_theme.webp',
       '/assets/products/Kosmico Sweet Monk Comparison Chart.png',
       '/assets/products/Modern Nutrition Facts Infographic.jpg'
     ];
@@ -202,7 +202,7 @@ export function ProductDetails() {
         slug: product.slug,
         price: product.price,
         compareAtPrice: product.compareAtPrice || 499,
-        image: activeImage || product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.jpg'),
+        image: activeImage || product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.webp'),
       });
 
       if (res?.action === 'added') {

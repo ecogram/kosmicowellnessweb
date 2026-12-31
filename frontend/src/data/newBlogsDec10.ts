@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_10: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.jpg',
+    coverImage: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.webp',
     tags: ['Sweet Monk 10ml', 'Monk Fruit Drops', '1 Drop = 1 Teaspoon', 'Zero Calories', 'Vegan & Keto Friendly'],
     metaTitle: 'Sweet Monk 10ml Monk Fruit Drops Guide | Kosmico Wellness',
     metaDescription: 'Learn how Kosmico Sweet Monk 10ml Monk Fruit Sweetener Drops replace sugar at a 1 drop = 1 teaspoon ratio with zero calories, zero sugar, and clean plant-based ingredients.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_10: BlogPost[] = [
       subtitleHinglish: 'Sirf Monk Fruit Extract, Water aur Ascorbic Acid — bina kisi chemical ya artificial additive ke.',
       images: [
         {
-          src: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.jpg',
+          src: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.webp',
           alt: 'Kosmico Sweet Monk 10ml Monk Fruit Sweetener Drops front and back label',
           caption: '1 Drop = 1 Teaspoon: Zero Calories, Zero Sugar, Keto Friendly, and Vegan Friendly.',
           captionHinglish: '1 Drop = 1 Teaspoon: Zero Calories, Zero Sugar, Keto Friendly aur Vegan Friendly.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_DEC_10: BlogPost[] = [
           tagHinglish: '10ml Pack'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
           alt: 'Adding Sweet Monk drops into hot Indian masala chai',
           caption: 'Dissolves instantly in hot chai, black coffee, smoothies, and home desserts.',
           captionHinglish: 'Garam chai, black coffee, smoothies aur ghar ki mithaiyon mein turant ghul jata hai.',
@@ -161,9 +161,9 @@ export const NEW_BLOGS_DEC_10: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
     tags: ['Post-Meal Walk', 'Blood Sugar Control', 'Sugar-Free Chai', 'HbA1c Tips', 'Diabetes Care'],
     metaTitle: '15-Minute Post-Meal Routine for Steady Blood Sugar | Kosmico Wellness',
     metaDescription: 'Discover how pairing a 15-minute post-meal walk with sugar-free masala chai sweetened with Kosmico Sweet Monk drops reduces postprandial glucose spikes.',
@@ -263,9 +263,9 @@ export const NEW_BLOGS_DEC_10: BlogPost[] = [
     author: {
       name: 'Ritu Verma',
       role: 'Keto Nutritionist & Fat-Loss Coach',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-keto.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-keto.webp',
     tags: ['Indian Keto Breakfast', 'Low Carb Recipes', 'Keto Friendly Sweetener', 'Weight Loss', 'Sweet Monk'],
     metaTitle: '5 Indian Keto Breakfast Ideas with Sweet Monk | Kosmico Wellness',
     metaDescription: 'Explore 5 delicious Indian keto and low-carb breakfast ideas using zero-calorie, keto-friendly Kosmico Sweet Monk drops.',
@@ -352,9 +352,9 @@ export const NEW_BLOGS_DEC_10: BlogPost[] = [
     author: {
       name: 'Ritu Verma',
       role: 'Keto Nutritionist & Fat-Loss Coach',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-kheer.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-kheer.webp',
     tags: ['Sugar-Free Til Ladoo', 'Makhana Kheer', 'Winter Recipes', 'Diabetic Friendly Mithai', 'Sweet Monk'],
     metaTitle: 'Sugar-Free Til Ladoo & Makhana Kheer Recipes | Kosmico Wellness',
     metaDescription: 'Step-by-step recipes for diabetic-friendly, zero-sugar Til Ladoo and Roasted Makhana Kheer sweetened with Kosmico Sweet Monk drops.',
@@ -455,9 +455,9 @@ export const NEW_BLOGS_DEC_10: BlogPost[] = [
     author: {
       name: 'Amit Kumar',
       role: 'Founder & Wellness Advocate, Kosmico Wellness',
-      avatar: '/assets/blogs/author-amit-kumar.jpg',
+      avatar: '/assets/blogs/author-amit-kumar.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-drops-fitness.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-drops-fitness.webp',
     tags: ['Office Wellness', 'Gym Bag Essentials', 'Zero Liquid Sugar', '10ml Sweet Monk', 'Travel Friendly'],
     metaTitle: 'Carry 10ml Sweet Monk Drops in Your Office & Gym Bag | Kosmico Wellness',
     metaDescription: 'Eliminate hidden liquid sugar at work, the gym, and while traveling by carrying a compact 10ml Kosmico Sweet Monk Monk Fruit Sweetener Drops bottle.',

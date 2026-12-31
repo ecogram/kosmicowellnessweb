@@ -178,7 +178,7 @@ export function HowItWorks() {
 
               <div className="aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden relative shadow-2xl border border-white/50">
                 <img
-                  src="/assets/products/lifestyle-tea.jpg"
+                  src="/assets/products/lifestyle-tea.webp"
                   alt="Kosmico Wellness used in morning tea"
                   loading="lazy"
                   decoding="async"

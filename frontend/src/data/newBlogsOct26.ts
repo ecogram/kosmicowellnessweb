@@ -14,9 +14,9 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sugar-free-tracker-smoothie.jpg',
+    coverImage: '/assets/blogs/blog-sugar-free-tracker-smoothie.webp',
     tags: ['Sugar Free Routine', 'Kosmico App', 'Sweet Monk Drops', 'Daily Sugar Tracker', 'Zero Calorie Diet', 'Diabetes Care India'],
     metaTitle: 'How to Build a Sugar-Free Daily Routine | 5 Steps & Free Tracker App',
     metaDescription: 'Step-by-step roadmap to quit sugar effortlessly. Replace chai sugar with Sweet Monk drops, overcome cravings, and track your habits on the free Kosmico Android App.',
@@ -82,7 +82,7 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
             'Whisk a chilled glass of almond milk with cocoa powder and 2 drops of Sweet Monk, or blend a fresh green smoothie with chia seeds. You get complete sensory satisfaction with zero blood glucose disruption.'
           ],
           image: {
-            src: '/assets/blogs/blog-sugar-free-tracker-smoothie.jpg',
+            src: '/assets/blogs/blog-sugar-free-tracker-smoothie.webp',
             alt: 'Sweet Monk Drops with Fresh Green Smoothie and Oatmeal Bowl',
             caption: 'Wholesome smoothies and breakfast bowls sweetened naturally with Kosmico Sweet Monk Drops.'
           }
@@ -155,7 +155,7 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
             'Fresh fruits (jaise blueberries, kiwi, papita) ke sath 1-2 drops Sweet Monk mix karke dessert ka maza lijiye bina kisi blood sugar spike ke.'
           ],
           image: {
-            src: '/assets/blogs/blog-sugar-free-tracker-smoothie.jpg',
+            src: '/assets/blogs/blog-sugar-free-tracker-smoothie.webp',
             alt: 'Sweet Monk Drops with Fresh Green Smoothie and Oatmeal Bowl',
             caption: 'Fresh green smoothie aur healthy oats bowl Sweet Monk Drops ke sath bina kisi calorie ke!'
           }
@@ -194,9 +194,9 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
     tags: ['Jaggery for Diabetes', 'Gur vs Sugar', 'Glycemic Index', 'Monk Fruit', 'Sweet Monk Drops', 'Winter Diabetes Care'],
     metaTitle: 'Is Jaggery Safe for Diabetes? Glycemic Index & Facts | Kosmico Sweet Monk',
     metaDescription: 'Can diabetics eat jaggery (gud)? Clinical breakdown of jaggery glycemic index (84) vs table sugar vs pure Monk Fruit. Discover why Sweet Monk is the true zero-spike replacement.',
@@ -316,9 +316,9 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-gym-fitness.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-gym-fitness.webp',
     tags: ['Fatty Liver Diet', 'NAFLD Reversal', 'Visceral Fat', 'Zero Sugar Detox', 'Belly Fat Loss', 'Sweet Monk'],
     metaTitle: 'How Sugar Causes Fatty Liver (NAFLD) & Belly Fat | Kosmico Wellness',
     metaDescription: 'Discover the scientific link between dietary sugar, fructose, and Non-Alcoholic Fatty Liver Disease (NAFLD). Follow our 30-day zero-sugar protocol with Sweet Monk drops.',
@@ -438,9 +438,9 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-habits.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-habits.webp',
     tags: ['Fasting Blood Sugar', 'Dawn Phenomenon', 'Morning Glucose Spikes', 'Diabetes Care', 'Sweet Monk Drops', 'Nighttime Sugar Cravings'],
     metaTitle: 'Why Fasting Blood Sugar is High in Morning: Dawn Phenomenon | Kosmico',
     metaDescription: 'Why is morning fasting blood sugar high even without eating carbs? Learn about the Dawn Phenomenon, Somogyi effect, and natural nighttime routines with Sweet Monk drops.',
@@ -560,9 +560,9 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
     tags: ['Monk Fruit Drops', 'Natural Sweetener India', 'Diabetes Care', 'Zero Calorie Sweetener', 'Sweet Monk', 'Healthy Chai'],
     metaTitle: 'Monk Fruit Drops India: Best Sugar Substitute for Chai & Diabetes | Kosmico',
     metaDescription: 'Find out why Monk Fruit drops are the #1 natural sweetener in India for diabetes and chai. 0 Calories, 1 Drop = 1 Tsp sweetness, no bitter aftertaste, FSSAI certified.',
@@ -686,9 +686,9 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-drops-fitness.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-drops-fitness.webp',
     tags: ['Weight Loss Without Quitting Sugar', 'Belly Fat Loss', 'Zero Calorie Sweetener', 'Keto Diet India', 'Sweet Monk', 'Intermittent Fasting'],
     metaTitle: 'Cut 500 Calories Daily Without Giving Up Sweets | Kosmico Wellness',
     metaDescription: 'Discover how to lose belly fat without quitting sweet treats. Swap hidden tea & dessert sugars for Kosmico Sweet Monk drops and slash 500 calories effortlessly every day.',
@@ -799,9 +799,9 @@ export const NEW_BLOGS_OCT_26: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sugar-free-tracker-smoothie.jpg',
+    coverImage: '/assets/blogs/blog-sugar-free-tracker-smoothie.webp',
     tags: ['Sugar Free Reset', '7-Day Reset', 'Cravings Control', 'Healthy Energy', 'Sweet Monk', 'Diabetes Care'],
     metaTitle: '7-Day Sugar-Free Wellness Reset | Sweet Monk & Better Energy',
     metaDescription: 'Start your sugar-free reset with small Daily habits and Sweet Monk swaps. Improve energy, control cravings, and build a healthier routine without giving up taste.',

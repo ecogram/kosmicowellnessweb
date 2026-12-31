@@ -14,9 +14,9 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
     author: {
       name: 'Dr. Meher Kapoor',
       role: 'Clinical Nutrition Consultant',
-      avatar: '/assets/blogs/author-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/author-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/nov17-blood-sugar-reset.png',
+    coverImage: '/assets/blogs/nov17-blood-sugar-reset.webp',
     tags: ['Blood Sugar Reset', 'Morning Routine', 'Diabetes Care', 'Sugar Cravings', 'Healthy Habits', 'Metabolic Health'],
     metaTitle: '5-Minute Blood Sugar Reset for Busy Mornings | Kosmico Wellness',
     metaDescription: 'Try this 5-minute blood sugar reset to improve daily energy, reduce cravings, and support healthier morning habits without harsh dieting.',
@@ -31,7 +31,7 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
             'A simple bowl of curd with nuts, two eggs, or a tofu scramble can help slow digestion and reduce the sharp spike-and-crash cycle. This is especially helpful if you are trying to support stable glucose levels through the day.'
           ],
           image: {
-            src: '/assets/blogs/nov17-blood-sugar-reset.png',
+            src: '/assets/blogs/nov17-blood-sugar-reset.webp',
             alt: 'Woman enjoying a healthy drink and balanced meal',
             caption: 'A small morning reset can support steadier energy and lower sugar cravings later in the day.'
           }
@@ -68,9 +68,9 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
     author: {
       name: 'Aanya Shah',
       role: 'Food Science Writer',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/nov17-monk-fruit-vs-erythritol.png',
+    coverImage: '/assets/blogs/nov17-monk-fruit-vs-erythritol.webp',
     tags: ['Monk Fruit', 'Erythritol', 'Sweetener Comparison', 'Blood Sugar', 'Healthy Swaps', 'Sugar Alternatives'],
     metaTitle: 'Monk Fruit vs Erythritol: Best Sweetener for Blood Sugar & Digestion',
     metaDescription: 'Compare monk fruit and erythritol for taste, digestion, blood sugar, and your daily wellness goals before choosing a sugar replacement.',
@@ -85,7 +85,7 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
             'If your goal is to enjoy your usual foods without feeling like you’re eating “diet food,” the taste profile matters. Clean sweetness is often what helps people stick to a healthier choice.'
           ],
           image: {
-            src: '/assets/blogs/nov17-monk-fruit-vs-erythritol.png',
+            src: '/assets/blogs/nov17-monk-fruit-vs-erythritol.webp',
             alt: 'Sweet Monk alongside freshly brewed chai and coffee',
             caption: 'The best sweetener is not just low in sugar—it also fits your taste preferences and daily habits.'
           }
@@ -122,9 +122,9 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
     author: {
       name: 'Sonia Patel',
       role: 'Lifestyle Dietitian',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/nov17-diabetic-breakfast.png',
+    coverImage: '/assets/blogs/nov17-diabetic-breakfast.webp',
     tags: ['Diabetic Breakfast', 'Healthy Morning Meals', 'Blood Sugar Friendly', 'Indian Breakfast Ideas', 'Fiber Rich', 'Meal Planning'],
     metaTitle: 'Diabetic Breakfast Plan That Feels Comforting | Indian Meal Ideas',
     metaDescription: 'Explore a comforting diabetic-friendly breakfast plan with protein, fiber, and better blood sugar support for busy Indian mornings.',
@@ -139,7 +139,7 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
             'Examples include veggie upma with moong dal, paneer and vegetable stuffed roti, or a bowl of curd with nuts and seeds. The point is to slow digestion and avoid the sharp rise that comes from a sugar-heavy start.'
           ],
           image: {
-            src: '/assets/blogs/nov17-diabetic-breakfast.png',
+            src: '/assets/blogs/nov17-diabetic-breakfast.webp',
             alt: 'Woman enjoying a balanced breakfast with Sweet Monk',
             caption: 'A balanced plate makes breakfast comforting without leaving you drained by mid-morning.'
           }
@@ -175,9 +175,9 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
     author: {
       name: 'Ritika Malhotra',
       role: 'Keto Lifestyle Coach',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/nov17-keto-dessert.png',
+    coverImage: '/assets/blogs/nov17-keto-dessert.webp',
     tags: ['Keto Desserts', 'Low Carb Treats', 'Healthy Sweeteners', 'Weight Management', 'Low Sugar Dessert', 'Metabolic Wellness'],
     metaTitle: 'Keto Dessert Without the Crash | Sweetener-Friendly Treat ideas',
     metaDescription: 'Learn how to enjoy keto-friendly desserts without sugar spikes, poor digestion, or the guilt of “cheating” on your wellness goals.',
@@ -192,7 +192,7 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
             'When sweetness feels clean and not artificial, desserts become easier to enjoy in moderation and easier to fit into your long-term plan.'
           ],
           image: {
-            src: '/assets/blogs/nov17-keto-dessert.png',
+            src: '/assets/blogs/nov17-keto-dessert.webp',
             alt: 'Sweet Monk with a berry and yogurt dessert',
             caption: 'A better dessert feels rich and satisfying without the sugar crash that follows a heavier choice.'
           }
@@ -228,9 +228,9 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
     author: {
       name: 'Nikita Joshi',
       role: 'Festive Nutrition Advisor',
-      avatar: '/assets/blogs/author-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/author-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/nov17-festive-sweet-swaps.png',
+    coverImage: '/assets/blogs/nov17-festive-sweet-swaps.webp',
     tags: ['Festive Recipes', 'Healthy Celebrations', 'Sugar Free Sweets', 'Family Traditions', 'Natural Sweeteners', 'Seasonal Wellness'],
     metaTitle: 'Festive Sweet Swaps for Healthier Celebrations | Kosmico Wellness',
     metaDescription: 'Learn simple festive sweet swaps that keep the joy of celebrations while helping you reduce sugar, cravings, and energy crashes.',
@@ -245,7 +245,7 @@ export const NEW_BLOGS_NOV_17: BlogPost[] = [
             'This maintains the festive mood while making the dish more balanced and easier to enjoy in moderation.'
           ],
           image: {
-            src: '/assets/blogs/nov17-festive-sweet-swaps.png',
+            src: '/assets/blogs/nov17-festive-sweet-swaps.webp',
             alt: 'Sweet Monk with festive Indian sweets and kheer',
             caption: 'Celebrations feel richer when flavor is layered, not when the sugar level is overloaded.'
           }

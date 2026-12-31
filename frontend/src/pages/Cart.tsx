@@ -79,7 +79,7 @@ export const Cart = () => {
                   const productId = item.productId || prod._id || (typeof item.product === 'string' ? item.product : (prod.id || ''));
                   const imageSrc = Array.isArray(prod.images) && prod.images.length > 0 
                     ? prod.images[0] 
-                    : (prod.image || item.image || '/assets/products/product-box.jpg');
+                    : (prod.image || item.image || '/assets/products/product-box.webp');
                   const productName = prod.name || item.name || 'Sweet Monk (Monk Fruit Sweetener 10ml)';
                   const productSlug = prod.slug || 'kosmico-classic-monk-fruit-sweetener-10ml';
 

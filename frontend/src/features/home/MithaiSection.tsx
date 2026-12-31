@@ -35,11 +35,11 @@ const tabs: TabContent[] = [
       'No bitter, metallic, or chemical aftertaste',
       '1 Spoon Kosmico = 1 Spoon Table Sugar sweetness'
     ],
-    defaultImage: '/assets/products/lifestyle-tea.jpg',
+    defaultImage: '/assets/products/lifestyle-tea.webp',
     ratio: '1:1 Direct Replacement',
     dishes: [
-      { id: 'kadak-tea', name: 'Kadak Masala Chai', image: '/assets/products/lifestyle-tea.jpg', sweetenerType: '1 Drop / Cup' },
-      { id: 'family-tea', name: 'Family Morning Chai', image: '/assets/products/lifestyle-couple.jpg', sweetenerType: 'Zero Sugar Guilt' },
+      { id: 'kadak-tea', name: 'Kadak Masala Chai', image: '/assets/products/lifestyle-tea.webp', sweetenerType: '1 Drop / Cup' },
+      { id: 'family-tea', name: 'Family Morning Chai', image: '/assets/products/lifestyle-couple.webp', sweetenerType: 'Zero Sugar Guilt' },
     ]
   },
   {
@@ -54,13 +54,13 @@ const tabs: TabContent[] = [
       'Zero calories & zero added sugar — great for elders, kids and families',
       'Keeps Mithai fresh without crystalline texture or hard bite'
     ],
-    defaultImage: '/assets/dishes/gajar-halwa-lifestyle.jpg',
+    defaultImage: '/assets/dishes/gajar-halwa-lifestyle.webp',
     ratio: '1:1 Equal Measure',
     dishes: [
-      { id: 'gajar-halwa', name: 'Gajar Ka Halwa', image: '/assets/dishes/gajar-halwa-lifestyle.jpg', sweetenerType: 'Caramelizes Like Sugar' },
-      { id: 'kheer', name: 'Kesariya Rice Kheer', image: '/assets/dishes/kheer-lifestyle.jpg', sweetenerType: 'High-Heat 250°C Stable' },
-      { id: 'ladoo', name: 'Besan & Motichoor Ladoo', image: '/assets/dishes/ladoo-lifestyle.jpg', sweetenerType: 'Zero Crystalline Texture' },
-      { id: 'gulab-jamun', name: 'Syrupy Gulab Jamun', image: '/assets/dishes/gulab-jamun-lifestyle.jpg', sweetenerType: 'Zero Calorie Syrup' }
+      { id: 'gajar-halwa', name: 'Gajar Ka Halwa', image: '/assets/dishes/gajar-halwa-lifestyle.webp', sweetenerType: 'Caramelizes Like Sugar' },
+      { id: 'kheer', name: 'Kesariya Rice Kheer', image: '/assets/dishes/kheer-lifestyle.webp', sweetenerType: 'High-Heat 250°C Stable' },
+      { id: 'ladoo', name: 'Besan & Motichoor Ladoo', image: '/assets/dishes/ladoo-lifestyle.webp', sweetenerType: 'Zero Crystalline Texture' },
+      { id: 'gulab-jamun', name: 'Syrupy Gulab Jamun', image: '/assets/dishes/gulab-jamun-lifestyle.webp', sweetenerType: 'Zero Calorie Syrup' }
     ]
   },
   {
@@ -75,11 +75,11 @@ const tabs: TabContent[] = [
       'Zero erythritol — gut-friendly with no bloating',
       'Supports weight loss, keto diets, and fasting regimens'
     ],
-    defaultImage: '/assets/products/lifestyle-gym.jpg',
+    defaultImage: '/assets/products/lifestyle-gym.webp',
     ratio: '0 Calories / 0 Net Carbs',
     dishes: [
-      { id: 'gym-shakes', name: 'Protein Oats & Bowls', image: '/assets/products/lifestyle-gym.jpg', sweetenerType: '0 Net Carbs' },
-      { id: 'healthy-bakes', name: 'Sugar-Free Home Bakes', image: '/assets/dishes/kheer.jpg', sweetenerType: 'Moist & Fluffy' }
+      { id: 'gym-shakes', name: 'Protein Oats & Bowls', image: '/assets/products/lifestyle-gym.webp', sweetenerType: '0 Net Carbs' },
+      { id: 'healthy-bakes', name: 'Sugar-Free Home Bakes', image: '/assets/dishes/kheer.webp', sweetenerType: 'Moist & Fluffy' }
     ]
   }
 ];

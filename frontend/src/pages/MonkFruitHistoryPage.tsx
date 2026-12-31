@@ -135,13 +135,13 @@ export function MonkFruitHistoryPage() {
           <div 
             className="relative group rounded-3xl overflow-hidden bg-neutral-950 shadow-lg border border-emerald-900/10 cursor-pointer my-6"
             onClick={() => setFullscreenImage({
-              src: '/assets/monk-fruit/monk-fruit-vine.jpg',
+              src: '/assets/monk-fruit/monk-fruit-vine.webp',
               title: 'Fresh Monk Fruit on Misty Mountain Vines',
               caption: 'Round, green monk fruits thriving on climbing vines across misty Guangxi mountain slopes.'
             })}
           >
             <img
-              src="/assets/monk-fruit/monk-fruit-vine.jpg"
+              src="/assets/monk-fruit/monk-fruit-vine.webp"
               alt="Fresh round green monk fruit growing on climbing vines in Guangxi"
               className="w-full h-72 sm:h-96 md:h-[450px] object-cover transition-transform duration-500 group-hover:scale-102"
             />
@@ -232,13 +232,13 @@ export function MonkFruitHistoryPage() {
             <div 
               className="relative group rounded-3xl overflow-hidden bg-neutral-950 shadow-lg border border-emerald-900/10 cursor-pointer my-6"
               onClick={() => setFullscreenImage({
-                src: '/assets/monk-fruit/monk-fruit-harvest.jpg',
+                src: '/assets/monk-fruit/monk-fruit-harvest.webp',
                 title: 'Hand-Harvesting of Ripe Monk Fruit',
                 caption: 'Artisan mountain farmer hand-harvesting ripe monk fruits from high bamboo vines in the Guangxi valleys.'
               })}
             >
               <img
-                src="/assets/monk-fruit/monk-fruit-harvest.jpg"
+                src="/assets/monk-fruit/monk-fruit-harvest.webp"
                 alt="Farmer hand-harvesting ripe monk fruits from high bamboo trellis"
                 className="w-full h-72 sm:h-96 md:h-[450px] object-cover transition-transform duration-500 group-hover:scale-102"
               />
@@ -278,13 +278,13 @@ export function MonkFruitHistoryPage() {
             <div 
               className="relative group rounded-3xl overflow-hidden bg-neutral-950 shadow-lg border border-amber-900/10 cursor-pointer my-6"
               onClick={() => setFullscreenImage({
-                src: '/assets/monk-fruit/monk-fruit-dried.jpg',
+                src: '/assets/monk-fruit/monk-fruit-dried.webp',
                 title: 'Dried Monk Fruit with Mogroside Rich Pulp',
                 caption: 'Golden-brown dried monk fruits revealing fibrous pulp naturally saturated with pure mogrosides.'
               })}
             >
               <img
-                src="/assets/monk-fruit/monk-fruit-dried.jpg"
+                src="/assets/monk-fruit/monk-fruit-dried.webp"
                 alt="Golden dried monk fruits with rich mogroside interior on a rustic tray"
                 className="w-full h-72 sm:h-96 md:h-[450px] object-cover transition-transform duration-500 group-hover:scale-102"
               />
@@ -332,13 +332,13 @@ export function MonkFruitHistoryPage() {
             <div 
               className="relative group rounded-3xl overflow-hidden bg-white shadow-lg border border-emerald-900/10 cursor-pointer my-6 p-4 sm:p-6"
               onClick={() => setFullscreenImage({
-                src: '/assets/monk-fruit/sweet-monk-product.jpg',
+                src: '/assets/monk-fruit/sweet-monk-product.webp',
                 title: 'Sweet Monk by Kosmico Wellness',
                 caption: '100% natural monk fruit sweetener drops with zero calories, zero sugar, and pure plant-based sweetness.'
               })}
             >
               <img
-                src="/assets/monk-fruit/sweet-monk-product.jpg"
+                src="/assets/monk-fruit/sweet-monk-product.webp"
                 alt="Kosmico Sweet Monk Monk Fruit Sweetener Drops bottle and packaging"
                 className="w-full h-72 sm:h-96 md:h-[450px] object-contain transition-transform duration-500 group-hover:scale-102"
               />

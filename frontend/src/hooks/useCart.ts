@@ -128,7 +128,7 @@ export const extractCartData = (payload: any): CartData => {
 
       const images = Array.isArray(p.images) && p.images.length > 0
         ? p.images
-        : (p.image ? [p.image] : (it.image ? [it.image] : ['/assets/products/product-box.jpg']));
+        : (p.image ? [p.image] : (it.image ? [it.image] : ['/assets/products/product-box.webp']));
 
       return {
         _id: String(it._id || `cart-item-${productId}-${it.variant || ''}`),
@@ -139,7 +139,7 @@ export const extractCartData = (payload: any): CartData => {
           name,
           title: name,
           price: typeof p.price === 'number' ? p.price : price,
-          image: images[0] || p.image || '/assets/products/product-box.jpg',
+          image: images[0] || p.image || '/assets/products/product-box.webp',
           images,
           slug: p.slug || productId,
           stock: typeof p.stock === 'number' ? p.stock : it.stock,

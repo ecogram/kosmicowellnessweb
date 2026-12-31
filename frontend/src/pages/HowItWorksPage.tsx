@@ -328,7 +328,7 @@ export function HowItWorksPage() {
             <div className="w-full lg:w-1/2">
               <div className="aspect-[4/5] rounded-3xl overflow-hidden relative shadow-2xl border-4 border-white">
                 <img
-                  src="/assets/products/lifestyle-tea.jpg"
+                  src="/assets/products/lifestyle-tea.webp"
                   alt="Kosmico Sweet Monk used in morning tea"
                   className="w-full h-full object-cover"
                 />

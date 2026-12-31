@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_28: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Coffee & Natural Taste Guide',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/sweet-monk-powder-250g-new-jar.jpg',
+    coverImage: '/assets/blogs/sweet-monk-powder-250g-new-jar.webp',
     tags: ['Coffee Lovers', 'Iced Coffee', 'Filter Kaapi', 'Natural Sweetener', 'Sweet Monk Drops', 'Monk Fruit Powder'],
     metaTitle: 'For Coffee Lovers: Natural Coffee Sweetener Without Refined Sugar | Kosmico Wellness',
     metaDescription: 'Love sweet espresso, filter coffee, or cold brew without refined white sugar? See how Kosmico Sweet Monk dissolves instantly in hot and iced coffee with zero aftertaste.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_28: BlogPost[] = [
       subtitleHinglish: 'Garam espresso ho ya thandi iced coffee—turant ghulta hai aur coffee ke asli roast notes ko barkarar rakhta hai.',
       images: [
         {
-          src: '/assets/blogs/sweet-monk-powder-250g-new-jar.jpg',
+          src: '/assets/blogs/sweet-monk-powder-250g-new-jar.webp',
           alt: 'Kosmico Sweet Monk 250g 1:1 Ratio Monk Fruit Sweetener Powder Jar',
           caption: 'Kosmico Sweet Monk 250g Powder Jar (1:1 Ratio): Measure 1:1 just like regular sugar for morning filter coffee and lattes.',
           captionHinglish: 'Kosmico Sweet Monk 250g Powder Jar (1:1 Ratio): Subah ki filter coffee aur latte ke liye bilkul cheeni ki tarah 1:1 measurement.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_DEC_28: BlogPost[] = [
           tagHinglish: '250g 1:1 Jar'
         },
         {
-          src: '/assets/blogs/sweet-monk-drops-10ml-new-box.jpg',
+          src: '/assets/blogs/sweet-monk-drops-10ml-new-box.webp',
           alt: 'Kosmico Sweet Monk 10ml Monk Fruit Sweetener Drops Box and Bottle',
           caption: 'Kosmico Sweet Monk 10ml Drops (Box & Bottle): 1 drop = 1 teaspoon of sweetness—dissolves instantly in iced coffee and cold brew.',
           captionHinglish: 'Kosmico Sweet Monk 10ml Drops (Box aur Bottle): 1 boond = 1 chammach mithaas—iced coffee aur cold brew mein turant ghulta hai.',
@@ -191,9 +191,9 @@ export const NEW_BLOGS_DEC_28: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Chai & Natural Taste Guide',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/sweet-monk-drops-10ml-new-box.jpg',
+    coverImage: '/assets/blogs/sweet-monk-drops-10ml-new-box.webp',
     tags: ['Chai aur Mithas', 'Masala Chai', 'Natural Sweetener', 'Sweet Monk Drops', 'Monk Fruit Powder', 'Zero Sugar Taste'],
     metaTitle: 'Chai aur Mithas: Natural Sweetness Without Refined Sugar | Kosmico Wellness',
     metaDescription: 'Love sweet Indian masala chai without refined white sugar? Discover how Kosmico Sweet Monk keeps authentic chai mithas intact with zero bitter aftertaste.',
@@ -205,7 +205,7 @@ export const NEW_BLOGS_DEC_28: BlogPost[] = [
       subtitleHinglish: 'Garam chai ki khushboo, shuddh mithaas aur bina kisi kadwe aftertaste ke—rozana ki Indian chai ke liye.',
       images: [
         {
-          src: '/assets/blogs/sweet-monk-drops-10ml-new-box.jpg',
+          src: '/assets/blogs/sweet-monk-drops-10ml-new-box.webp',
           alt: 'Kosmico Sweet Monk 10ml Monk Fruit Sweetener Drops Box and Bottle',
           caption: 'Kosmico Sweet Monk 10ml Drops (Box & Bottle): 1 drop = 1 teaspoon of sugar sweetness.',
           captionHinglish: 'Kosmico Sweet Monk 10ml Drops (Box aur Bottle): 1 boond = 1 chammach cheeni ki mithaas.',
@@ -213,7 +213,7 @@ export const NEW_BLOGS_DEC_28: BlogPost[] = [
           tagHinglish: '10ml Drops'
         },
         {
-          src: '/assets/blogs/sweet-monk-powder-250g-new-jar.jpg',
+          src: '/assets/blogs/sweet-monk-powder-250g-new-jar.webp',
           alt: 'Kosmico Sweet Monk 250g 1:1 Ratio Monk Fruit Sweetener Powder Jar',
           caption: 'Kosmico Sweet Monk 250g Powder Jar (1:1 Ratio): 1 tablespoon = 1 full spoon of sugar sweetness.',
           captionHinglish: 'Kosmico Sweet Monk 250g Powder Jar (1:1 Ratio): 1 tablespoon = 1 chammach cheeni ki mithaas.',

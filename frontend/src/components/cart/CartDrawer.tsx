@@ -179,7 +179,7 @@ export function CartDrawer() {
               {items.map((item: any) => {
               const prod = item.product || {};
               const itemProductId = item.productId || prod._id || (typeof item.product === 'string' ? item.product : (prod.id || ''));
-              const imageSrc = (Array.isArray(prod.images) && prod.images.length > 0 ? prod.images[0] : null) || prod.image || item.image || '/assets/products/product-box.jpg';
+              const imageSrc = (Array.isArray(prod.images) && prod.images.length > 0 ? prod.images[0] : null) || prod.image || item.image || '/assets/products/product-box.webp';
 
               return (
                 <div 

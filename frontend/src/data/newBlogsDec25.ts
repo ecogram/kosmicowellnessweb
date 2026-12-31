@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_25: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Food & Natural Sweetener Guide',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-dec04-powder-product.jpg',
+    coverImage: '/assets/blogs/blog-dec04-powder-product.webp',
     tags: ['Sweet Monk 250g Jar', 'Monk Fruit Powder', '1:1 Sugar Replacement', 'No Erythritol', 'Allulose'],
     metaTitle: 'Sweet Monk 250g Powder Jar: 1:1 Ratio, Ingredients & Nutrition | Kosmico Wellness',
     metaDescription: 'Read the complete label-accurate guide to Kosmico Sweet Monk 250g Monk Fruit Sweetener Powder Jar: 1:1 ratio, Monk Fruit Extract & Allulose, 0g total sugars, and zero aftertaste.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_25: BlogPost[] = [
       subtitleHinglish: 'Monk Fruit Extract aur Allulose ke sath 1:1 cheeni jaisi mithaas — bina erythritol aur bina kadwahat ke.',
       images: [
         {
-          src: '/assets/blogs/blog-dec04-powder-product.jpg',
+          src: '/assets/blogs/blog-dec04-powder-product.webp',
           alt: 'Kosmico Sweet Monk 250g Monk Fruit Sweetener Powder Jar',
           caption: '250g Net Wt. Jar (approx. 50 servings of 5g): 1 tablespoon = 1 tablespoon of sugar sweetness.',
           captionHinglish: '250g Net Wt. Jar (lagbhag 50 servings, 5g each): 1 tablespoon = 1 tablespoon cheeni ki mithaas.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_DEC_25: BlogPost[] = [
           tagHinglish: '250g Jar'
         },
         {
-          src: '/assets/blogs/blog-dec04-powder-kitchen.jpg',
+          src: '/assets/blogs/blog-dec04-powder-kitchen.webp',
           alt: 'Using Sweet Monk 250g Powder in Indian kitchen cooking and tea',
           caption: 'Ideal for hot chai, coffee, baked treats, Indian mithai, lemonade, and cold coffee.',
           captionHinglish: 'Garam chai, coffee, baking, Indian mithai, nimbu pani aur cold coffee ke liye best.',
@@ -191,9 +191,9 @@ export const NEW_BLOGS_DEC_25: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Food & Natural Sweetener Guide',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.jpg',
+    coverImage: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.webp',
     tags: ['Sweet Monk 10ml Drops', 'Liquid Monk Fruit', '1 Drop = 1 Teaspoon', 'Zero Calorie Drops', 'Zero Sugar'],
     metaTitle: 'Sweet Monk 10ml Liquid Drops: Ingredients, Dosage & Usage | Kosmico Wellness',
     metaDescription: 'Complete guide to Kosmico Sweet Monk 10ml Liquid Monk Fruit Drops: 1 drop equals 1 teaspoon of sugar (~200 drops), zero calories, zero sugar, keto & vegan friendly.',
@@ -205,7 +205,7 @@ export const NEW_BLOGS_DEC_25: BlogPost[] = [
       subtitleHinglish: '1 Boond = 1 Chammach Cheeni — ghar, office aur travel ke liye pocket-sized zero-calorie mithaas.',
       images: [
         {
-          src: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.jpg',
+          src: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.webp',
           alt: 'Kosmico Sweet Monk 10ml Monk Fruit Sweetener Drops bottle',
           caption: '10ml Dropper Bottle (~200 drops): Zero calories, zero sugar, keto & vegan friendly.',
           captionHinglish: '10ml Dropper Bottle (lagbhag 200 boondein): Zero calories, zero sugar, keto aur vegan friendly.',
@@ -213,7 +213,7 @@ export const NEW_BLOGS_DEC_25: BlogPost[] = [
           tagHinglish: '10ml Liquid Drops'
         },
         {
-          src: '/assets/products/hero-product-front.jpg',
+          src: '/assets/products/hero-product-front.webp',
           alt: 'Kosmico Sweet Monk 10ml Drops box and bottle packaging',
           caption: 'Pure Monk Fruit Extract, Water, and Ascorbic Acid — dissolves instantly in hot or cold liquids.',
           captionHinglish: 'Monk Fruit Extract, Water aur Ascorbic Acid — garam ya thande drink mein turant ghul jata hai.',

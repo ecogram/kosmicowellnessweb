@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/products/hero-product-front.jpg',
+    coverImage: '/assets/products/hero-product-front.webp',
     tags: ['Daily Routine', 'Zero Sugar Swaps', 'Sweet Monk Drops', 'Healthy Habits', 'Family Wellness'],
     metaTitle: 'Morning to Night Sugar-Free Routine: 7 Daily Swaps | Kosmico Wellness',
     metaDescription: 'Follow this practical morning-to-night sugar-free routine using Kosmico Sweet Monk drops to cut 6–10 teaspoons of hidden daily sugar without sacrificing taste.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
       subtitleHinglish: '1 Drop = 1 Teaspoon: Zero Calories, Zero Sugar aur shuddh 3-ingredient formula.',
       images: [
         {
-          src: '/assets/products/hero-product-front.jpg',
+          src: '/assets/products/hero-product-front.webp',
           alt: 'Kosmico Sweet Monk 10ml Monk Fruit Sweetener Drops new product box and bottle front view',
           caption: 'New 10ml Box & Dropper Bottle: 1 Drop = 1 Teaspoon of sugar.',
           captionHinglish: 'Naya 10ml Box aur Dropper Bottle: 1 Boond = 1 Chammach Cheeni.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
           tagHinglish: 'Naya Pack'
         },
         {
-          src: '/assets/products/hero-product-back.jpg',
+          src: '/assets/products/hero-product-back.webp',
           alt: 'Kosmico Sweet Monk 10ml box back label with nutrition facts and clean ingredients',
           caption: 'Transparent back label: Monk Fruit Extract, Water, Ascorbic Acid — 0g sugar, 0 kcal.',
           captionHinglish: 'Saaf Nutrition Facts: Monk Fruit Extract, Water, Ascorbic Acid — 0g sugar, 0 kcal.',
@@ -147,9 +147,9 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-drops-chai.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-drops-chai.webp',
     tags: ['Office Wellness', 'WFH Routine', '4 PM Cravings', 'Zero Sugar Drinks', 'Blood Sugar Control'],
     metaTitle: '5 Quick Zero-Sugar Desk Drinks for Office & WFH | Kosmico Wellness',
     metaDescription: 'Stop 4 PM office and WFH sugar cravings with 5 easy zero-sugar drinks made in 2 minutes using Kosmico Sweet Monk 10ml drops.',
@@ -170,7 +170,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
             'Cinnamon Masala Chai: Ask for unsweetened office chai and add 1–2 drops of Sweet Monk yourself—zero hidden sugar.'
           ],
           image: {
-            src: '/assets/products/hero-product-front.jpg',
+            src: '/assets/products/hero-product-front.webp',
             alt: 'Kosmico Sweet Monk 10ml product box and pocket-friendly dropper bottle',
             caption: 'Compact 10ml Kosmico Sweet Monk box & bottle — fits easily on your office desk or in a laptop bag.'
           }
@@ -255,9 +255,9 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/nov17-diabetic-breakfast.png',
+    coverImage: '/assets/blogs/nov17-diabetic-breakfast.webp',
     tags: ['Daily Breakfast', 'Sugar-Free Oats', 'Meetha Daliya', 'Healthy Recipes', 'Indian Kitchen'],
     metaTitle: '5-Minute Sugar-Free Daily Breakfast Bowls | Kosmico Wellness',
     metaDescription: 'Make delicious daily Indian breakfasts like meetha daliya, overnight oats, and fruit curd without sugar or honey using Kosmico Sweet Monk.',
@@ -358,9 +358,9 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-drops-fitness.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-drops-fitness.webp',
     tags: ['Fat Loss', 'Hydration', 'Protein Shake', 'Liquid Sugar', 'Fitness Routine'],
     metaTitle: 'Daily Hydration & Zero-Sugar Workout Shakes | Kosmico Wellness',
     metaDescription: 'Cut hidden liquid calories from your daily nimbu pani, sattu, and protein shakes using Kosmico Sweet Monk drops for faster fat loss and clean energy.',
@@ -391,7 +391,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
           },
           callout: 'Fitness Tip: Unflavored protein powder + pure cocoa + Sweet Monk Drops avoids the [artificial sucralose](/blog/monk-fruit-vs-stevia-vs-sugar) and gums found in most flavored tubs!',
           image: {
-            src: '/assets/products/hero-product-back.jpg',
+            src: '/assets/products/hero-product-back.webp',
             alt: 'Kosmico Sweet Monk 10ml Nutrition Facts and Ingredients back label',
             caption: 'Zero kcal, 0g carbs, 0g sugar — check the back label before adding to your workout shakes.'
           }
@@ -458,7 +458,7 @@ export const NEW_BLOGS_DEC_14: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Diabetologist & Metabolic Health Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Family Recipe Moment-3.png',
     tags: ['Late Night Cravings', 'After Dinner Dessert', 'Guilt-Free Sweets', 'Indian Kitchen', 'Sweet Monk'],

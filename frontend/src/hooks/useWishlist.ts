@@ -52,7 +52,7 @@ export const normalizeWishlistItems = (rawList: any[]): WishlistItem[] => {
       const slug = p.slug || id;
       const price = typeof p.price === 'number' ? p.price : (Number(p.price) || 0);
       const compareAtPrice = typeof p.compareAtPrice === 'number' ? p.compareAtPrice : undefined;
-      const image = p.image || (Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : '/assets/products/product-box.jpg');
+      const image = p.image || (Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : '/assets/products/product-box.webp');
 
       return {
         _id: id,

@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_30: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Kitchen Taste-Test & Natural Sweetener Guide',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/bina-cheeni-meethi-chai-kosmico-sweet-monk.jpg',
+    coverImage: '/assets/blogs/bina-cheeni-meethi-chai-kosmico-sweet-monk.webp',
     tags: ['Kosmico Sweet Monk', 'Bina Cheeni Meethi Chai', 'Zero Calorie Chai', '100% Natural', '1 Drop = 1 Teaspoon', 'Sugar Free India'],
     metaTitle: 'Best Sugar-Free Chai? Try Kosmico Monk Fruit Drops (0 Cal)',
     metaTitleHinglish: 'Bina Cheeni, Meethi Chai: Kosmico Sweet Monk Fruit Drops (0 Cal)',
@@ -31,7 +31,7 @@ export const NEW_BLOGS_DEC_30: BlogPost[] = [
       subtitleHinglish: 'Zero calories, 100% natural monk fruit drops jisme 1 drop = 1 teaspoon cheeni jaisi mithas.',
       images: [
         {
-          src: '/assets/blogs/bina-cheeni-meethi-chai-kosmico-sweet-monk.jpg',
+          src: '/assets/blogs/bina-cheeni-meethi-chai-kosmico-sweet-monk.webp',
           alt: 'Kosmico Sweet Monk 10ml Monk Fruit Sweetener Drops bottle next to a steaming glass of Indian masala chai, toast, and poha',
           caption: 'Bina cheeni meethi chai? Kosmico Sweet Monk 10ml Drops: Zero Calories, 100% Natural, 1 Drop = 1 Teaspoon.',
           captionHinglish: 'Bina cheeni meethi chai? Kosmico Sweet Monk 10ml Drops: Zero Calories, 100% Natural, 1 Drop = 1 Teaspoon.',

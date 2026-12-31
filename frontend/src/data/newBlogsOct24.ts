@@ -14,9 +14,9 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sugar-free-mithai.jpg',
+    coverImage: '/assets/blogs/blog-sugar-free-mithai.webp',
     tags: ['Sugar Free Mithai', 'Diabetic Gulab Jamun', 'Rasmalai Recipe', 'Monk Fruit Drops', 'Sweet Monk', 'Healthy Indian Sweets'],
     metaTitle: 'Sugar-Free Indian Mithai Recipes: Rasmalai & Gulab Jamun | Kosmico Sweet Monk',
     metaDescription: 'Learn how to make authentic sugar-free Indian sweets like Gulab Jamun & Rasmalai using Sweet Monk drops. Zero sugar spikes, zero erythritol, 100% natural pure taste.',
@@ -42,7 +42,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
             'Submerge the poached chenna discs into the sweetened saffron rabri and chill for at least 4 hours. Garnish with slivered pistachios and edible rose petals.'
           ],
           image: {
-            src: '/assets/blogs/blog-sugar-free-mithai.jpg',
+            src: '/assets/blogs/blog-sugar-free-mithai.webp',
             alt: 'Artisanal sugar-free saffron rasmalai and gulab jamun',
             caption: 'Authentic festive sweetness with zero blood sugar spikes: Kosmico Sweet Monk saffron Rasmalai.'
           }
@@ -138,7 +138,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
       subtitleHinglish: 'Dekhein kaise banti hain lazeez mithaiyan bina ek bhi dana cheeni ke.',
       images: [
         {
-          src: '/assets/blogs/blog-sugar-free-mithai.jpg',
+          src: '/assets/blogs/blog-sugar-free-mithai.webp',
           alt: 'Artisan sugar-free rasmalai and gulab jamun in rustic bowls',
           caption: 'Delicate Gulab Jamuns and saffron-infused Rasmalai sweetened with Kosmico Sweet Monk.',
           captionHinglish: 'Kosmico Sweet Monk ke sath tayar lazeez Gulab Jamun aur Rasmalai.',
@@ -146,7 +146,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
           tagHinglish: 'Shahi Mithai'
         },
         {
-          src: '/assets/products/product-box.jpg',
+          src: '/assets/products/product-box.webp',
           alt: 'Kosmico Sweet Monk 100% natural monk fruit liquid sweetener drops bottle',
           caption: 'The secret to guilt-free Indian mithai: Kosmico Sweet Monk 10ml liquid drops.',
           captionHinglish: 'Desi mithaiyon ka healthy raaz: Kosmico Sweet Monk drops.',
@@ -169,9 +169,9 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-gajar-halwa-sweetmonk.jpg',
+    coverImage: '/assets/blogs/blog-gajar-halwa-sweetmonk.webp',
     tags: ['Gajar Ka Halwa', 'Sugar Free Halwa', 'Winter Sweets', 'Diabetes Care', 'Sweet Monk Drops', 'Zero Calorie Sweetener'],
     metaTitle: 'Sugar-Free Desi Ghee Gajar Ka Halwa Recipe for Diabetics | Kosmico Sweet Monk',
     metaDescription: 'Discover how to cook traditional Desi Ghee Gajar Ka Halwa without a single grain of sugar. Sweet Monk monk fruit drops provide 1:1 authentic caramel sweetness with 0 sugar spikes.',
@@ -198,7 +198,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
             'Step 5: Garnish with toasted slivered almonds, cashews, and a pinch of saffron. Serve piping hot.'
           ],
           image: {
-            src: '/assets/blogs/blog-gajar-halwa-sweetmonk.jpg',
+            src: '/assets/blogs/blog-gajar-halwa-sweetmonk.webp',
             alt: 'Steaming bowl of sugar-free desi ghee gajar ka halwa',
             caption: 'Piping hot traditional Gajar Ka Halwa prepared in pure desi ghee with zero refined sugar.'
           }
@@ -271,7 +271,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
       subtitleHinglish: 'Shuddh desi ghee mein bana lazeez gajar ka halwa, bina cheeni ke darr ke.',
       images: [
         {
-          src: '/assets/blogs/blog-gajar-halwa-sweetmonk.jpg',
+          src: '/assets/blogs/blog-gajar-halwa-sweetmonk.webp',
           alt: 'Aromatic traditional Indian gajar ka halwa in brass bowl',
           caption: 'Traditional Gajar Ka Halwa simmered in pure ghee and sweetened with Kosmico Sweet Monk.',
           captionHinglish: 'Sweet Monk ke sath bana lazeez aur swadisht gajar ka halwa.',
@@ -279,7 +279,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
           tagHinglish: 'Desi Halwa'
         },
         {
-          src: '/assets/products/product-box.jpg',
+          src: '/assets/products/product-box.webp',
           alt: 'Kosmico Sweet Monk 100% pure monk fruit sweetener drops',
           caption: '100% heat-stable up to 250°C: Kosmico Sweet Monk drops.',
           captionHinglish: 'Kadhai ki aanch par bhi 100% stable: Kosmico Sweet Monk.',
@@ -302,9 +302,9 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
     author: {
       name: 'Rohan Verma',
       role: 'Certified Sports Nutritionist & Metabolic Coach',
-      avatar: '/assets/blogs/rohan-verma.jpg',
+      avatar: '/assets/blogs/rohan-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-masala-chai-healthy.jpg',
+    coverImage: '/assets/blogs/blog-masala-chai-healthy.webp',
     tags: ['Sugar Free Chai', 'Morning Coffee', 'Masala Tea', 'Stop Sugar Spikes', 'Sweet Monk Drops', 'Weight Loss Drinks'],
     metaTitle: 'Sugar-Free Morning Chai & Coffee: 1 Drop = 1 Tsp Sugar | Kosmico Sweet Monk',
     metaDescription: 'Replace table sugar in your daily morning masala chai and filter coffee with Kosmico Sweet Monk drops. Save 15 kg of sugar per year, 0 calories, zero bitter aftertaste.',
@@ -337,7 +337,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
             'Crucially, Sweet Monk is 100% water-soluble and heat-stable up to 250°C. You can add it directly into boiling milk and water on the stove without worrying about curdling, souring, or taste degradation.'
           ],
           image: {
-            src: '/assets/blogs/blog-masala-chai-healthy.jpg',
+            src: '/assets/blogs/blog-masala-chai-healthy.webp',
             alt: 'Steaming cup of Indian masala chai with whole spices',
             caption: 'Authentic adrak-elaichi masala chai brewed with Kosmico Sweet Monk drops.'
           }
@@ -399,7 +399,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
       subtitleHinglish: 'Subah ki chai aur coffee ko banayein 100% sugar-free aur swadisht.',
       images: [
         {
-          src: '/assets/blogs/blog-masala-chai-healthy.jpg',
+          src: '/assets/blogs/blog-masala-chai-healthy.webp',
           alt: 'Steaming Indian masala tea with fresh spices',
           caption: 'Pure morning refreshment: Spiced masala chai sweetened naturally with Kosmico Sweet Monk.',
           captionHinglish: 'Kosmico Sweet Monk ke sath bina cheeni ki kadak masala chai.',
@@ -407,7 +407,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
           tagHinglish: 'Kadak Chai'
         },
         {
-          src: '/assets/products/product-box.jpg',
+          src: '/assets/products/product-box.webp',
           alt: 'Kosmico Sweet Monk monk fruit sweetener drops product packaging',
           caption: 'Convenient pocket-sized bottle: 1 drop replaces 1 teaspoon of sugar.',
           captionHinglish: 'Aapki pocket mein fit: Kosmico Sweet Monk 10ml drops.',
@@ -430,9 +430,9 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sugar-free-baking-cake.jpg',
+    coverImage: '/assets/blogs/blog-sugar-free-baking-cake.webp',
     tags: ['Sugar Free Baking', 'Keto Chocolate Cake', 'Sugar Free Brownies', 'Heat Stable Sweetener', 'Sweet Monk Baking', 'Low Carb Desserts'],
     metaTitle: 'Sugar-Free Baking: Chocolate Cakes & Brownies with Monk Fruit | Kosmico Sweet Monk',
     metaDescription: 'Bake luscious sugar-free chocolate cakes and fudgy brownies with Sweet Monk liquid drops. Heat stable up to 250°C, zero chemical cooling effect, perfect for keto & diabetics.',
@@ -458,7 +458,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
             'Bake at 175°C (350°F) for 18 to 20 minutes until a toothpick inserted in the center comes out with moist crumbs. Chill before slicing into rich, gooey squares.'
           ],
           image: {
-            src: '/assets/blogs/blog-sugar-free-baking-cake.jpg',
+            src: '/assets/blogs/blog-sugar-free-baking-cake.webp',
             alt: 'Gourmet sugar-free dark chocolate cake slice with raspberries',
             caption: 'Rich, moist sugar-free chocolate cake baked with Kosmico Sweet Monk drops.'
           }
@@ -522,7 +522,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
       subtitleHinglish: 'Bina cheeni ke bane lazeez chocolate cakes aur brownies.',
       images: [
         {
-          src: '/assets/blogs/blog-sugar-free-baking-cake.jpg',
+          src: '/assets/blogs/blog-sugar-free-baking-cake.webp',
           alt: 'Moist slice of sugar-free chocolate cake with chocolate glaze',
           caption: 'Freshly baked sugar-free chocolate fudge cake sweetened with Kosmico Sweet Monk.',
           captionHinglish: 'Sweet Monk ke sath baked super moist sugar-free chocolate cake.',
@@ -530,7 +530,7 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
           tagHinglish: 'Healthy Baking'
         },
         {
-          src: '/assets/products/product-box.jpg',
+          src: '/assets/products/product-box.webp',
           alt: 'Kosmico Sweet Monk natural zero calorie drops bottle and box',
           caption: 'Pure Monk Fruit: Heat stable up to 250°C for all your baking creations.',
           captionHinglish: 'Baking ke liye 250°C heat-stable: Kosmico Sweet Monk.',
@@ -553,9 +553,9 @@ export const NEW_BLOGS_OCT_24: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Endocrinologist & Diabetic Wellness Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-mithai-festive.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-mithai-festive.webp',
     tags: ['Festive Sweets', 'Diabetes Friendly', 'Festival Recipes', 'Natural Sweetener', 'Sweet Monk', 'Healthy Celebrations'],
     metaTitle: 'Festive Sweets Without Sugar Spike | Sweet Monk for Celebrations',
     metaDescription: 'Enjoy festive sweets without the blood sugar spike. Learn how Sweet Monk helps you celebrate with better flavor and lower sugar intake.',

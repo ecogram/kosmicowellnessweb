@@ -177,7 +177,7 @@ export const Shop = () => {
                     slug: product.slug || product._id || product.id,
                     price: product.price,
                     compareAtPrice: product.compareAtPrice || product.originalPrice || product.mrp,
-                    image: product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.jpg'),
+                    image: product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.webp'),
                     rating: product.rating || 5,
                     reviewsCount: Math.max(Number(product.numReviews || product.reviewsCount || 0), 500),
                     stock: product.stock,

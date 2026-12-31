@@ -14,7 +14,7 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
     author: {
       name: 'Rohan Verma',
       role: 'Fitness Coach & Weight Loss Specialist',
-      avatar: '/assets/blogs/rohan-verma.jpg',
+      avatar: '/assets/blogs/rohan-verma.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Fitness Lifestyle Promotion-4.png',
     tags: ['Weight Loss', 'Sweet Monk Transformation', 'Sugar Free Diet', 'Calorie Deficit', 'Natural Sweetener', 'Indian Weight Loss'],
@@ -211,7 +211,7 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Obstetrician & Gynecologist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Pregnancy Guide-2.png',
     tags: ['Pregnancy Safe Sweetener', 'Gestational Diabetes', 'Nursing Mothers', 'Monk Fruit Pregnancy', 'Sweet Monk Moms', 'Baby Safe Sweetener'],
@@ -386,7 +386,7 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Pediatrician & Child Nutrition Specialist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Family Recipe Moment-3.png',
     tags: ['Kids Health', 'Sugar Free Kids', 'Childhood Obesity', 'Healthy Snacks', 'Monk Fruit Children', 'Sweet Monk Family'],
@@ -551,7 +551,7 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
     author: {
       name: 'Chef Neha Sharma',
       role: 'Culinary Expert & Recipe Developer',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
     coverImage: '/assets/blogs/Kosmico Sweet Monk Baking Scene-7.png',
     tags: ['Cooking with Sweet Monk', 'Baking Guide', 'Heat Stable Sweetener', 'Indian Recipes', 'Sugar Free Baking', 'Monk Fruit Cooking'],
@@ -734,7 +734,7 @@ export const NEW_BLOGS_NOV_02: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
     coverImage: '/assets/blogs/Sweet Monk Sweetener Comparison-8.png',
     tags: ['Sweet Monk vs Stevia', 'Monk Fruit Comparison', 'Erythritol Side Effects', 'Best Sweetener', 'Zero Calorie', 'Taste Test'],

@@ -109,7 +109,7 @@ export function Wishlist() {
           if (!product || (!product._id && !product.id && !product.name)) return null;
           
           const prodId = product._id || product.id;
-          const prodImage = product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.jpg');
+          const prodImage = product.image || (product.images?.length ? product.images[0] : '/assets/products/product-box.webp');
           const prodSlug = product.slug || prodId;
           const prodPrice = product.price;
           const prodStock = typeof product.stock === 'number' ? product.stock : 50;

@@ -936,7 +936,7 @@ export const SmartCareSuite: React.FC = () => {
                         <div className="w-full rounded-xl sm:rounded-2xl p-2 bg-gradient-to-r from-emerald-50/80 to-amber-50/60 border border-emerald-200/80 shadow-inner flex items-center justify-center">
                           <div className="flex items-center -space-x-1.5 sm:-space-x-2">
                             <img
-                              src="/assets/blogs/author-ritu-verma.jpg"
+                              src="/assets/blogs/author-ritu-verma.webp"
                               alt="Community Member"
                               className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-white shadow-xs"
                               onError={(e) => {
@@ -944,7 +944,7 @@ export const SmartCareSuite: React.FC = () => {
                               }}
                             />
                             <img
-                              src="/assets/blogs/rohan-verma.jpg"
+                              src="/assets/blogs/rohan-verma.webp"
                               alt="Community Member"
                               className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-white shadow-xs"
                               onError={(e) => {
@@ -952,7 +952,7 @@ export const SmartCareSuite: React.FC = () => {
                               }}
                             />
                             <img
-                              src="/assets/blogs/dr-anita-deshmukh.jpg"
+                              src="/assets/blogs/dr-anita-deshmukh.webp"
                               alt="Wellness Coach"
                               className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-white shadow-xs"
                               onError={(e) => {

@@ -51,7 +51,7 @@ export function Buy2Get1Section() {
               product.image ||
               (Array.isArray(product.images) && product.images.length > 0
                 ? product.images[0]
-                : '/assets/products/product-box.jpg');
+                : '/assets/products/product-box.webp');
             const productUrl = `/products/${product.slug || productId}`;
             const stock = typeof product.stock === 'number' ? product.stock : 50;
             const isOutOfStock = stock <= 0;

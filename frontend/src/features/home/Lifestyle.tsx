@@ -5,7 +5,7 @@ export function Lifestyle() {
     <section className="py-16 md:py-24 bg-primary-dark overflow-hidden relative">
       <div className="absolute inset-0 z-0 opacity-20">
         <img
-          src="/assets/products/lifestyle-gym.jpg"
+          src="/assets/products/lifestyle-gym.webp"
           alt="Active lifestyle"
           loading="lazy"
           decoding="async"

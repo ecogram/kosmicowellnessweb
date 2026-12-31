@@ -384,7 +384,7 @@ export const OrderDetails = () => {
                     (typeof matchedProd?.images?.[0] === 'string'
                       ? matchedProd.images[0]
                       : matchedProd?.images?.[0]?.url) ||
-                    '/assets/products/product-box.jpg';
+                    '/assets/products/product-box.webp';
 
                   const itemQty = Number(item.quantity || item.qty || 1);
                   const itemPrice = Number(item.priceSnapshot || item.price || matchedProd?.price || 1);

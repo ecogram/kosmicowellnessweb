@@ -18,12 +18,12 @@ interface ProductImageGalleryProps {
 }
 
 const DEFAULT_FALLBACK_IMAGES = [
-  '/assets/products/sweet-monk-original.jpg',
+  '/assets/products/sweet-monk-original.webp',
   '/assets/products/Your Chai in 3 Steps.png',
   '/assets/products/Sweet Monk Sugar Comparison Chart.png',
   '/assets/products/Kosmico Sweetness, Skip the Spike.png',
   '/assets/products/Kosmico 1 Drop Spoon Banner.jpg',
-  '/assets/products/kosmico_nutritional_test_report_brand_theme.png',
+  '/assets/products/kosmico_nutritional_test_report_brand_theme.webp',
   '/assets/products/Kosmico Sweet Monk Comparison Chart.png',
   '/assets/products/Modern Nutrition Facts Infographic.jpg'
 ];
@@ -50,7 +50,7 @@ export const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({
     }
   }, [images.length, activeIndex]);
 
-  const currentImage = images[activeIndex] || images[0] || '/assets/products/product-box.jpg';
+  const currentImage = images[activeIndex] || images[0] || '/assets/products/product-box.webp';
 
   // Notify parent component if active image changes
   useEffect(() => {

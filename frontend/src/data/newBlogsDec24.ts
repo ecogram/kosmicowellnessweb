@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sugar-free-mithai.jpg',
+    coverImage: '/assets/blogs/blog-sugar-free-mithai.webp',
     tags: ['Sugar-Free Mithai', 'Sweet Monk Recipes', 'Indian Sweets', 'Monk Fruit Powder', 'Zero Calorie Dessert'],
     metaTitle: 'How to Use Sweet Monk in Indian Mithai: Ratio & Recipes | Kosmico Wellness',
     metaDescription: 'Learn exact Sweet Monk Powder (1:1) and 10ml Drops ratios to make sugar-free Gajar Halwa, Kheer, Besan Laddu, and Rasmalai at home with zero bitter aftertaste.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
       subtitleHinglish: 'Dry laddu aur barfi ke liye Sweet Monk 250g Powder (1:1) aur kheer, rasmalai ya doodh wali mithai ke liye 10ml Drops use karein.',
       images: [
         {
-          src: '/assets/blogs/blog-sugar-free-mithai.jpg',
+          src: '/assets/blogs/blog-sugar-free-mithai.webp',
           alt: 'Homemade sugar-free Indian mithai sweetened with Kosmico Sweet Monk',
           caption: 'Authentic Indian mithai with zero refined sugar and zero bitter aftertaste.',
           captionHinglish: 'Bina refined cheeni aur bina kadwahat ke asli Indian mithai ka swad.',
@@ -36,7 +36,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
           tagHinglish: 'Mithai Guide'
         },
         {
-          src: '/assets/products/hero-product-front.jpg',
+          src: '/assets/products/hero-product-front.webp',
           alt: 'Kosmico Sweet Monk 10ml Monk Fruit Drops bottle and box',
           caption: '10ml Drops (1 Drop = 1 tsp sugar): Ideal for kheer, payasam, rasmalai milk & custard.',
           captionHinglish: '10ml Drops (1 Boond = 1 Chammach): Kheer, rasmalai aur custard ke liye best.',
@@ -44,7 +44,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
           tagHinglish: 'Liquid Drops'
         },
         {
-          src: '/assets/blogs/blog-dec04-powder-product.jpg',
+          src: '/assets/blogs/blog-dec04-powder-product.webp',
           alt: 'Kosmico Sweet Monk 250g Powder 1:1 sugar replacement jar',
           caption: '250g Powder (1:1 ratio): 100g replaces 100g white sugar spoon-for-spoon in halwa, laddu & barfi.',
           captionHinglish: '250g Powder (1:1 ratio): 100g powder = 100g cheeni halwa, laddu aur barfi mein.',
@@ -179,9 +179,9 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Clinical Nutritionist & Diabetes Educator',
-      avatar: '/assets/blogs/author-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/author-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/sweetmonk-viral-gulabjamun.jpg',
+    coverImage: '/assets/blogs/sweetmonk-viral-gulabjamun.webp',
     tags: ['Diabetic Mithai', 'Jaggery vs Monk Fruit', 'Zero GI Sweets', 'Weight Loss Desserts', 'Sweet Monk'],
     metaTitle: 'Diabetic-Friendly Indian Sweets: Sugar, Jaggery vs Sweet Monk | Kosmico',
     metaDescription: 'Why jaggery and honey still spike blood sugar in Indian sweets, and how Kosmico Sweet Monk helps you enjoy Gulab Jamun, Barfi, and Peda with zero glycemic spike.',
@@ -193,7 +193,7 @@ export const NEW_BLOGS_DEC_24: BlogPost[] = [
       subtitleHinglish: 'Shuddh Mogroside V mithaas — zero glycemic load, zero calories aur lab-tested shuddh ingredients.',
       images: [
         {
-          src: '/assets/blogs/sweetmonk-viral-gulabjamun.jpg',
+          src: '/assets/blogs/sweetmonk-viral-gulabjamun.webp',
           alt: 'Diabetic-friendly Gulab Jamun made with Kosmico Sweet Monk syrup',
           caption: 'Light, cardamom-infused Gulab Jamun syrup made using Sweet Monk Drops instead of heavy chashni.',
           captionHinglish: 'Bina bhari chashni ke elaichi aur Sweet Monk Drops se bana Gulab Jamun syrup.',

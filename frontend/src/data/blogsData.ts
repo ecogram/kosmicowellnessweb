@@ -132,9 +132,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Kosmico Clinical Team',
       role: 'Endocrinology & Natural Wellness Board',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-chai.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-chai.webp',
     tags: ['Monk Fruit', 'Diabetes Care', 'Stevia vs Monk Fruit', 'Zero Calorie', 'Blood Sugar Spikes', 'Masala Chai'],
     metaTitle: 'Monk Fruit vs Stevia for Indian Chai & Diabetes: Which Is Best? | Kosmico',
     metaDescription: 'Comparing monk fruit vs stevia for Indian chai and diabetes care. 0 Calories, 0 Glycemic Index, and 100% natural pure taste without bitter aftertaste.',
@@ -172,7 +172,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'The result? An exact Glycemic Index of 0.0. Absolutely zero rise in blood glucose, zero insulin secretion, zero dental cavities, and zero bitter aftertaste.'
           ],
           image: {
-            src: '/assets/products/product-box.jpg',
+            src: '/assets/products/product-box.webp',
             alt: 'Kosmico Sweet Monk Liquid Sweetener Drops & Packaging',
             caption: 'Just 1 to 2 drops of Kosmico Sweet Monk provide clean, authentic sweetness without any bitter aftertaste or chemicals.'
           },
@@ -208,7 +208,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Every batch of Kosmico Sweet Monk drops is third-party NABL lab tested and certified pure. We use only high-potency Mogroside V monk fruit extract, purified micro-filtered water, and Vitamin C (ascorbic acid) as a natural stabilizer. No sucralose, no aspartame, no saccharin, and zero sugar alcohols.'
           ],
           image: {
-            src: '/assets/products/product-front-back.jpg',
+            src: '/assets/products/product-front-back.webp',
             alt: 'Kosmico Sweet Monk Pure Ingredients and Nutrition Facts',
             caption: 'Clean Label Guarantee: Zero calories, zero net carbs, and zero synthetic sweeteners.'
           }
@@ -271,7 +271,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Result? Exact 0.0 Glycemic Index. Blood glucose mein bilkul zero badhotari, zero insulin release, zero tooth decay, aur zero kadwa aftertaste!'
           ],
           image: {
-            src: '/assets/products/product-box.jpg',
+            src: '/assets/products/product-box.webp',
             alt: 'Kosmico Sweet Monk Liquid Sweetener Drops & Packaging',
             caption: 'Kosmico Sweet Monk ki sirf 1 se 2 boondein bina kisi kadwahat ya chemicals ke authentic meethas deti hain.'
           },
@@ -307,7 +307,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Har ek batch NABL accredited lab se test hota hai. Hum sirf high-purity Mogroside V monk fruit extract, purified micro-filtered water aur Vitamin C (ascorbic acid) use karte hain. Zero sucralose, zero aspartame, zero saccharin aur zero sugar alcohols.'
           ],
           image: {
-            src: '/assets/products/product-front-back.jpg',
+            src: '/assets/products/product-front-back.webp',
             alt: 'Kosmico Sweet Monk Pure Ingredients and Nutrition Facts',
             caption: 'Clean Label Guarantee: Zero calories, zero net carbs, aur zero synthetic sweeteners.'
           }
@@ -344,7 +344,7 @@ export const BLOG_POSTS: BlogPost[] = [
       subtitleHinglish: 'Dekhein kaise hamare founder aur NABL lab team har ek batch ko NABL standards par test karke aap tak pure aur natural Sweet Monk pahunchate hain.',
       images: [
         {
-          src: '/assets/blogs/kosmico-founder-studio.jpg',
+          src: '/assets/blogs/kosmico-founder-studio.webp',
           alt: 'Kosmico Wellness Founder with Sweet Monk product',
           caption: 'Kosmico Founder showcasing the flagship Sweet Monk zero-glycemic liquid drops at the brand studio.',
           captionHinglish: 'Kosmico ke Founder brand studio mein Sweet Monk zero-glycemic drops ke sath.',
@@ -352,7 +352,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Founder ki Kahaani'
         },
         {
-          src: '/assets/products/sweetmonk-lifestyle-drop.png',
+          src: '/assets/products/sweetmonk-lifestyle-drop.webp',
           alt: 'Kosmico Sweet Monk Pure Dropper in Action',
           caption: '100% Pure Mogroside V liquid extract — 1 to 2 drops give authentic cane sugar sweetness with zero calories.',
           captionHinglish: '100% Pure Mogroside V liquid extract — sirf 1-2 boondein deti hain bina calorie wali asli meethas.',
@@ -360,7 +360,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Pure Liquid Drops'
         },
         {
-          src: '/assets/products/product-box.jpg',
+          src: '/assets/products/product-box.webp',
           alt: 'Kosmico Sweet Monk Packaging and Quality Standards',
           caption: 'Tamper-evident, medical-grade dropper bottle packaging ensuring zero microbial contamination.',
           captionHinglish: 'Tamper-proof medical-grade dropper packaging jo har boond ko taaza aur safe rakhti hai.',
@@ -368,7 +368,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Quality Packaging'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-chai.webp',
           alt: 'Sweet Monk Drops in Morning Indian Masala Chai',
           caption: 'Real everyday testing: Sweet Monk dissolving effortlessly in piping hot ginger cardamom tea.',
           captionHinglish: 'Daily use test: Garam adrak-elaichi chai mein Sweet Monk drops bina swad kharab kiye ghulte hue.',
@@ -391,9 +391,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Ayurvedic Wellness & Endocrinology Consultant',
-      avatar: '/assets/blogs/author-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/author-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-habits.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-habits.webp',
     tags: ['Blood Sugar', 'HbA1c', 'Healthy Habits', 'Natural Health', 'Diabetes Routine', 'Kosmico Care'],
     metaTitle: '7 Daily Habits to Reduce Blood Sugar Spikes Naturally | Doctor-Approved Guide',
     metaDescription: 'Discover 7 proven doctor-approved lifestyle habits to stabilize blood glucose and lower HbA1c naturally in India. Master meal sequencing, hydration, zero-sugar tea swaps, and post-meal walks.',
@@ -430,7 +430,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'By replacing cane sugar and jaggery with Kosmico Sweet Monk drops, you instantly eliminate 100% of these beverage spikes while enjoying authentic sweetness.'
           ],
           image: {
-            src: '/assets/dishes/rasmalai.jpg',
+            src: '/assets/dishes/rasmalai.webp',
             alt: 'Sugar-free traditional Indian Rasmalai prepared with Sweet Monk drops',
             caption: 'You can enjoy traditional delicacies like rasmalai, kheer, and halwa completely guilt-free with zero blood sugar spikes.'
           }
@@ -517,7 +517,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Cheeni aur gur ki jagah Kosmico Sweet Monk drops use karke aap in beverage spikes ko 100% khatam kar sakte hain aur meethi chai ka maza bhi le sakte hain.'
           ],
           image: {
-            src: '/assets/dishes/rasmalai.jpg',
+            src: '/assets/dishes/rasmalai.webp',
             alt: 'Sugar-free traditional Indian Rasmalai prepared with Sweet Monk drops',
             caption: 'Aap rasmalai, kheer aur halwa jaise pakwan bina kisi blood sugar spike ke enjoy kar sakte hain.'
           }
@@ -586,9 +586,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Ritu Verma',
       role: 'Ketogenic Nutritionist & Sports Dietitian',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-keto.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-keto.webp',
     tags: ['Keto', 'Weight Loss', 'Monk Fruit', 'Intermittent Fasting', 'Zero Carb', 'Fitness'],
     metaTitle: 'Is Monk Fruit Keto-Friendly? The Definitive Zero-Carb Sweetener Guide',
     metaDescription: 'Everything you need to know about using Monk Fruit on a Keto diet, intermittent fasting, and weight loss in India. 0 Net Carbs, 0 Calories, zero insulin spikes, and no bitter aftertaste.',
@@ -621,7 +621,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Furthermore, monk fruit is heat-stable up to 200°C (392°F), making it ideal for keto brownies, almond flour cakes, and sugar-free festive Indian sweets.'
           ],
           image: {
-            src: '/assets/dishes/gulab-jamun.jpg',
+            src: '/assets/dishes/gulab-jamun.webp',
             alt: 'Keto-friendly sugar-free Indian sweets made with natural monk fruit extract',
             caption: 'Craft delicious low-carb Indian desserts and keto treats with pure monk fruit sweetness.'
           },
@@ -687,7 +687,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Sath hi, monk fruit 200°C tak heat-stable hai, isliye yeh keto brownies, almond cakes aur sugar-free festive sweets ke liye perfect hai.'
           ],
           image: {
-            src: '/assets/dishes/gulab-jamun.jpg',
+            src: '/assets/dishes/gulab-jamun.webp',
             alt: 'Keto-friendly sugar-free Indian sweets made with natural monk fruit extract',
             caption: 'Pure monk fruit extract se banayein delicious low-carb Indian mithai aur keto treats.'
           },
@@ -739,9 +739,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Chef Raghav & Clinical Nutrition Team',
       role: 'Traditional Indian Culinary & Diabetic Nutrition Specialists',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-mithai-festive.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-mithai-festive.webp',
     tags: ['Healthy Recipes', 'Sugar-Free Sweets', 'Diabetic Recipes', 'Monk Fruit Cooking', 'Gajar Halwa', 'Kheer Recipe', 'Zero Calorie Mithai'],
     metaTitle: 'How to Make Sugar-Free Indian Sweets with Sweet Monk Drops | Zero Calorie Mithai Recipe',
     metaDescription: 'Learn how to make authentic Indian sweets like Shahi Kheer, Gajar Halwa, and Gulab Jamun with zero sugar using Kosmico Sweet Monk drops. Heat-stable up to 200°C with no bitter aftertaste.',
@@ -767,7 +767,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'In contrast, Kosmico Sweet Monk drops use high-potency Mogroside V monk fruit extract in purified liquid form. It is heat-stable up to 200°C (392°F), dissolves instantly into simmering milk and ghee, never curdles dairy, and leaves behind zero bitter aftertaste.'
           ],
           image: {
-            src: '/assets/products/product-box.jpg',
+            src: '/assets/products/product-box.webp',
             alt: 'Kosmico Sweet Monk Liquid Drops for Cooking',
             caption: 'Kosmico Sweet Monk drops blend instantly into simmering milk, desi ghee, and boiling liquids without curdling or bitter aftertaste.'
           },
@@ -790,7 +790,7 @@ export const BLOG_POSTS: BlogPost[] = [
             '• 6 to 8 drops of Kosmico Sweet Monk Liquid Sweetener'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-kheer.jpg',
+            src: '/assets/blogs/blog-sweetmonk-kheer.webp',
             alt: 'Sugar-Free Shahi Kheer prepared with Kosmico Sweet Monk drops',
             caption: 'Creamy, saffron-infused Shahi Kheer made 100% sugar-free with pure Kosmico Sweet Monk drops.'
           },
@@ -815,7 +815,7 @@ export const BLOG_POSTS: BlogPost[] = [
             '• 8 to 10 drops of Kosmico Sweet Monk Liquid Sweetener'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+            src: '/assets/blogs/blog-sweetmonk-halwa.webp',
             alt: 'Sugar-Free Gajar Ka Halwa prepared with Sweet Monk drops',
             caption: 'Rich, ghee-roasted Gajar Ka Halwa sweetened to perfection with Kosmico Sweet Monk drops without a single grain of cane sugar.'
           },
@@ -851,7 +851,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Every batch is certified by independent NABL-accredited laboratories, ensuring absolute zero sugar, zero calories, zero heavy metals, and zero synthetic preservatives.'
           ],
           image: {
-            src: '/assets/products/product-front-back.jpg',
+            src: '/assets/products/product-front-back.webp',
             alt: 'Kosmico Sweet Monk Pure Ingredients and Nutrition Facts',
             caption: 'Clean Label Guarantee: Zero calories, zero net carbs, and zero synthetic sweeteners.'
           }
@@ -902,7 +902,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Iske mukable Kosmico Sweet Monk drops 200°C tak heat-stable hain, ubalte doodh aur ghee mein turant ghul jaate hain, doodh ko phatne nahi dete aur zero bitter taste chhodte hain.'
           ],
           image: {
-            src: '/assets/products/product-box.jpg',
+            src: '/assets/products/product-box.webp',
             alt: 'Kosmico Sweet Monk Liquid Drops for Cooking',
             caption: 'Kosmico Sweet Monk drops garam doodh, desi ghee aur batter mein bina phate ya kadwahat ke ghul jaate hain.'
           },
@@ -925,7 +925,7 @@ export const BLOG_POSTS: BlogPost[] = [
             '• 6 se 8 boondein Kosmico Sweet Monk Liquid Sweetener'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-kheer.jpg',
+            src: '/assets/blogs/blog-sweetmonk-kheer.webp',
             alt: 'Sugar-Free Shahi Kheer prepared with Kosmico Sweet Monk drops',
             caption: 'Creamy, kesar aur elaichi se bhari Shahi Kheer—100% sugar free Kosmico Sweet Monk ke saath.'
           },
@@ -950,7 +950,7 @@ export const BLOG_POSTS: BlogPost[] = [
             '• 8 se 10 boondein Kosmico Sweet Monk Liquid Sweetener'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+            src: '/assets/blogs/blog-sweetmonk-halwa.webp',
             alt: 'Sugar-Free Gajar Ka Halwa prepared with Sweet Monk drops',
             caption: 'Desi ghee mein bhuna lazeez Gajar Halwa, Sweet Monk drops ke sath bina ek daana cheeni ke.'
           },
@@ -985,7 +985,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'NABL certified lab tested: Zero sugar, zero calories, zero heavy metals aur zero synthetic chemicals.'
           ],
           image: {
-            src: '/assets/products/product-front-back.jpg',
+            src: '/assets/products/product-front-back.webp',
             alt: 'Kosmico Sweet Monk Pure Ingredients and Nutrition Facts',
             caption: 'Clean Label Guarantee: Zero calories, zero net carbs, aur zero synthetic sweeteners.'
           }
@@ -1030,9 +1030,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Dr. Neha Sharma, MD',
       role: 'Chief Clinical Diabetologist & Metabolic Health Advisor',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
     tags: ['Pre-Diabetes Reversal', 'HbA1c Reduction', 'Fasting Blood Sugar', 'Monk Fruit', 'Kosmico Sweet Monk', 'Insulin Resistance', 'Diabetic Breakfast'],
     metaTitle: 'How to Reverse Pre-Diabetes & Lower HbA1c in 30 Days | Kosmico Wellness',
     metaDescription: 'Step-by-step 30-day medical protocol to reverse prediabetes and lower HbA1c. Replace cane sugar with zero-glycemic Kosmico Sweet Monk drops without sacrificing taste.',
@@ -1083,7 +1083,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'It does not leave an artificial chemical aftertaste, will not raise your blood pressure, and is 100% gentle on your gut microbiome.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+            src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
             alt: 'Kosmico Sweet Monk bottle and glucometer reading 101 mg/dL',
             caption: 'Keep your blood glucose flat and stable every morning with Kosmico Sweet Monk drops.'
           }
@@ -1151,7 +1151,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Kosmico Sweet Monk mein 100% natural Mogroside V monk fruit extract hai jo bilkul safe hai, zero blood sugar badhata hai aur chai ka authentic desi swad barkarar rakhta hai.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.jpg',
+            src: '/assets/blogs/blog-sweetmonk-diabetes-reversal.webp',
             alt: 'Kosmico Sweet Monk bottle and glucometer reading 101 mg/dL',
             caption: 'Kosmico Sweet Monk drops ke sath har subah blood sugar bilkul flat aur control mein rakhein.'
           }
@@ -1187,9 +1187,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Aman Verma, CSCS',
       role: 'Sports Nutritionist & Metabolic Conditioning Coach',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-gym-fitness.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-gym-fitness.webp',
     tags: ['Fitness Nutrition', 'Protein Shake Sweetener', 'Monk Fruit vs Sucralose', 'Lean Muscle Gain', 'Gut Health', 'Fat Loss', 'Pre-Workout Fuel'],
     metaTitle: 'Monk Fruit for Gym & Fitness: Best Natural Sweetener for Protein Shakes',
     metaDescription: 'Ditch bloating sucralose and aspartame. Learn why fitness enthusiasts use pure Mogroside V monk fruit drops for lean protein smoothies, overnight oats, and fat loss.',
@@ -1241,7 +1241,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'By adding 1 to 2 drops of Kosmico Sweet Monk drops, real vanilla extract, or raw organic cocoa, you control 100% of the purity and enjoy cafe-quality protein shakes at a fraction of the cost.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-gym-fitness.jpg',
+            src: '/assets/blogs/blog-sweetmonk-gym-fitness.webp',
             alt: 'Fitness couple adding Kosmico Sweet Monk drops to post-workout smoothie',
             caption: 'Clean fuel for clean gains: Boost your protein smoothies with zero-calorie, gut-friendly Sweet Monk drops.'
           }
@@ -1310,7 +1310,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Sirf 1-2 boond Kosmico Sweet Monk aur thoda sa cocoa ya elaichi powder milakar aap ghar par hi ultra-pure, cafe-style protein smoothie bana sakte hain.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-gym-fitness.jpg',
+            src: '/assets/blogs/blog-sweetmonk-gym-fitness.webp',
             alt: 'Fitness couple adding Kosmico Sweet Monk drops to post-workout smoothie',
             caption: 'Clean body, clean diet: Kosmico Sweet Monk drops ke sath banayein natural zero-calorie protein shakes.'
           }
@@ -1346,9 +1346,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Dr. Priya Singhania, MS (OB-GYN)',
       role: 'Maternal Nutrition & High-Risk Pregnancy Specialist',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-pregnancy-tea.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-pregnancy-tea.webp',
     tags: ['Pregnancy Safety', 'Gestational Diabetes', 'Breastfeeding Sweetener', 'Maternal Nutrition', 'Monk Fruit Drops', 'Zero Calorie Chai'],
     metaTitle: 'Is Monk Fruit Safe During Pregnancy? Gestational Diabetes Guide | Kosmico',
     metaDescription: 'Doctor-approved guide to using pure monk fruit drops during pregnancy and lactation. Prevent gestational diabetes spikes while safely satisfying sweet chai cravings.',
@@ -1385,7 +1385,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Mothers can safely enjoy their morning cardamom chai, lukewarm turmeric milk, or fruit bowls without fear of sudden blood sugar spikes.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-pregnancy-tea.jpg',
+            src: '/assets/blogs/blog-sweetmonk-pregnancy-tea.webp',
             alt: 'Hand adding drops of Kosmico Sweet Monk into hot tea mug',
             caption: 'Satisfy sweet cravings safely during pregnancy with 1-2 drops of Kosmico Sweet Monk.'
           }
@@ -1450,7 +1450,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Mothers bina dare apni adrak-elaichi chai, gunguna badam doodh ya kheer ka maza le sakti hain.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-pregnancy-tea.jpg',
+            src: '/assets/blogs/blog-sweetmonk-pregnancy-tea.webp',
             alt: 'Hand adding drops of Kosmico Sweet Monk into hot tea mug',
             caption: 'Pregnancy mein meethi chai ki craving safe tarike se poori karein Kosmico Sweet Monk drops ke sath.'
           }
@@ -1497,9 +1497,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Chef Tarun & Kosmico Culinary Team',
       role: 'Traditional Healthy Confectionery Specialists',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-festive-family.webp',
     tags: ['Diwali Sweets', 'Sugar-Free Mithai', 'Family Health', 'Diabetic Besan Ladoo', 'Zero Sugar Gulab Jamun', 'Kosmico Sweet Monk Drops'],
     metaTitle: 'Guilt-Free Indian Festive Sweets Recipe | Zero-Sugar Diwali & Eid Mithai',
     metaDescription: 'Delight your entire family this festive season. Halwai-style sugar-free Besan Ladoo, Gulab Jamun, and Badam Milk recipes crafted with 100% natural Kosmico Sweet Monk drops.',
@@ -1558,7 +1558,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'It dissolves evenly in roasted ghee, boiling milk, and delicate doughs without crystallizing or altering authentic recipes.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+            src: '/assets/blogs/blog-sweetmonk-festive-family.webp',
             alt: 'Happy Indian family enjoying festival sweets with Kosmico Sweet Monk',
             caption: 'Bring the joy back to festive celebrations: Authentic sugar-free sweets that the whole family can savor together.'
           }
@@ -1634,7 +1634,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Garam doodh, desi ghee aur batter mein yeh secondon mein ghul jata hai aur koi crystal nahi banata.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+            src: '/assets/blogs/blog-sweetmonk-festive-family.webp',
             alt: 'Happy Indian family enjoying festival sweets with Kosmico Sweet Monk',
             caption: 'Tyohar ki khushiyan sabke sath: Ghar ke har sadasya ke liye bina darr ki lazeez mithai.'
           }
@@ -1663,7 +1663,7 @@ export const BLOG_POSTS: BlogPost[] = [
       subtitleHinglish: 'Dekhein kaise hamara parivar aur customers bina kisi sugar spike ke poore tyohar ka anand lete hain.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+          src: '/assets/blogs/blog-sweetmonk-festive-family.webp',
           alt: 'Indian family enjoying Diwali mithai with Kosmico Sweet Monk',
           caption: 'Grandmother and daughter-in-law serving zero-sugar Besan Ladoos to the entire family.',
           captionHinglish: 'Dadi ji aur parivar ke sabhi sadasya Sweet Monk se bani Besan Ladoo enjoy karte hue.',
@@ -1671,7 +1671,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Parivar ki Khushiyan'
         },
         {
-          src: '/assets/blogs/kosmico-founder-studio.jpg',
+          src: '/assets/blogs/kosmico-founder-studio.webp',
           alt: 'Founder testing healthy festive recipes at Kosmico kitchen',
           caption: 'Kosmico Founder tasting the festive recipe batch for authentic halwai-grade sweetness.',
           captionHinglish: 'Kosmico ke Founder festive mithai recipes ka swad verify karte hue.',
@@ -1679,7 +1679,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Founder Test'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+          src: '/assets/blogs/blog-sweetmonk-halwa.webp',
           alt: 'Gajar Ka Halwa prepared with Sweet Monk drops',
           caption: 'Rich Desi Ghee Gajar Ka Halwa prepared with zero grams of added cane sugar.',
           captionHinglish: 'Bina ek daana cheeni ke desi ghee mein bana lazeez Gajar Ka Halwa.',
@@ -1687,7 +1687,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Halwai Recipe'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-kheer.jpg',
+          src: '/assets/blogs/blog-sweetmonk-kheer.webp',
           alt: 'Royal Shahi Badam Kheer with saffron',
           caption: 'Creamy Shahi Badam Kheer sweetened naturally with 8 drops of Kosmico Sweet Monk.',
           captionHinglish: 'Kesar aur badam se bhari royal kheer, 100% diabetic-friendly.',
@@ -1711,9 +1711,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Dr. Anita Deshmukh',
       role: 'Chief Clinical Endocrinologist',
-      avatar: '/assets/blogs/dr-anita-deshmukh.jpg',
+      avatar: '/assets/blogs/dr-anita-deshmukh.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-chai.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-chai.webp',
     tags: ['Monk Fruit Chai', 'Jaggery vs Sugar', 'Diabetes Friendly Chai', 'Zero Calorie Sweetener', 'Blood Sugar Control', 'Adrak Elaichi Chai'],
     metaTitle: 'Jaggery & Honey vs Sweet Monk in Chai: The Diabetes Truth in India',
     metaDescription: 'Think jaggery (gud) or raw honey is safe for diabetes in your daily chai? Read the clinical GI comparison and learn how 2 drops of Kosmico Sweet Monk give authentic sweet chai with 0 calories and 0 glycemic index.',
@@ -1750,7 +1750,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Step 3: Strain the hot tea into your favorite cup, add exactly 2 drops of Kosmico Sweet Monk, and stir gently. Experience true kadak chai happiness!'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-chai.webp',
             alt: 'Steaming cup of Indian masala chai sweetened with Kosmico Sweet Monk drops',
             caption: 'Authentic Indian adrak-elaichi chai: 100% kadak taste, zero grams of sugar, and zero blood glucose spikes.'
           }
@@ -1804,7 +1804,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Step 3: Cup mein chaanein, theek 2 boond Kosmico Sweet Monk dalein aur mix karein. Real kadak chai enjoy karein!'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-chai.jpg',
+            src: '/assets/blogs/blog-sweetmonk-chai.webp',
             alt: 'Desi masala chai with Kosmico Sweet Monk drops',
             caption: 'Ghar jaisi swadisht kadak chai: 100% desi swad, 0 sugar spike aur 0 calories.'
           }
@@ -1833,7 +1833,7 @@ export const BLOG_POSTS: BlogPost[] = [
       subtitleHinglish: 'Dekhein kaise hazaron log rozana bina cheeni ke kadak chai ka anand le rahe hain.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-chai.jpg',
+          src: '/assets/blogs/blog-sweetmonk-chai.webp',
           alt: 'Masala chai brewed with Sweet Monk',
           caption: 'Freshly strained adrak-elaichi chai with 2 drops of Kosmico Sweet Monk.',
           captionHinglish: 'Taaza bani adrak-elaichi chai Sweet Monk ke sath.',
@@ -1841,7 +1841,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Kadak Chai'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-habits.jpg',
+          src: '/assets/blogs/blog-sweetmonk-habits.webp',
           alt: 'Morning wellness routine with healthy beverage',
           caption: 'Starting the morning routine with balanced glucose and clean energy.',
           captionHinglish: 'Subah ki shuruat bina sugar spike ke fresh energy ke sath.',
@@ -1864,9 +1864,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Rohan Verma',
       role: 'Functional Nutrition & Metabolic Coach',
-      avatar: '/assets/blogs/rohan-verma.jpg',
+      avatar: '/assets/blogs/rohan-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-keto.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-keto.webp',
     tags: ['Weight Loss Plateau', 'Sucralose Side Effects', 'Gut Microbiome', 'Keto Sweetener', 'Zero Calorie Fat Loss', 'Sweet Monk Drops'],
     metaTitle: 'Why Artificial Sweeteners Stall Weight Loss: Monk Fruit vs Sucralose',
     metaDescription: 'Struggling to lose stubborn belly fat despite zero-calorie sweeteners? Learn how sucralose and aspartame disrupt gut bacteria and why pure monk fruit liquid drops support clean ketosis and fat burning.',
@@ -1898,7 +1898,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Because it contains no bulk fillers, you can add 2 to 3 drops to black coffee, green tea, protein shakes, or chia seed pudding without disrupting intermittent fasting or kicking you out of deep ketosis.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-keto.jpg',
+            src: '/assets/blogs/blog-sweetmonk-keto.webp',
             alt: 'Fitness athlete preparing pre-workout beverage with Kosmico Sweet Monk drops',
             caption: 'Clean keto fuel: Sweetening pre-workout black coffee with zero calories, zero insulin spike, and zero gut disruption.'
           }
@@ -1947,7 +1947,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Black coffee, green tea ya oats mein sirf 2-3 boondein dalein. Fasting nahi tutegi aur keto diet 100% active rahegi.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-keto.jpg',
+            src: '/assets/blogs/blog-sweetmonk-keto.webp',
             alt: 'Healthy fitness drink with Kosmico Sweet Monk',
             caption: 'Clean fat-loss routine: Black coffee mein Sweet Monk ke sath zero calorie fresh energy.'
           }
@@ -1976,7 +1976,7 @@ export const BLOG_POSTS: BlogPost[] = [
       subtitleHinglish: 'Dekhein kaise fitness lovers bina kisi artificial chemical ke fit rehte hain.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-gym-fitness.jpg',
+          src: '/assets/blogs/blog-sweetmonk-gym-fitness.webp',
           alt: 'Gym athlete drinking protein shake with Sweet Monk',
           caption: 'Post-workout recovery shake sweetened purely with Kosmico Sweet Monk drops.',
           captionHinglish: 'Post-workout recovery shake Kosmico Sweet Monk ke sath.',
@@ -1984,7 +1984,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Gym Nutrition'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-keto.jpg',
+          src: '/assets/blogs/blog-sweetmonk-keto.webp',
           alt: 'Keto breakfast oats with chia seeds and Sweet Monk',
           caption: 'Low-carb breakfast bowl with seeds, nuts, and clean monk fruit sweetness.',
           captionHinglish: 'Keto breakfast bowl Sweet Monk ke natural swad ke sath.',
@@ -2007,9 +2007,9 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Dr. Ritu Verma',
       role: 'Pediatric Nutritionist & Lifestyle Consultant',
-      avatar: '/assets/blogs/author-ritu-verma.jpg',
+      avatar: '/assets/blogs/author-ritu-verma.webp',
     },
-    coverImage: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+    coverImage: '/assets/blogs/blog-sweetmonk-festive-family.webp',
     tags: ['Kids Nutrition', 'Sugar Free Milk for Kids', 'Zero Sugar Shakes', 'Cavity Prevention', 'Natural Sweetener for Children', 'Kosmico Sweet Monk'],
     metaTitle: 'How to Cut Sugar from Kids Diet: Safe Monk Fruit Sweetener for Children',
     metaDescription: 'Worried about sugar rushes, cavities, and childhood obesity from chocolate milk powders? Learn how to safely use natural monk fruit drops to make delicious, dentist-approved milk, smoothies, and desserts for Indian kids.',
@@ -2045,7 +2045,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Recipe 3: Golden Turmeric Honey-Style Milk — Warm milk + 1/4 tsp organic turmeric + 1 pinch black pepper + 2 drops of Sweet Monk. All the immunity of grandma\'s haldi doodh with a sweet, comforting taste kids drink in one gulp.'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+            src: '/assets/blogs/blog-sweetmonk-festive-family.webp',
             alt: 'Happy Indian children enjoying healthy breakfast with family',
             caption: 'Wholesome nutrition without the tears: Kids get the delicious sweet milk they love, and moms get complete peace of mind.'
           }
@@ -2098,7 +2098,7 @@ export const BLOG_POSTS: BlogPost[] = [
             'Recipe 3: Meetha Haldi Doodh — Gunguna doodh + 1/4 chammach haldi + 1 chutki kali mirch + 2 boondein Sweet Monk. Nani ke nuskhe ka immunity booster bache ek saans mein pee jayenge!'
           ],
           image: {
-            src: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+            src: '/assets/blogs/blog-sweetmonk-festive-family.webp',
             alt: 'Happy children enjoying healthy milk with family',
             caption: 'Bacchon ke liye lazeez swad aur maata-pita ke liye 100% sukoon.'
           }
@@ -2127,7 +2127,7 @@ export const BLOG_POSTS: BlogPost[] = [
       subtitleHinglish: 'Dekhein kaise smart mothers bacchon ke breakfast ko swadisht aur healthy bana rahi hain.',
       images: [
         {
-          src: '/assets/blogs/blog-sweetmonk-festive-family.jpg',
+          src: '/assets/blogs/blog-sweetmonk-festive-family.webp',
           alt: 'Indian family enjoying nutritious breakfast with children',
           caption: 'Healthy habits start young: Enjoying fresh, sugar-free breakfast drinks as a family.',
           captionHinglish: 'Poora parivar ek sath healthy aur meethi breakfast routine enjoy karte hue.',
@@ -2135,7 +2135,7 @@ export const BLOG_POSTS: BlogPost[] = [
           tagHinglish: 'Parivar ki Sehat'
         },
         {
-          src: '/assets/blogs/blog-sweetmonk-halwa.jpg',
+          src: '/assets/blogs/blog-sweetmonk-halwa.webp',
           alt: 'Healthy sweet pudding prepared for kids',
           caption: 'Delightful desserts prepared with zero refined sugar.',
           captionHinglish: 'Bacchon ke liye healthy aur bina cheeni ki lazeez treats.',

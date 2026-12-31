@@ -1676,7 +1676,7 @@ export const Checkout: React.FC = () => {
               ) || liveProduct;
 
               const productName = matchedApiProd?.name || prod.name || item.name || 'Sweet Monk (Monk Fruit Sweetener 10ml)';
-              const productImage = (matchedApiProd?.images && matchedApiProd.images[0]) || matchedApiProd?.image || item.image || prod.image || '/assets/products/product-box.jpg';
+              const productImage = (matchedApiProd?.images && matchedApiProd.images[0]) || matchedApiProd?.image || item.image || prod.image || '/assets/products/product-box.webp';
               const variantName = item.variant || 'Single Pack (10ml Bottle)';
               const itemPrice = item.priceSnapshot || item.price || matchedApiProd?.price || prod.price || 499;
               const matchedOfferProd = buy2Get1Products.find(

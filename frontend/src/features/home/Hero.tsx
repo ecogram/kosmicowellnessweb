@@ -5,9 +5,9 @@ import { Sparkles, ArrowRight, ShieldCheck, Star, Zap, Leaf, Smartphone, HeartPu
 import { PlayStoreModal } from '../../components/ui/PlayStoreModal';
 
 const HERO_IMAGES = [
-  '/assets/products/hero-product-front.jpg',
-  '/assets/products/hero-product-back.jpg',
-  '/assets/products/ingredients-front-back.jpg',
+  '/assets/products/hero-product-front.webp',
+  '/assets/products/hero-product-back.webp',
+  '/assets/products/ingredients-front-back.webp',
 ];
 
 export function Hero() {
@@ -152,7 +152,7 @@ export function Hero() {
                     )}
 
                     <img
-                      src={heroImages[activeHeroImgIdx] || '/assets/products/hero-product-front.jpg'}
+                      src={heroImages[activeHeroImgIdx] || '/assets/products/hero-product-front.webp'}
                       alt="Kosmico Sweet Monk Fruit Sweetener"
                       width={340}
                       height={380}

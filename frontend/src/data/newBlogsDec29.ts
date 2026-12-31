@@ -14,9 +14,9 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Kitchen Taste-Test & Ingredient Label Research',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/sweet-monk-10ml-drops-official.jpg',
+    coverImage: '/assets/blogs/sweet-monk-10ml-drops-official.webp',
     tags: ['Monk Fruit vs Stevia', 'Erythritol-Free', 'Indian Chai', 'Coffee Sweetener', 'Sweet Monk', 'Zero Calorie'],
     metaTitle: 'Monk Fruit vs Stevia in India (Chai, Coffee & Erythritol-Free Guide) | Kosmico',
     metaDescription: 'Monk Fruit vs Stevia in India: Why Sweet Monk wins for chai, coffee & mithai with zero bitter aftertaste, 100% erythritol-free formula & 200°C+ heat stability.',
@@ -28,7 +28,7 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
       subtitleHinglish: '100% erythritol-free, zero bitter aftertaste aur Indian kitchen ki har recipe ke liye heat-stable.',
       images: [
         {
-          src: '/assets/blogs/sweet-monk-10ml-drops-official.jpg',
+          src: '/assets/blogs/sweet-monk-10ml-drops-official.webp',
           alt: 'Kosmico Classic Sweet Monk 10ml Liquid Drops Box and Bottle',
           caption: 'Kosmico Sweet Monk 10ml Drops: 1 drop = 1 tsp sugar sweetness with zero erythritol and zero calories.',
           captionHinglish: 'Kosmico Sweet Monk 10ml Drops: 1 boond = 1 chammach cheeni jaisi mithas, bina erythritol aur zero calories ke sath.',
@@ -175,9 +175,9 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
     author: {
       name: 'Kosmico Editorial Team',
       role: 'Natural Sweetener & Label Guide',
-      avatar: '/assets/blogs/author-clinical-team.jpg',
+      avatar: '/assets/blogs/author-clinical-team.webp',
     },
-    coverImage: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.jpg',
+    coverImage: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.webp',
     tags: ['10ml Monk Fruit Drops', 'Sweet Monk', 'Sugar Alternative', 'Keto & Weight Loss', 'Zero Calorie', '200+ Cups'],
     metaTitle: 'How Long Does 10ml Monk Fruit Drops Last? (Value vs Sugar) | Kosmico',
     metaDescription: '10ml Sweet Monk Drops = 200+ cups (1 drop = 1 tsp sugar, 0 kcal). See how many months it lasts for 2-4 cups/day and when to pick 10ml vs 250gm.',
@@ -189,7 +189,7 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
       subtitleHinglish: 'Daily chai aur coffee ke liye 10ml drops, aur mithai, baking ya cooking ke liye 250gm pack.',
       images: [
         {
-          src: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.jpg',
+          src: '/assets/blogs/blog-dec10-sweet-monk-drops-10ml.webp',
           alt: 'Kosmico Sweet Monk 10ml Liquid Drops Bottle',
           caption: 'Sweet Monk 10ml Drops: 200+ cups of zero-calorie sweetness in a pocket-friendly bottle.',
           captionHinglish: 'Sweet Monk 10ml Drops: Ek pocket-friendly bottle mein 200+ cups ki zero-calorie mithas.',
@@ -197,7 +197,7 @@ export const NEW_BLOGS_DEC_29: BlogPost[] = [
           tagHinglish: 'Daily Chai & Coffee',
         },
         {
-          src: '/assets/blogs/blog-dec04-powder-product.jpg',
+          src: '/assets/blogs/blog-dec04-powder-product.webp',
           alt: 'Kosmico Sweet Monk 250gm Pack for Cooking and Baking',
           caption: 'Sweet Monk 250gm: Ideal for homemade mithai, halwa, kheer, and baking.',
           captionHinglish: 'Sweet Monk 250gm: Ghar ki mithai, halwa, kheer aur baking ke liye best.',
