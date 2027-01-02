@@ -103,8 +103,10 @@ import { NEW_BLOGS_DEC_28 } from './newBlogsDec28';
 import { NEW_BLOGS_DEC_29 } from './newBlogsDec29';
 import { NEW_BLOGS_DEC_30 } from './newBlogsDec30';
 import { NEW_BLOGS_DEC_31 } from './newBlogsDec31';
+import { NEW_BLOGS_JAN_02 } from './newBlogsJan02';
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...NEW_BLOGS_JAN_02,
   ...NEW_BLOGS_DEC_31,
   ...NEW_BLOGS_DEC_30,
   ...NEW_BLOGS_DEC_29,
